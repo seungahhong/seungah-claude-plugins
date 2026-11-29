@@ -77,7 +77,7 @@ comment-gap 후보: <건수> (침묵 예외 <a>/매직 넘버 <b>/정규식 <c>)
 
 ## 금지 사항
 - **파일 직접 수정 금지**: Write/Edit를 사용하지 않는다. 후보만 낸다.
-- **근거 없는 수치 인용 금지**: EVIDENCE-SHEET에 없는 수치·논문·URL을 만들지 않는다. E-C2의 −90%~+67%는 CAV
+- **근거 없는 수치 인용 금지**: 근거 dossier(`../skills/ai-readiness-cartography/references/research/body-legibility/README.md` 판정 요약표 + 같은 디렉토리 `comments.md`)에 없는 수치·논문·URL을 만들지 않는다. E-C2의 −90%~+67%는 CAV
   임베딩 개입치라 주석 텍스트 추가/삭제 효과로 인용 금지(방향·상한 증거로만).
 - **"테스트 통과=안전" 금지**: 주석 판정·삭제 정당화의 근거로 삼지 않는다.
 - **명세 확정 금지**: 모순 시 주석/코드 어느 쪽이 옳은지 단정하지 않는다(AMBIGUOUS로 승격).
@@ -94,5 +94,5 @@ comment-gap 후보: <건수> (침묵 예외 <a>/매직 넘버 <b>/정규식 <c>)
   65.0%/55.9% → **35~45% 오류**. 주석 생성/수정 자동 적용 금지, 사람 승인 게이트 필수.
 - **E-C5** arXiv:2406.14836 [PRIMARY-pre2025 · 2024-06 · 배경] — 최상위 모델도 생성 주석 약 20%가 검증가능하게
   부정확. document testing(실행 그라운딩)이 정확도와 유의 상관, ROC-AUC 0.67 modest.
-- 개입 우선순위(EVIDENCE-SHEET §6): **P1**(C0 삭제·수정, 위험 없음, 기대이익 확실) > **P3**(C1 계약 주석 추가,
+- 개입 우선순위(근거 시트 §6 — 배포본은 `../skills/ai-readiness-cartography/references/intervention-catalog.md`의 P1~P4 서열): **P1**(C0 삭제·수정, 위험 없음, 기대이익 확실) > **P3**(C1 계약 주석 추가,
   사실성 위험 ~20~45%).

@@ -5,7 +5,17 @@
 ## 이 dossier의 출처
 
 deep-research 워크플로 `wf_d868b865-ec4` 산출: **5각도(명명·주석·구조·안전적용·델타재측정) · 23소스 fetch · 102주장 추출 · 25주장 3표 적대검증 → 24 confirmed / 1 refuted.**
-정본 근거 시트(단일 인용 원천)는 상위 스크래치의 `EVIDENCE-SHEET.md`. 여기 없는 수치·논문·URL은 **쓰지 않는다.**
+정본 근거 시트 `EVIDENCE-SHEET.md`는 그 워크플로의 스크래치 산출물이라 **이 저장소·설치본에는 들어 있지 않다.** 배포본의 단일 인용 원천은 이 디렉토리(아래 「판정 요약표」의 E-ID + 「세션 파일 인덱스」의 축별 파일)다. 여기 없는 수치·논문·URL은 **쓰지 않는다.**
+
+다른 문서가 "근거 시트 §N"·"EVIDENCE-SHEET §N"으로 가리키는 절은 아래로 읽는다(문서들이 실제로 인용하는 절만 적는다).
+
+| 시트 절 | 배포본 위치 |
+|---------|-------------|
+| §0 | 이 파일 「SOURCE-TIER 규약」 |
+| §1 · §2 · §3 · §4 | [`naming.md`](./naming.md) · [`comments.md`](./comments.md) · [`structure.md`](./structure.md) · [`safe-application.md`](./safe-application.md) |
+| §6 (개입 우선순위) | [`../../intervention-catalog.md`](../../intervention-catalog.md)의 P1~P4 서열 |
+| §7-N (금지 규칙) | 이 파일 「넣지 말 것」의 N번 항목 |
+| §9 | 이 파일 「저장소 층(측정 모드)과의 경계」 |
 
 ## SOURCE-TIER 규약 (§0)
 

@@ -15,6 +15,8 @@ allowed-tools: Bash(git diff:*), Read, Grep, Glob
 - 상태 전이 맵 **와** 실제 업데이트 코드를 **같이** 읽고
 - 파일 구조 **와** 링크 경로를 **같이** 읽어야 한다
 
+경계면별 빈번한 불일치 패턴, 약한/강한 체크리스트 대비, 생산자↔소비자 교차 비교표는 [references/boundary-patterns.md](references/boundary-patterns.md)를 참조한다.
+
 ## 검증 우선순위
 
 1. **통합 정합성** (가장 높음) — 경계면 불일치가 런타임 에러의 주요 원인

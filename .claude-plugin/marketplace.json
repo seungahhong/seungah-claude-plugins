@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "분석 → 설계 → 개발 → 리뷰 → 검증까지 소프트웨어 개발 전 과정을 지원하는 31개 Claude Code 플러그인(멀티 에이전트 스킬·커맨드·훅) 마켓플레이스. 프론트엔드·백엔드·Git·CI/CD·운영 워크플로우, 기획(PRD·사용자 스토리·인수조건)·디자인 핸드오프·QA 상류 검수, 평가·코드 리뷰·AI 준비도 측정, 컨텍스트·오케스트레이션·가드레일·인가 등 에이전트 엔지니어링, 그리고 하네스 자체를 생성·개선하는 메타 플러그인을 포함합니다.",
-    "version": "1.54.0"
+    "version": "1.54.1"
   },
   "plugins": [
     {
       "name": "frontend-harness",
       "description": "프론트엔드 개발 전 과정을 지원하는 멀티 에이전트 스킬 모음. Research → PRD → Develop(가이드라인 기반 개발) → Review(/simplify + /review + security-audit + lighthouse + qa-inspector 5개 관점 중 사용자 선택 항목 병렬 + 재리뷰 루프) → Verify(E2E + 타입/빌드) 6단계 오케스트레이터를 제공합니다. 웹접근성·시맨틱 HTML·SEO/GEO·TDD·E2E·Lighthouse·QA 정합성·OWASP 보안 감사를 포함합니다.",
       "source": "./plugins/frontend-harness",
-      "version": "1.3.3",
+      "version": "1.3.4",
       "author": {
         "name": "seungah.hong"
       },
@@ -495,7 +495,7 @@
       "name": "ai-readiness-cartography",
       "description": "git 저장소가 AI 코딩 에이전트가 읽고 안전하게 기여할 수 있는 코드베이스인지를 결정론 스코어러로 측정하고 승인 게이트 뒤에 개선을 적용하는 단일 스킬. ① 측정(score.py 100점·9카테고리·3 gate → JSON 점수표·HTML 대시보드·ROI 가이드) ② 진단·개선(2축 진단 → 빌드 가드레일 → standalone → 계획·개별 승인 뒤 코드 적용 → 재측정) ③ 코드 본문(주석·명명·구조 census → 3게이트 승인 뒤 단계별 수정)의 세 모드를 자유 조합한다. 위험은 경고하되 수용은 사용자가 결정하고, 커밋하지 않는다.",
       "source": "./plugins/ai-readiness-cartography",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "author": {
         "name": "seungah.hong"
       },

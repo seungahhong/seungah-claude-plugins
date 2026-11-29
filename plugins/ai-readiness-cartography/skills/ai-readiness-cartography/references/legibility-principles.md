@@ -1,7 +1,7 @@
 # 코드 본문 층위(code legibility) — 원리 문서 (legibility principles)
 
 이 하네스가 왜 이 순서로 개입하는지의 근거를 7개 원리로 정리한다. 모든 인용은
-정본 근거 시트(`EVIDENCE-SHEET.md`)에서만 가져오며, 각 항목에 SOURCE-TIER와
+근거 dossier([`research/body-legibility/`](research/body-legibility/README.md) — 미배포 스크래치 정본 `EVIDENCE-SHEET.md`의 배포본)에서만 가져오며, 각 항목에 SOURCE-TIER와
 발표연월을 붙인다. 층위는 **코드 본문**(주석·독스트링 / 식별자 / 함수·모듈 granularity)이며,
 저장소 층(README·CLAUDE.md·의존 그래프·CI·환경)은 이 플러그인의 측정 모드(score.py)가 소유한다 — 침범하지 않는다.
 
