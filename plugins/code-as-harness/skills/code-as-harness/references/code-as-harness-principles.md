@@ -59,7 +59,7 @@
 
 ## §7. 검사 가능 trace = 텔레메트리 최적화 substrate
 
-구조화된 실행 trace를 *진단·개선의 입력*으로 쓴다(research §3.5.1 "Deep Telemetry as the Optimization Substrate").
+구조화된 실행 trace를 *진단·개선의 입력*으로 쓴다(research §3(서베이 §3.5.1) "Deep Telemetry as the Optimization Substrate").
 
 - 실패 진단은 *추측*이 아니라 **trace 인용**(어느 조항·어느 diff·어느 센서 출력)으로 한다.
 - 차기 계획계약 수정안을 trace 근거로 제안한다(§9·§11 reflection/self-improvement 어휘).
@@ -98,7 +98,7 @@ Phase 0(계획 계약) 직후 승인 게이트는 항상. Phase 1의 안전임�
 | 테스트 약화/하드코딩으로 통과 | reward hacking·가짜 성공 | 센서 게이밍 금지·센서 보강 | §5·research §12(a) |
 | 부분 센서로 PASS 단정 | 불완전 피드백 은폐 | UNVERIFIED·confidence 강등 | §6·research §5(b) |
 | 최종 성공만 보고 부작용 무시 | 인접 회귀·불변식 깨짐 | 최종 너머 불변식·부작용 검증 | §5·research §5(a) |
-| 추측으로 실패 진단 | 잘못된 수정 | trace 인용 진단 | §7·research §3.5.1 |
+| 추측으로 실패 진단 | 잘못된 수정 | trace 인용 진단 | §7·research §3(서베이 §3.5.1) |
 | 통과한 것 깨는 수정 | 회귀 | regression-free 점검 | §8·research §5(c) |
 | 무진전인데 계속 반복 | 무한 루프·비용 | 무진전 감지 → ESCALATE | §8 |
 | 인접 논문 기법을 서베이에 귀속 | 부정확·과장 | 각 기법은 출처에만 귀속 | §10·research 반박 |

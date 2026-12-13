@@ -1,6 +1,6 @@
 # AI-Readable Codebase — 연구 dossier (cited)
 
-> 이 문서는 `ai-readable-codebase` 하네스 설계의 근거가 된 1차/2차 자료 조사 결과다(deep-research: 6각도 팬아웃 →
+> 이 문서는 (흡수 전 `ai-readable-codebase` 하네스였던) 모드 ② 진단·개선 설계의 근거가 된 1차/2차 자료 조사 결과다(deep-research: 6각도 팬아웃 →
 > 23개 소스 fetch → 109개 주장 추출 → 상위 25개 3-vote 적대적 교차검증 → confirmed 13 / killed 12, 2026-06-25 기준).
 > [ai-readable-codebase-principles.md](./ai-readable-codebase-principles.md)의 원칙과 상호 참조된다.
 > 빠르게 변하는 분야이므로 각 출처에 신뢰도(vote)와 CAVEAT를 함께 표기한다. 정량 수치는 vote/CAVEAT와 함께만 인용하고,

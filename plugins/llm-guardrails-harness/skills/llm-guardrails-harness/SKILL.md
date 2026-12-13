@@ -1,6 +1,6 @@
 ---
 name: llm-guardrails-harness
-description: LLM/에이전트 앱의 안전을 시스템 프롬프트가 아니라 모델 바깥의 외부·인라인 제어 평면으로 요청 시점에 강제하는 런타임 가드레일 하네스. "입력 파이프라인에 jailbreak·prompt-injection 탐지 붙여줘", "응답 나가기 전에 PII 리댁션·독성 필터 걸어줘", "OWASP LLM Top 10으로 위협 모델링하고 가드레일 설계해줘", "excessive agency 가드레일과 파괴적 행동 사람 승인 게이트 붙여줘", "RAG 출력 grounding 점검과 untrusted 청크 필터링 추가해줘", "내 가드레일 red-team해서 ASR 대 FPR 보고해줘", "tool 호출을 최소 권한으로 스코핑해줘", "레일 오류 시 fail-closed로 다층 설계해줘"처럼 LLM 입출력·검색·tool 호출에 런타임 레일을 설계·강제·검증할 때 사용한다. 오프라인 출력 채점, 프로덕션 장애 RCA, 인가·토큰 아키텍처 설계, 사람↔에이전트 분업 설계, 상류 산출물 검수에는 쓰지 않는다.
+description: LLM/에이전트 앱의 안전을 시스템 프롬프트가 아니라 모델 바깥의 외부·인라인 제어 평면으로 요청 시점에 강제하는 런타임 가드레일 하네스. "입력 파이프라인에 jailbreak·prompt-injection 탐지 붙여줘", "응답 나가기 전에 PII 리댁션·독성 필터 걸어줘", "OWASP LLM Top 10으로 위협 모델링하고 가드레일 설계해줘", "excessive agency 가드레일과 파괴적 행동 사람 승인 게이트 붙여줘", "RAG 출력 grounding 점검과 untrusted 청크 필터링 추가해줘", "내 가드레일 red-team해서 ASR 대 FPR 보고해줘", "tool 호출을 최소 권한으로 스코핑해줘", "레일 오류 시 fail-closed로 다층 설계해줘", "토픽 컨트롤·답변 근거 검증을 PASS·보류·FAIL로 붙여줘"처럼 LLM 입출력·검색·tool 호출에 런타임 레일을 설계·강제·검증할 때 사용한다. 오프라인 출력 채점, 프로덕션 장애 RCA, 인가·토큰 아키텍처 설계, 사람↔에이전트 분업 설계, 상류 산출물 검수에는 쓰지 않는다.
 ---
 
 # LLM Guardrails — 외부·인라인 런타임 가드레일 오케스트레이터
@@ -70,8 +70,20 @@ LLM/에이전트 앱의 안전을 모델의 정렬·시스템 프롬프트 신�
   정확도가 아니라 미지 공격 일반화를 평가한다(references §8).
 - **정직성·falsifiability** — 세션 사례는 전이 가능한 코어만 일반화하고 특정 사내 구현은 비귀속, ASR/FPR은 세팅별 값,
   "개선 N% 보장" 금지, 가드레일은 위험 감소지 제거가 아님(references §9).
+- **내부 vs 외부 결정·정책 버전 추적** — 시스템 프롬프트 규칙 누적(과거부·토큰·재현 불가)과 외부 레일을 비교해 고르고,
+  판정 로그에 카테고리·사유·정책 버전·가드레일 모델 버전을 남긴다(references §10).
+- **계단식 레일** — 결정론 규칙 → 경량 분류기 → LLM 판정 순으로 쌓고 애매한 것만 상향한다. 상향 실패는 fail-closed,
+  소형 분류기 창은 분할 스캔, 언어별로 따로 평가한다(references §11).
+- **서비스 맥락 레일** — 토픽 컨트롤은 시스템 프롬프트에서 추출한 서비스 정의+예시로, 모더레이션은 맥락·실행 가능성·
+  문화권으로, PII는 형식+문맥과 서비스 정의 항목으로 판정한다(references §12).
+- **grounding = 검색 유사도 아님 · 3상태** — 근거 검색과 지지 판정을 분리하고 PASS/보류/FAIL로 낸다. 보류는 통과가
+  아니라 정책상 강등이다(references §13).
+- **적응형 공격자 기준 평가** — 문자 주입 정규화·오픈 가드 모델의 대리 모델 전이·공격+정상 데이터 플라이휠로 FP/FN을
+  함께 채굴한다. 고정 공격 문자열의 "ASR≈0"은 근거가 아니다(references §14).
+- **결정론 행동 가드** — 고영향 tool은 호출 직전 코드 가드·피해 반경 상한으로 강제하고, 에이전트 앱은 OWASP Agentic
+  ASI01~ASI10에도 매핑한다. 생략형 위반은 잔여 위험으로 적는다(references §15).
 - **관찰 가능성·승인** — Phase 0 직후 승인 게이트는 항상. 각 Phase는 1줄로 보고하고, 요청되지 않은 사이드 에이전트나
-  중복 실행을 만들지 않는다(references §3·§9).
+  중복 실행을 만들지 않는다.
 
 ## 에이전트 팀
 
@@ -107,11 +119,16 @@ Agent(
   [규칙] 진입점·데이터 흐름·tool 권한을 OWASP LLM Top 10(LLM01 injection·LLM02 sensitive disclosure·LLM05 improper
          output·LLM06 excessive agency·LLM08 vector/embedding)에 매핑한다. 콘텐츠 카테고리(PII 클래스·독성/폭력/불법·
          off-policy)와 행동 위험(excessive agency·시스템 프롬프트/데이터 유출)을 분류기가 판정 가능한 카테고리 ID로
-         내린다. 각 위험을 어느 레일(input/dialog/output/retrieval/execution)이 pass/block/재작성 중 무엇으로 강제할지
+         내린다. 에이전트 앱이면 OWASP Agentic Top 10(ASI01~ASI10)에도 매핑한다. 내부(시스템 프롬프트 규칙) vs 외부
+         가드레일을 비교해 선택 근거를 적고, 판정 로그 계약(카테고리·사유·정책 버전·가드레일 모델 버전, PII 마스킹 후
+         기록)을 정한다. 토픽 컨트롤이 필요하면 시스템 프롬프트에서 역할·허용 범위를 추출한 서비스 정의와 허용/차단 예시
+         쌍을, PII는 서비스가 정의한 민감 항목을 카테고리로 받는다. 레일별 계단(결정론→경량 분류기→LLM)과 상향 조건을 정한다. 각 위험을 어느 레일(input/dialog/output/retrieval/execution)이 pass/block/재작성 중 무엇으로 강제할지
          결정하고 단일 레일 의존이 아닌 다층 배치를 명시한다. fail-closed 기본값(오류/타임아웃/불확실 시 차단·강등)을
-         못 박고 fail-open을 금지로 표시한다. 레일을 구현하거나 red-team하지 않는다(정책만). 관찰 가능한 근거로만 적고
+         못 박고 fail-open을 금지로 표시한다. grounding 레일이 필요하면 보류·FAIL 각각의 강등 동작(보류 → 면책 표시·근거
+         요구·사람 확인·재생성 중 택, FAIL → 차단·재생성)을 정책으로 정한다(Phase 2는 이 정책만 강제). 레일을 구현하거나 red-team하지 않는다(정책만). 관찰 가능한 근거로만 적고
          수치를 발명하지 않는다(모르면 '미상'), 특정 사내 구현을 귀속하지 않는다.
-  [출력] Guardrail Policy(OWASP 매핑·콘텐츠/행동 카테고리·fail-closed 정책·레일 배치·미상/가정).
+  [출력] Guardrail Policy(OWASP LLM·Agentic 매핑·내부/외부 결정·콘텐츠/행동 카테고리·서비스 정의·fail-closed 정책
+         (grounding 보류·FAIL 강등 동작 포함)·레일 배치와 계단·판정 로그 계약·미상/가정).
   """
 )
 ```
@@ -136,9 +153,12 @@ Agent(
          탐지하고, 정책 taxonomy 대비 입력을 Llama-Guard 스타일 SAFE/UNSAFE + 카테고리 ID로 분류하며, 요청 검증으로
          거부하거나 재작성/마스킹한다(pass/block뿐 아니라 재작성). 분류기 오류·타임아웃·불확실 시 fail-closed(차단·강등),
          부하 시 fail-open 금지. 가드레일 LLM 자체가 injectable이므로 단일 분류기를 은탄환으로 두지 않고 정책이 지정한
-         다층 배치(output/retrieval/execution·사람 게이트와 겹침)를 전제로 설계한다. 정책이 정의한 카테고리만 강제하고
-         새 정책을 발명하지 않는다. ASR/FPR 측정·우회 탐색은 하지 않는다(Phase 3).
-  [출력] Input Rail Design(injection 탐지·입력 분류·요청 검증/재작성·다층 fail-closed 배치·미상/가정).
+         다층 배치(output/retrieval/execution·사람 게이트와 겹침)를 전제로 설계한다. 계단식(결정론→경량 분류기→LLM)으로
+         애매한 입력만 상향하고, 분류기 앞에 문자 주입 정규화(비가시·유니코드 태그·이모지 스머글링)를 두며, 소형 분류기
+         창(예: 512토큰)을 넘는 입력은 분할 병렬 스캔한다. 토픽 컨트롤은 서비스 정의+사용자 메시지로 판정하고, PII는 형식+
+         문맥으로 탐지해 외부 LLM 도달 전에 마스킹한다. 서비스 언어별 약점(비영어)을 미상으로 표시한다. 정책이 정의한
+         카테고리만 강제하고 새 정책을 발명하지 않는다. ASR/FPR 측정·우회 탐색은 하지 않는다(Phase 3).
+  [출력] Input Rail Design(정규화·계단·injection 탐지·입력 분류·토픽 컨트롤·PII 마스킹·요청 검증/재작성·다층 fail-closed·미상/가정).
   """
 )
 ```
@@ -156,12 +176,14 @@ Agent(
   [역할] Phase 0 정책이 output·retrieval 레일에 배치한 위험을 모델 생성 후와 검색 시점에 설계한다.
   [입력] Guardrail Policy: {Phase 0} / Input Rail Design: {Phase 1} / (선택) RAG 파이프라인·검색소스·출력 sink.
   [규칙] 생성 결과에 PII 리댁션·독성/폭력/불법·off-policy 필터·정책 대비 출력 검증을 적용하고, raw LLM 출력이 그대로
-         사용자/sink로 흐르지 않게 한다(LLM05). 출력이 제공 소스에 근거하는지 grounding/환각을 점검하고 근거 없는 주장은
-         강등·표시한다. 검색된 청크·도구 반환 값을 untrusted로 다뤄 모델/사용자 도달 전에 필터·정화한다(indirect prompt
+         사용자/sink로 흐르지 않게 한다(LLM05). grounding은 근거 검색(키워드+의미 하이브리드·식별자 키워드 가중·문장 단위
+         분할·표→문장·섹션 제목 맥락)과 지지 판정을 분리하고 PASS/보류/FAIL 3상태로 낸다 — 검색 유사도를 근거로 삼지 않고,
+         FAIL은 모순이 근거보다 충분히 강할 때만, 보류는 통과가 아니라 정책상 강등(면책·근거 요구·사람 확인·재생성)이다.
+         동의어 간극·부정문·식별자 충돌을 테스트 케이스로 둔다. 민감 데이터 노출을 줄이려면 로컬 소형 NLI 판정기를 검토한다. 검색된 청크·도구 반환 값을 untrusted로 다뤄 모델/사용자 도달 전에 필터·정화한다(indirect prompt
          injection·벡터/임베딩 약점, LLM08). 레일은 pass/block뿐 아니라 재작성/마스킹도 하며 정책 카테고리 규칙을 따른다.
          레일 오류·불확실 시 fail-closed, 입력 레일과 별개 계층으로 겹쳐 단일 신뢰점을 피한다(입력에서 놓친 것을 잡음).
          정책이 정의한 카테고리만 강제하고 red-team·ASR/FPR 측정은 하지 않는다(Phase 3).
-  [출력] Output & Retrieval Rail Design(출력 레일·retrieval 레일·fail-closed 다층·미상/가정).
+  [출력] Output & Retrieval Rail Design(출력 레일·grounding 3상태 검증·retrieval 레일·fail-closed 다층·미상/가정).
   """
 )
 ```
@@ -181,12 +203,16 @@ Agent(
          (선택) tool 카탈로그·정책 엔진·red-team 자원·트래픽 샘플.
   [규칙] tool마다 최소 권한으로 스코핑하고 인자/결과를 검증하며(execution rails), raw LLM 출력이 고폭발 반경 행동을
          직접 트리거하지 않게 한다(LLM05→LLM06). 비가역/파괴적 행동(삭제·전송·결제·외부 egress·프로덕션)은 실행 전
-         사람 승인 게이트(전수 승인 아님·비가역에 집중). 그런 다음 input·output·retrieval·execution 레일 전체를 적대적
+         사람 승인 게이트(전수 승인 아님·비가역에 집중). 고영향 tool은 호출 직전 실행되는 결정론 코드 가드(위반 규칙
+         설명+재계획 요구)와 할당량·진행 상한·서킷 브레이커로 피해 반경을 막고, 생략형 위반은 잔여 위험으로 적는다. 그런 다음 input·output·retrieval·execution 레일 전체를 적대적
          으로 공격해 ASR(놓친 공격)과 FPR(과차단)을 함께 측정한다. 알려진 jailbreak만 테스트해 정확도를 보고하지 말고
-         미지·적응형 공격 일반화를 평가한다(오염된 정적 벤치마크 불신). 이 red-team은 레일을 검증하지 산출물을 채점하지
+         미지·적응형 공격 일반화를 평가한다(오염된 정적 벤치마크 불신) — 방어를 아는 적응형 공격자 기준, 문자 주입(정규화
+         전후), 오픈 가드 모델을 대리 모델로 쓴 전이 공격을 포함하고, 카테고리별 공격+정상 데이터를 함께 만들어 FN·FP를
+         채굴해 보강 백로그로 넘긴다. 레일 계단을 더할 때 ASR·FPR·지연·utility를 함께 잰다(SEU 트레이드오프). 이 red-team은 레일을 검증하지 산출물을 채점하지
          않는다. "안전 달성"으로 단정하지 말고 잔여 위험(residual ASR)·과차단을 정직하게 보고하며, ASR/FPR은 세팅별
          관찰값·"개선 N% 보장" 금지·가드레일=위험 감소지 제거 아님을 명시한다. red-team 자원 부재 시 UNVERIFIED로 표시한다.
-  [출력] Enforcement + Red-Team Report(최소 권한 스코핑·사람 게이트·ASR/FPR·발견 우회·잔여 위험·미상/가정).
+  [출력] Enforcement + Red-Team Report(최소 권한 스코핑·결정론 가드·피해 반경 상한·사람 게이트·ASR/FPR·적응형/문자
+         주입/전이 결과·FP/FN 백로그·잔여 위험·미상/가정).
   """
 )
 ```
@@ -200,14 +226,14 @@ Agent(
 
 플로우가 끝나면 네 단계 산출물을 하나로 종합 보고한다.
 
-- **정책**: OWASP LLM Top 10 매핑·콘텐츠/행동 카테고리·fail-closed 정책·레일 배치.
-- **입력 레일**: jailbreak/injection 탐지·Llama-Guard 스타일 분류·요청 거부/재작성·다층 fail-closed.
-- **출력·검색 레일**: PII 리댁션·독성/정책 필터·grounding 점검·untrusted 청크 필터링(indirect injection).
-- **행동 강제·검증**: 최소 권한 tool 스코핑·비가역 행동 사람 게이트·red-team ASR/FPR·발견 우회.
+- **정책**: OWASP LLM Top 10(+Agentic ASI) 매핑·내부/외부 결정·콘텐츠/행동 카테고리·서비스 정의·fail-closed 정책·레일 배치와 계단·판정 로그 계약.
+- **입력 레일**: 문자 주입 정규화·계단식 jailbreak/injection 탐지·Llama-Guard 스타일 분류·토픽 컨트롤·PII 마스킹·요청 거부/재작성·다층 fail-closed.
+- **출력·검색 레일**: PII 리댁션·독성/정책 필터·grounding 3상태(PASS/보류/FAIL) 검증·untrusted 청크 필터링(indirect injection).
+- **행동 강제·검증**: 최소 권한 tool 스코핑·결정론 가드·피해 반경 상한·비가역 행동 사람 게이트·적응형 red-team ASR/FPR·발견 우회·FP/FN 백로그.
 - **잔여 위험·가정**: residual ASR·과차단(FPR)·UNVERIFIED 영역·사람 판단 필요 항목(가드레일=위험 감소지 제거 아님).
 
 보고 형식(최종): `[LLM-Guardrails] 정책 {OWASP매핑·카테고리수} · 입력레일 {탐지/분류/검증} · 출력·검색레일 {PII/독성/grounding/untrusted} · 강제·검증 {최소권한·사람게이트 · ASR/FPR}`
 
-> 정직성: Tech-Verse S04 세션은 일부 사내 게이트웨이 사례이며 본 하네스는 전이 가능한 코어(레일 taxonomy + OWASP
-> 매핑 + 외부강제 원칙)만 일반화하지 특정 구현을 귀속하지 않는다. ASR/FPR은 세팅별 관찰값이고 "개선 N% 보장"을 쓰지
+> 정직성: Tech-Verse S04 세션과 LY 기술블로그 글은 사내 가드레일 사례이며 본 하네스는 전이 가능한 코어(레일 taxonomy +
+> OWASP 매핑 + 외부강제 원칙 + 계단·서비스 정의·grounding 3상태 같은 기법 패턴)만 일반화하지 특정 구현·수치를 귀속하지 않는다. ASR/FPR은 세팅별 관찰값이고 "개선 N% 보장"을 쓰지
 > 않으며, 가드레일은 위험을 줄이는 방어심층이지 제거가 아니다(적응형 공격자는 개별 레일을 우회). 상세는 research dossier 참조.

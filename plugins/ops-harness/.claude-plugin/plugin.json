@@ -1,6 +1,6 @@
 {
   "name": "ops-harness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "프로덕션 운영·인시던트 대응·관측성 멀티 에이전트 하네스. traces+logs+metrics 텔레메트리로 인시던트를 AIOpsLab 4단계(Detection → Localization → Root Cause Analysis → Mitigation+위험평가)로 분해해 진행하고, 인프라는 중재된 읽기 액션으로만 관측하며 완화는 사람 승인 후 제안으로만 낸다. RCA는 anchoring·정체·임의 증거선택을 경계하고 단순 케이스에는 Straight-Shot 폴백을 둔다. 배포 이후 런타임 인시던트에 특화한다.",
   "author": {
     "name": "seungah.hong",

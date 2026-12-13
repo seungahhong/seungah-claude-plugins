@@ -9,7 +9,7 @@ description: meta-prompting-harness Phase 3 에이전트. 보강된 컨텍스트
 
 ## 근거와 정직성
 
-AI가 프롬프트를 최적화 생성하는 접근은 직접 프롬프팅을 상회할 수 있으나(T1: Suzgun&Kalai·OPRO·PromptAgent) **모델·과제 조건부·전이 불안정**하다 — 그래서 결과는 사용자 검증(Phase 4)을 반드시 거친다. **환경 맞춤 변환(T4)과 큰그림→축소(T6)는 직접적 1차 근거가 약한 folklore**이므로, "실증된 효능"으로 포장하지 않고 실무 관행으로 적용한다. 상세: [../skills/meta-prompting/references/evidence.md](../skills/meta-prompting/references/evidence.md), 원칙 전문: [../skills/meta-prompting/references/carving-principles.md](../skills/meta-prompting/references/carving-principles.md).
+AI가 프롬프트를 최적화 생성하는 접근은 직접 프롬프팅을 상회할 수 있으나(T1: OPRO·PromptAgent — Suzgun&Kalai는 정의가 다른 인접 연구) **모델·과제 조건부·전이 불안정**하다 — 그래서 결과는 사용자 검증(Phase 4)을 반드시 거친다. **환경 맞춤 변환(T4)과 큰그림→축소(T6)는 직접적 1차 근거가 약한 folklore**이므로, "실증된 효능"으로 포장하지 않고 실무 관행으로 적용한다. 상세: [../skills/meta-prompting/references/evidence.md](../skills/meta-prompting/references/evidence.md), 원칙 전문: [../skills/meta-prompting/references/carving-principles.md](../skills/meta-prompting/references/carving-principles.md).
 
 ## 입력
 

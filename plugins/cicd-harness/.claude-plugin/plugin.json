@@ -1,6 +1,6 @@
 {
   "name": "cicd-harness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "코드 커밋부터 프로덕션까지의 전달(delivery) 파이프라인을 오케스트레이션하는 CI/CD·릴리스·IaC 멀티 에이전트 하네스. CI 파이프라인(build/test 게이트) → IaC·환경(terraform plan + OPA policy-as-code 결정론 검증) → 릴리스·배포 결정(canary·rollback·feature-flag, trust-tier 단계적 자율) → 전달 안정성 가드(DORA 통제)의 4단계를 매 단계 승인 게이트로 진행한다. 기본 읽기 전용이며 어떤 쓰기·apply·deploy도 사람 사전 승인 후 제안→사람 집행이다.",
   "author": {
     "name": "seungah.hong",

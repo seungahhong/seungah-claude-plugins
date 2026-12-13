@@ -73,7 +73,7 @@
       {
         "text": "[axis-cards/compose-not-12] 방법론×계층을 12개 셀로 미리 물질화하지 않고 references/matrix/에 방법론 카드 4개(methodology-{smoke,sanity,regression,nightly}.md) + 계층 카드 3개(layer-{unit,integration,e2e}.md)를 두고, Phase 2가 각 AC를 필요한 시점에 두 축을 조합해 상황에 맞는 테스트로 라우팅한다(_index.md §2 절차: Step0 스코프→슬라이스→계층 배정→방법론 멤버십(비배타·다중)→조합 강도 lookup으로 상황 선택→계획행). 조합은 다중 멤버십이지 독립된 4번째 유형이 아니다.",
         "passed": true,
-        "evidence": "references/matrix/_index.md(§0 직교성·§1 스코프 가드·§2 라우팅 절차·§3 조합 강도 lookup·§4 축 카드 목록·§5 정직성). 방법론 카드 4 + 계층 카드 3(각 7절). SKILL.md Phase 2 항목 1(축 카드 조합 라우팅)·항목 3(계획표 계층·방법론·조합강도 열). principles §4.5(축 카드 조합 라우팅). research/matrix-criteria-2025.md §3(조합 강도 lookup). 근거: ISO/IEC/IEEE 29119-1:2022 §4.4.6(regression=design/execution choice, 계층 직교)·ISTQB·SWE@Google test sizes."
+        "evidence": "references/matrix/_index.md(§0 직교성·§1 스코프 가드·§2 라우팅 절차·§3 조합 강도 lookup·§4 축 카드 목록·§5 정직성). 방법론 카드 4(각 6절) + 계층 카드 3(각 7절). SKILL.md Phase 2 항목 1(축 카드 조합 라우팅)·항목 3(계획표 계층·방법론·조합강도 열). principles §4.5(축 카드 조합 라우팅). research/matrix-criteria-2025.md §3(조합 강도 lookup). 근거: ISO/IEC/IEEE 29119-1:2022 §4.4.6(regression=design/execution choice, 계층 직교)·ISTQB·SWE@Google test sizes."
       },
       {
         "text": "[scope-guard/within-selection] 테스트는 사용자가 Phase 1에서 선택한 (방법론 집합)×(계층 집합) 안에서만 추가된다. 자연 계층/방법론이 미선택이면 선택된 것으로 push-down/up하거나 '선택 스코프 밖 — 추가 안 함'으로 표기하고 사용자에게 스코프 확장을 문의한다(임의 추가 금지). 이 스코프 가드는 3개 승인 게이트와 동급 불변식이다.",

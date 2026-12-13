@@ -63,8 +63,8 @@ RED:   다음 테스트 → 실패  |  GREEN: 최소 코드로 통과  (반복)
 빈 데이터 반환 → 쓰기/읽기 → 수정(update) → 동시성 안전
 ```
 ```typescript
-beforeEach(() => { tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'test-')); });
-afterEach(() => { await fs.rm(tmpDir, { recursive: true, force: true }); });
+beforeEach(async () => { tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'test-')); });
+afterEach(async () => { await fs.rm(tmpDir, { recursive: true, force: true }); });
 ```
 
 ### 파서/변환기

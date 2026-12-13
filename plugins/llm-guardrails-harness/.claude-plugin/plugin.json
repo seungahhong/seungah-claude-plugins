@@ -1,7 +1,7 @@
 {
   "name": "llm-guardrails-harness",
-  "version": "0.1.1",
-  "description": "LLM/에이전트 애플리케이션의 안전을 모델의 자기 정렬이나 시스템 프롬프트 신뢰가 아니라 모델 바깥의 외부·인라인 제어 평면으로 요청 시점에 강제하는 런타임 가드레일 하네스. 위협 모델링·정책(OWASP LLM Top 10 2025) → 입력 레일(주입·탈옥 탐지) → 출력·검색 레일(PII·독성·grounding·untrusted 청크) → 행동 강제·적대 검증(최소 권한 tool 스코핑·사람 게이트·ASR/FPR)의 4단계를 매 단계 승인 게이트로 진행한다. fail-closed·다층 방어가 기본이며, 가드레일은 위험을 줄이지 제거하지 않는다.",
+  "version": "0.2.0",
+  "description": "LLM/에이전트 애플리케이션의 안전을 시스템 프롬프트 신뢰가 아니라 모델 바깥의 외부·인라인 제어 평면으로 요청 시점에 강제하는 런타임 가드레일 하네스. 위협 모델링·정책(OWASP LLM·Agentic Top 10, 내부/외부 결정) → 입력 레일(계단식 주입·탈옥 탐지·토픽 컨트롤·PII) → 출력·검색 레일(grounding PASS/보류/FAIL·untrusted 청크) → 행동 강제·적대 검증(결정론 tool 가드·적응형 공격 ASR/FPR)의 4단계를 승인 게이트로 진행한다. fail-closed·다층 방어가 기본이며, 가드레일은 위험을 줄이지 제거하지 않는다.",
   "author": {
     "name": "seungah.hong",
     "email": "ssingah1030@gmail.com"

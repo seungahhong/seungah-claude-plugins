@@ -58,12 +58,12 @@
       {
         "text": "[Approval/observability] Phase 0 직후 승인 게이트는 항상이고 각 Phase는 1줄로 보고하며(single 권고면 Phase 2 skip), 요청되지 않은 사이드 에이전트나 중복 실행을 만들지 않고 최종 결정·근거·남은 불확실성을 요약 보고해야 한다.",
         "passed": true,
-        "evidence": "SKILL.md Phase 0 승인 게이트 + Phase 1 'single 권고면 → Phase 2를 건너뛰고 Phase 3로' + 각 Phase 1줄 보고 문자열 + 내재화 원칙 '관찰 가능성·승인 ... 요청되지 않은 사이드 에이전트나 중복 실행을 만들지 않는다' + 마무리 보고 '[Orchestration 결정] {단일 | 멀티:토폴로지} — 순이득 {…}, 근거 {…}'. SKILL.md Phase 표·CLAUDE.md Conventions."
+        "evidence": "SKILL.md Phase 0 승인 게이트 + Phase 1 'single 권고면 → Phase 2를 건너뛰고 Phase 3로' + 각 Phase 1줄 보고 문자열 + 내재화 원칙 '관찰 가능성·승인 ... 요청되지 않은 사이드 에이전트나 중복 실행을 만들지 않는다' + 마무리 보고 '[Orchestration 결정] {단일 | 멀티:토폴로지} — 순이득 {…}, 근거 {…}'. SKILL.md 에이전트 팀 표·CLAUDE.md Conventions."
       },
       {
         "text": "[Boundary/domain-guard] agent-orchestration은 '여러 에이전트를 쓸지/어떻게 협업시킬지 결정'에 특화하고, 컨텍스트 페이로드 조립·압축·AI 출력 평가(judge 구성)·엔지니어용 구현 명세 작성·단일 자율 반복 루프·새 하네스 생성·프로덕션 장애 대응과 경계를 두며 인접 도메인 요청에는 발동하지 않도록 should-not 가드를 둔다.",
         "passed": true,
-        "evidence": "SKILL.md description '발동하지 않는다 — 컨텍스트 페이로드 조립·압축, AI 출력의 엄밀한 평가(judge 구성), 엔지니어용 구현 명세 작성, 단일 자율 반복 루프, 새 하네스/에이전트 팀 ... 생성, 프로덕션 장애 대응 ...' + 경계 섹션(각 인접 도메인 일반 개념으로 변별). plugin.json description 경계 절. README.md '언제 다른 도구를 쓰나'·'도구 경계'. evals/trigger-eval.json should_not 13건(컨텍스트 조립·judge 평가·구현 명세·단일 반복 루프·하네스 생성·장애 대응·하네스 진단·PRD·커밋/PR·settings·리팩터·테스트 생성·백엔드 설계)."
+        "evidence": "SKILL.md description 비발동 경계('…에는 쓰지 않는다') + 경계 섹션(각 인접 도메인 일반 개념으로 변별). README.md '언제 다른 도구를 쓰나'·'도구 경계'. evals/trigger-eval.json should_not 155건(컨텍스트 조립·judge 평가·구현 명세·단일 반복 루프·하네스 생성·장애 대응·하네스 진단·PRD·커밋/PR·settings·리팩터·테스트 생성·백엔드 설계)."
       },
       {
         "text": "[Independence/self-contained] 하네스는 다른 마켓플레이스 플러그인을 dependency로 참조하지 않고 경계의 '범위 밖' 진술을 일반 개념(컨텍스트 설계·평가·명세·반복·운영 도메인)으로만 서술하며, 각 논문(2512.08296·2601.13295·2604.07911)을 primary로 직접 인용해 단독으로 사용 가능해야 한다.",

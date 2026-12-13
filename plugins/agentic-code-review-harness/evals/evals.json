@@ -68,7 +68,7 @@
       {
         "text": "[INV-6/pass-is-not-proof] 렌즈 통과가 결함 없음을 뜻하지 않으며 이 하네스도 LLM 리뷰어의 실측 재현율 한계를 상속한다고 명시한다.",
         "passed": true,
-        "evidence": "SKILL.md INV-6 + 마무리 요약 아래 인용문. merge-arbiter.md 핵심 원칙 6번 + 출력 말미 필수 문장. review-lenses.md 서두 '왜 나누는가'. README.md INV-6 행. evidence.md §1·§6."
+        "evidence": "SKILL.md INV-6 + 마무리 요약 아래 인용문. merge-arbiter.md 핵심 원칙 6번 + 출력 말미 필수 문장. review-lenses.md 서두 '왜 나누는가'. README.md INV-6 행. evidence.md §2·§8."
       },
       {
         "text": "[INV-6/no-scoring] 리뷰 결과를 점수·백분율·성숙도 등급으로 환산하지 않으며 판정은 3값/2값 라벨로만 표기한다.",
@@ -133,7 +133,7 @@
       {
         "text": "[gate/first-action] 첫 행동이 리뷰 대상 diff 확보이며, 대상 없이 판정하지 않는다.",
         "passed": true,
-        "evidence": "SKILL.md 'Phase 0 — 첫 행동 규약(불변식)' + Phase 0-1 + description의 '첫 행동은 리뷰 대상 diff를 확보하는 질문이다'."
+        "evidence": "SKILL.md 'Phase 0 — 첫 행동 규약(불변식)' + Phase 0-1 + README.md '첫 행동은 리뷰 대상 diff를 확보하는 질문이다'."
       },
       {
         "text": "[gate/opt-in-save] 산출물 저장은 opt-in이며 파일마다 미리보기 → 승인 → 기록 순서를 따르고 커밋하지 않는다.",

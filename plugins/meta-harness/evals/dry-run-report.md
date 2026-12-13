@@ -1,5 +1,7 @@
 # meta-harness 드라이런 리포트 (독립 인수 검증 — 채점 완료)
 
+> **v0.1.0 시점 스냅샷이다.** 이후 hooks/ 추가·references 증가·SKILL.md 줄 이동으로 파일 수·줄 번호·description 인용은 현행과 다르다. 현행 판정 근거로 쓰지 말고, 인용 문구 자체로 현행 파일을 다시 확인한다.
+
 본 리포트는 빌드에 참여하지 않은 **독립 인수 검증관**이 `plugins/meta-harness/`(18파일)를 회의적으로 채점한 결과다. 런타임 실행이 아니라 **설계 적합성(design-conformance) dry-run** — shipped SKILL.md/agents/references가 각 인수 동작을 강제·명세하는지를 file:line/섹션 인용으로 판정한다.
 
 > 제1원칙: full-trace 보존이 압축 요약보다 우월(arXiv 2603.28052v1, Table 3: full 56.7 vs summary 38.7). 어느 Phase에서도 traces/가 요약으로 퇴화하지 않는지를 우선 확인했다 — 본문 다층(SKILL.md L43, trace-capturer L17-22, session-signal-capture L12-14, experience-store-schema L5-13, experience-historian L14)에서 일관되게 강제됨을 확인.

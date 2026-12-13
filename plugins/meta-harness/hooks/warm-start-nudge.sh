@@ -5,7 +5,7 @@
 #
 # 왜 SessionStart인가(라이프사이클 선택 근거):
 #   - "세션 시작마다 컨텍스트 주입"은 SessionStart event의 정석 용도다. SessionStart는 차단 불가 event이고,
-#     exit 0 의 stdout이 Claude 컨텍스트에 추가된다(공식 문서 의역 — 영어 원문 verbatim은 미확보, 등급은 skills/meta-harness/references/hooks-grounding.md 참조).
+#     exit 0 의 stdout이 Claude 컨텍스트에 추가된다(공식 문서 [VERBATIM] — 등급·원문은 skills/meta-harness/references/hooks-grounding.md 참조).
 #   - self-heal-capture(UserPromptSubmit)가 적재만 하던 신호를, healer(/meta-harness)를 매번 수동 호출하지 않아도
 #     세션 시작 시 표면화해 cross-session 기억의 가치를 살린다(상황→event 선택은 hook-lifecycle.md §3).
 #   - (근거: code.claude.com/docs/en/hooks · /docs/en/hooks-guide,

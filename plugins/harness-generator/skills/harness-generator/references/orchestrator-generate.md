@@ -16,7 +16,7 @@
 모든 오케스트레이터는 동일한 외형을 갖는다.
 
 ```
-Phase 0  컨텍스트 확인     이전 산출물(_workspace/) 검사 → 초기/후속/부분 재실행 자동 판별
+Phase 0  컨텍스트 확인     이전 산출물(_workspace/) 검사 → 초기/부분 재실행/새 실행 자동 판별
 Phase 1  준비             입력 분석, _workspace/ 생성, 모드 선언
 Phase 2..N  주요 작업      도메인 본 작업 (모드별 실행)
 Phase 마지막  정리         통합 산출물, _workspace/ 보존/이동, 결정 이력
@@ -45,7 +45,7 @@ description: {도메인} 워크플로우를 처음부터 끝까지 실행한다.
 **에이전트 팀** — 팀원 간 직접 통신과 공유 작업 목록으로 자체 조율.
 
 ## Phase 0 — 컨텍스트 확인
-- `_workspace/` 검사 → 초기 / 후속 / 부분 재실행 판별
+- `_workspace/` 검사 → 초기 / 부분 재실행 / 새 실행 판별
 - 결과를 사용자에게 1줄 보고 후 진행 승인
 
 ## Phase 1 — 준비
@@ -77,7 +77,7 @@ TaskCreate(
 - 팀 종료
 - `_workspace/` 보존 (다음 후속 실행을 위해)
 - 변경/결정 이력 1줄 갱신
-- CLAUDE.md Change History에 1줄 추가
+- `CHANGELOG.md` 표에 1줄 추가
 
 ## 데이터 전달
 - 작업: TaskCreate / TaskUpdate
@@ -113,8 +113,8 @@ description: ...
 ## Phase 1 — 준비 (공통)
 
 ## Phase 2 — 병렬 호출
-- Agent(subagent_type="general-purpose", model="opus", run_in_background=true,  prompt="...A...")
-- Agent(subagent_type="general-purpose", model="opus", run_in_background=true,  prompt="...B...")
+- Agent(subagent_type="{agent-a-name}", model="opus", run_in_background=true,  prompt="...A...")
+- Agent(subagent_type="{agent-b-name}", model="opus", run_in_background=true,  prompt="...B...")
 - (필요 시 동기 호출)
 
 ## Phase 3 — 결과 수집
@@ -162,4 +162,4 @@ description: ...
 5. **description에 후속 작업 키워드 포함** — "재실행", "업데이트", "수정", "보완", "이전 결과 기반으로".
 6. **모든 Agent 호출에 `model: "opus"` 명시** — 빠뜨리면 추론 품질 보장 못 함.
 7. **`commands/`를 자동 생성하지 않음** — 오케스트레이터는 스킬로 충분.
-8. **CLAUDE.md 포인터 등록을 마지막 단계에 포함** — 트리거 규칙 + 변경 이력 1줄.
+8. **CLAUDE.md 포인터 등록을 마지막 단계에 포함** — 트리거 규칙 + 불변식(변경 이력은 `CHANGELOG.md`).

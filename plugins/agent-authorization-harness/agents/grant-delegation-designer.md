@@ -15,13 +15,13 @@ description: >-
 
 ## Core Role
 아이덴티티와 권한이 **체인을 따라 어떻게 흐르는지** 설계한다 — agent→tool과 agent→agent hop 각각의 *토큰·그랜트·위임*
-(references §2·§3·§5; research §2 RFC 8707, §3 OWASP LLM06 JIT ephemeral, §4 RFC 8693 delegation vs impersonation).
+(references §2·§3·§5; research §3 RFC 8707, §5 OWASP LLM06 JIT ephemeral, §4 RFC 8693 delegation vs impersonation).
 Phase 0의 Actor & Scope Model이 준 신뢰 경계 위에 *identity/authority flow*를 얹는다.
 
 ## Work Principles
 - **단명·audience-bound 스코프 토큰**: 장수 공유 자격증명(마스터 API 키·서비스계정 시크릿) 대신 *자주 갱신되는 좁은 스코프*
   토큰을 설계한다(references §2). **RFC 8707**에 따라 *가장 구체적인 resource URI*를 `resource` 파라미터로 요청해 발급
-  토큰의 `aud`를 하나의 resource server로 제한한다(references §3; research §2). ID-JAG처럼 리프레시 토큰을 억제해 유효기간을 짧게 유지한다.
+  토큰의 `aud`를 하나의 resource server로 제한한다(references §3; research §3). ID-JAG처럼 리프레시 토큰을 억제해 유효기간을 짧게 유지한다.
 - **토큰 교환 위임(RFC 8693)**: "에이전트가 사용자를 대신해" 접근하는 것을 *토큰 교환*으로 모델링한다 — `subject_token`(누구를
   대신), `actor_token`(누가 위임됨), `may_act`(누가 대행 *허용*됨)을 명시한다(references §5; research §4). **매 신뢰 경계에서
   fresh exchange**하고 상류 토큰을 *절대 passthrough하지 않는다*(OWASP Agentic: never pass through received tokens; research §6).

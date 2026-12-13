@@ -46,7 +46,7 @@ AI 에이전트가 도구를 쓰고 다른 에이전트와 협업하는 시스�
 |-------|------|---------|--------|
 | 0 | 신뢰·스코프 모델링 (Trust & Scope Modeling) | 참여자(subject/actor/client/resource + authN vs authZ authority) 열거·접촉 도구/리소스/에이전트 매핑·최소 스코프·신뢰 경계 | 승인 게이트 |
 | 1 | 그랜트·위임 설계 (Grant & Delegation Design) | 단명 audience-bound 토큰(RFC 8707)·토큰 교환 위임(RFC 8693 `may_act`)·매 경계 fresh exchange·no passthrough·표준 그랜트 | 1줄 보고 |
-| 2 | 동의·집행 설계 (Consent & Enforcement Design) | 인증/인가 분리·deny-by-default·민감 스코프 사람 동의 게이트·end-to-end audience 검증·감사 로깅 | 민감 스코프 동의 게이트 |
+| 2 | 동의·집행 설계 (Consent & Enforcement Design) | 인증/인가 분리·deny-by-default·민감 스코프 사람 동의 게이트·end-to-end audience 검증·감사 로깅 | 1줄 보고 (사람 동의 게이트는 이 단계가 *설계하는 산출물*) |
 | 3 | 적대적 인가 검증 (Adversarial Authorization Verification) | confused-deputy·토큰 재생/passthrough·스코프 크리프·무제한 위임 상대 적대 검증·위협 분석 | 1줄 보고 |
 
 > **산출물은 설계 + red-team 분석이지 배포가 아니다.** Keycloak/Athenz/Kubernetes를 세우는 것은 인프라 작업으로 범위 밖이다.
@@ -56,7 +56,7 @@ AI 에이전트가 도구를 쓰고 다른 에이전트와 협업하는 시스�
 ## 사용법
 
 스킬을 발동시키는 발화(위 "언제 쓰나")를 입력하면 오케스트레이터가 Phase 0부터 진행한다. Phase 0(신뢰·스코프 모델링) 직후
-승인 게이트, Phase 2의 민감/비가역 스코프에 사람 동의 게이트가 있다.
+승인 게이트가 있다. Phase 2는 민감/비가역 스코프에 대한 사람 동의 게이트를 *설계*한다(하네스 실행 중의 게이트가 아니라 설계 산출물).
 
 ## 언제 다른 도구를 쓰나 (도구 경계)
 

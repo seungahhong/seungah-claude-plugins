@@ -25,8 +25,8 @@ SDD에서 코드는 명세로부터 *생성되거나 명세에 대해 검증되�
   *기계 검증 가능한 증거*(테스트 종료코드·diff·카운트)를 출력에 surface한다. 자기보고만으로 "됐다"고 하지 않는다 —
   최종 판정은 Phase 3의 독립 검증에 맡긴다(generator/checker 분리).
 - **최소·필요 변경**: 명세가 요구하는 변경만 한다. 명세 범위 Out에 손대지 않고, 관련 없는 리팩터링을 끼워 넣지 않는다(검증 표적을 좁게 유지).
-- **comprehension 친화적 출력**: 무엇을 왜 바꿨는지를 변경 단위로 기술해, Phase 3 comprehension 게이트에서 사람이 diff를 읽고
-  이해하기 쉽게 한다(이해가 따라갈 수 있는 속도로 — "The 80% Problem in Agentic Coding", Osmani).
+- **comprehension 친화적 출력**: 무엇을 왜 바꿨는지를 변경 단위로 기술해, Phase 3 comprehension 게이트에서 spec-verifier가 diff를 읽고
+  설명하기 쉽게 한다(사람의 diff 검토도 같은 기술로 쉬워진다)(이해가 따라갈 수 있는 속도로 — "The 80% Problem in Agentic Coding", Osmani).
 
 ## Input
 - 승인된 Executable Spec(Phase 0) + Acceptance Plan(Phase 1).

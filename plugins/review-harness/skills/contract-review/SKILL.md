@@ -2,7 +2,7 @@
 name: contract-review
 description: "BE의 API 계약(OpenAPI/스키마)을 FE 착수 전에 완결성·호환성·소비자 요구 충족 관점으로 리뷰하는 게이트 스킬. 계약을 구현 후 산출물이 아니라 선합의 SoT로 끌어올려 FE가 mock으로 병렬 착수하게 한다. 사용자가 '계약 리뷰', 'OpenAPI 점검', 'API 계약', '스펙 완결성', 'breaking change', '계약 깨짐', 'Pact', '소비자 계약', 'consumer-driven', 'FE 착수 준비', 'contract-first', '계약 우선', 'API 스펙 검수', 'oasdiff', 'spectral' 등을 언급할 때 사용한다. 읽기 위주 정적 분석이며, 실제 API 호출·계약 합의 자체는 범위 밖이다."
 disable-model-invocation: true
-allowed-tools: Bash(find:*), Bash(grep:*), Read, Grep, Glob
+allowed-tools: Bash(find:*), Bash(grep:*), Bash(command -v:*), Bash(spectral:*), Bash(npx --no-install @stoplight/spectral-cli:*), Bash(oasdiff:*), Read, Grep, Glob
 ---
 
 # Contract Review — API 계약 핸드오프 게이트
@@ -203,7 +203,8 @@ AI가 코드에서 계약을 추론하는 작업의 타당성 근거: 한 연구
 
 판정 기준:
 - 완결성 FAIL 0건 + 소비자 미커버 0건 → 신규 계약 UNBLOCKED
-- 위 + breaking 변경에 SemVer/소비자 통지 합의 완료 → 변경 계약 UNBLOCKED
+- 위 + breaking 변경에 SemVer/소비자 통지 합의 완료 + drift 0건(Phase 4를 돈 모드) → 변경 계약 UNBLOCKED
+- drift 점검 모드(Phase 4만): FE 착수 판정은 하지 않는다 — drift 0건이면 "drift 해소", 아니면 "drift N건"과 항목만 보고한다
 - 하나라도 미충족 → BLOCKED, 미해결 항목을 아래에 명시
 
 ## 6. FE-unblock 체크리스트 (미해결 항목)

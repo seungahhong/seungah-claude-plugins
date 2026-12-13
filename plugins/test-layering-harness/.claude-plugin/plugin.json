@@ -1,6 +1,6 @@
 {
   "name": "test-layering-harness",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "인수조건(AC, Given-When-Then)을 방법론(Smoke/Sanity/Regression/Nightly)×계층(Unit/Integration/E2E)으로 나눠 CI 단계별 테스트 계획을 세우고, 계획→개별→최종 3단계 승인을 거쳐 테스트를 하나씩 생성·적용하는 인터랙티브 스킬. 저장소를 감지해 테스트 구성 프리셋을 추천하고, 사용자가 고른 방법론·계층 안에서만 테스트를 추가한다. unit·integration은 항상 mock, E2E는 smoke(실제 API)·regression(mock·live)만 만들며, 테스트 제목에 인수조건 ID([AC-1.2])를 붙인다. 생성한 테스트는 직접 실행해 결과를 확인한다.",
   "author": {
     "name": "seungah.hong",

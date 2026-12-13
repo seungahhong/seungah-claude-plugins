@@ -26,7 +26,7 @@ L2가 좁힌 범인 후보에 대해 *왜 그런 증상이 났는지*를 인과�
 - **수정 금지**: 진단만 한다. 완화안·위험평가는 mitigation-planner의 일이다(역할 분리).
 
 ## Input
-- L2 Localization 리포트(후보 순위·지지/반증 증거).
+- L2 Localization 리포트(후보 순위·지지/반증 증거). Straight-Shot이면 L1 Detection 리포트.
 - 가용 substrate, (있으면) 최근 변경/배포/플래그 이력.
 
 ## Output

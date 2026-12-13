@@ -4,7 +4,8 @@
 > *요청 시점에* 강제하는 도메인 무관 멀티 에이전트 런타임 가드레일 하네스.
 
 근거: **OWASP Top 10 for LLM Applications 2025 · NVIDIA NeMo Guardrails(5 rail types) · Llama Guard(arXiv:2312.06674) ·
-SoK: Evaluating Jailbreak Guardrails(arXiv:2506.10597)**.
+SoK: Evaluating Jailbreak Guardrails(arXiv:2506.10597)** + (v0.2.0) LY 기술블로그 외부 가드레일 사례 · LlamaFirewall ·
+The Attacker Moves Second(arXiv:2510.09023) · Bypassing LLM Guardrails(arXiv:2504.11168) · ToolGuards · OWASP Agentic Top 10 2026.
 
 ## 설치
 
@@ -27,6 +28,10 @@ AI 에이전트가 LLM/에이전트 앱을 *만들거나 강화*할 때, 안전�
 - **레일 taxonomy** — input·dialog·output·retrieval·execution 레일이 요청 라이프사이클의 서로 다른 지점을 지킨다. 각
   레일은 pass/block뿐 아니라 *재작성/마스킹*도 한다.
 - **가드레일도 공격 가능한 LLM** — 단일 레일은 은탄환이 아니다. 다층 방어 + 최소 권한 + 사람 승인으로 겹친다.
+- **싸고 결정론적인 것부터** — 결정론 규칙 → 경량 분류기 → LLM 판정의 계단식으로 애매한 입력만 올린다. 판정마다 정책
+  버전·가드레일 모델 버전을 남겨 재현한다(내부 시스템 프롬프트 규칙 누적의 대안).
+- **검색 유사도는 근거가 아니다** — grounding은 근거 검색과 지지 판정을 나누고 PASS/보류/FAIL로 낸다. 보류는 통과가 아니다.
+- **공격자는 두 번째로 움직인다** — 고정 공격으로 낸 "ASR≈0"은 근거가 아니다. 문자 주입·대리 모델 전이·적응형 공격으로 평가한다.
 
 이 위에서 본 하네스는 **위협 모델링 → 입력 레일 → 출력·검색 레일 → 행동 강제·적대 검증**의 4단계를 운영하며, 마지막에
 레일 전체를 red-team해 **ASR(놓친 공격)** 과 **FPR(과차단)** 을 함께 측정한다.
@@ -41,15 +46,18 @@ AI 에이전트가 LLM/에이전트 앱을 *만들거나 강화*할 때, 안전�
 - "RAG 출력에 **grounding/환각 점검**과 **untrusted 컨텍스트 필터링**을 추가해줘"
 - "내 가드레일을 **red-team**하고 **ASR 대 FPR**을 보고해줘"
 - "외부 **정책 엔진**으로 내 LangChain 에이전트가 호출 가능한 tool을 스코핑해줘"
+- "시스템 프롬프트에서 **서비스 정의**를 뽑아 **토픽 컨트롤**을 만들고, 가벼운 분류기 먼저·애매한 건 LLM으로 **계단식** 구성해줘"
+- "RAG 답변을 응답 직전에 근거로 검증해 **PASS·보류·FAIL**로 나누는 grounding 레일을 붙여줘"
+- "인젝션 분류기가 **문자 주입·적응형 공격**에 버티는지 red-team하고 **오탐·미탐 데이터**도 만들어줘"
 
 ## 4단계
 
 | Phase | 이름 | 하는 일 | 게이트 |
 |-------|------|---------|--------|
-| 0 | 위협 모델링·정책 정의 (Threat-Model & Policy Definition) | 앱 → OWASP LLM Top 10 2025 매핑·콘텐츠/행동 카테고리 목록화·fail-closed 정책·레일 배치 결정 | 승인 게이트 |
-| 1 | 입력 레일 (Input Rails) | 모델 호출 전 jailbreak/injection 탐지·Llama-Guard 스타일 입력 분류(SAFE/UNSAFE+카테고리)·요청 거부/재작성 | 1줄 보고 |
-| 2 | 출력·검색 레일 (Output & Retrieval Rails) | 생성 후 PII 리댁션·독성/정책 필터·grounding 점검 + 검색 시점 untrusted 청크 필터링(indirect injection) | 1줄 보고 |
-| 3 | 행동 강제·적대 검증 (Agent-Action Enforcement & Adversarial Verification) | 최소 권한 tool 스코핑·인자/결과 검증·비가역 행동 사람 승인 게이트 + red-team(ASR/FPR) | 배포 사람 게이트 |
+| 0 | 위협 모델링·정책 정의 (Threat-Model & Policy Definition) | 앱 → OWASP LLM Top 10 2025(+Agentic ASI) 매핑·내부/외부 결정·콘텐츠/행동 카테고리·서비스 정의·fail-closed 정책·레일 배치와 계단·판정 로그 계약 | 승인 게이트 |
+| 1 | 입력 레일 (Input Rails) | 문자 주입 정규화·계단식 jailbreak/injection 탐지·Llama-Guard 스타일 입력 분류(SAFE/UNSAFE+카테고리)·토픽 컨트롤·PII 마스킹·요청 거부/재작성 | 1줄 보고 |
+| 2 | 출력·검색 레일 (Output & Retrieval Rails) | 생성 후 PII 리댁션·독성/정책 필터·grounding 3상태(PASS/보류/FAIL) 검증 + 검색 시점 untrusted 청크 필터링(indirect injection) | 1줄 보고 |
+| 3 | 행동 강제·적대 검증 (Agent-Action Enforcement & Adversarial Verification) | 최소 권한 tool 스코핑·결정론 코드 가드·피해 반경 상한·비가역 행동 사람 승인 게이트 + 적응형 red-team(ASR/FPR·문자 주입·전이)·FP/FN 백로그 | 배포 사람 게이트 |
 
 > 이 하네스는 **런타임 인라인 강제**를 설계한다 — 레일은 라이브 요청 경로에서 텔레메트리와 함께 실행되며, Phase 3의
 > red-team은 레일을 *검증*할 뿐 산출물이 아니다(오프라인 채점과 구분).
@@ -80,14 +88,21 @@ AI 에이전트가 LLM/에이전트 앱을 *만들거나 강화*할 때, 안전�
 설계는 아래 1차 자료 정독에 기반한다. 상세 인용·신뢰도·CAVEAT는
 [skills/llm-guardrails-harness/references/llm-guardrails-harness-research.md](skills/llm-guardrails-harness/references/llm-guardrails-harness-research.md) 참조.
 
-- **[HIGH]** OWASP Top 10 for LLM Applications 2025 — LLM01 Prompt Injection … LLM06 Excessive Agency (콘텐츠/행동 위험 카탈로그).
-- **[HIGH]** NVIDIA NeMo Guardrails — Guardrails Process / 5 rail types(input·dialog·output·retrieval·execution).
-- **[HIGH]** Llama Guard(arXiv:2312.06674) — LLM 기반 input-output safeguard, SAFE/UNSAFE + 카테고리 분류.
-- **[HIGH]** SoK: Evaluating Jailbreak Guardrails(arXiv:2506.10597) — ASR/FPR, adaptive-attack bypass.
-- **[HIGH]** OWASP LLM Prompt Injection Prevention Cheat Sheet — 가드레일 LLM 자체가 injectable·방어심층·최소 권한·사람 승인.
+- **[GOLD]** OWASP Top 10 for LLM Applications 2025 — LLM01 Prompt Injection … LLM06 Excessive Agency (콘텐츠/행동 위험 카탈로그).
+- **[GOLD]** NVIDIA NeMo Guardrails — Guardrails Process / 5 rail types(input·dialog·output·retrieval·execution).
+- **[GOLD]** Llama Guard(arXiv:2312.06674) — LLM 기반 input-output safeguard, SAFE/UNSAFE + 카테고리 분류.
+- **[GOLD]** SoK: Evaluating Jailbreak Guardrails(arXiv:2506.10597) — ASR/FPR, adaptive-attack bypass.
+- **[GOLD]** OWASP LLM Prompt Injection Prevention Cheat Sheet — 가드레일 LLM 자체가 injectable·방어심층·최소 권한·사람 승인.
 - **[MEDIUM]** Adaptive Evaluation of Out-of-Band Defenses(arXiv:2606.26479) — 에이전트 prompt injection 대상 적응형 평가.
+- **[CASE·MEDIUM]** LY Corporation 기술블로그 "AI 시대 필수 보안: 외부 가드레일 완벽 가이드" — 내부 vs 외부 가드레일, 5종 가드레일, 서비스 정의 토픽 컨트롤, grounding 3상태(기법 패턴만 이전·수치는 관찰값).
+- **[HIGH]** LlamaFirewall(arXiv:2505.03574) — 분류기+LLM 감사기 계층 구성과 ASR/utility 트레이드오프(벤더 자체 평가).
+- **[HIGH]** Llama Prompt Guard 2 모델카드 — 512토큰 창 분할 스캔·비영어 약점·미세조정 권장.
+- **[HIGH]** The Attacker Moves Second(arXiv:2510.09023) — 적응형 공격이 최신 방어 12종 대부분을 90%+ 우회.
+- **[MEDIUM]** Bypassing LLM Guardrails(arXiv:2504.11168) — 문자 주입 탐지 회피·오픈 가드 모델의 대리 모델 전이.
+- **[HIGH]** ToolGuards(arXiv:2507.16459) — 정책을 도구별 결정론 가드 코드로(단일 도메인 자체 보고).
+- **[GOLD]** OWASP Top 10 for Agentic Applications 2026 — ASI01~ASI10 에이전트 위협 축.
 
-> **정직성**: Tech-Verse S04 발표는 일부 사내 게이트웨이 사례이며 본 하네스는 *전이 가능한 코어*(레일 taxonomy + OWASP
+> **정직성**: Tech-Verse S04 발표와 LY 기술블로그 글은 사내 가드레일 사례이며 본 하네스는 *전이 가능한 코어*(레일 taxonomy + OWASP
 > 매핑 + 외부강제 원칙)만 일반화하지 특정 구현을 귀속하지 않는다. "개선 N% 보장"을 쓰지 않고 ASR/FPR은 세팅별
 > 관찰값이며, 가드레일은 위험을 *줄이는* 방어심층이지 *제거*가 아니다(적응형 공격자는 개별 레일을 우회, SoK arXiv:2506.10597).
 

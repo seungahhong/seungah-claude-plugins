@@ -17,7 +17,7 @@
 - **명시적 중단조건**: 통과·최대 반복·무진전·예산. 무한 루프 차단.
 - **승인 게이트·관찰성**: Phase 0 Goal Card 승인은 항상. 요청되지 않은 사이드 에이전트나 중복 실행을 만들지 않는다.
 - **stay-the-engineer(사람 통제점)**: 검증·이해(merge 전 diff 읽기, green CI ≠ 구현 완료)·판단(cognitive surrender 자가점검)·병렬 상한(orchestration tax)은 자동화로 넘기지 않는다. 루프가 좋아질수록 이 결함들이 *더 날카로워진다*.
-- **factory model(선택 레인)**: 여섯 빌딩블록(automations·worktrees·skills·plugins/connectors·sub-agents·external memory) 중 skills(하네스 자체)·sub-agents·external memory가 *기본 구현*이고(sub-agents는 실제 검증을 실행하는 강한 verifier로), automations·worktrees·connectors는 코어 흐름을 바꾸지 않는 *opt-in 레인*이다(상세 SKILL §8 / principles §8).
+- **factory model(선택 레인)**: 여섯 빌딩블록(automations·worktrees·skills·plugins/connectors·sub-agents·external memory) 중 skills(하네스 자체)·sub-agents·external memory가 *기본 구현*이고(sub-agents는 실제 검증을 실행하는 강한 verifier로), automations·worktrees·connectors는 코어 흐름을 바꾸지 않는 *opt-in 레인*이다(상세 SKILL '전체 그림(factory model)' 블록 / principles §8).
 - **경계**: 작업 산출물(코드·문서)을 검증 루프로 완성한다. 하네스 자체 진단·개선·새 하네스 생성·기획문서(PRD)·커밋/PR 리뷰·native `/loop`(시간 간격 폴링)은 범위 밖이다.
 - 5개 에이전트 협업 하네스이므로 오케스트레이터 SKILL.md의 모든 Agent 호출에 `model: "opus"`를 명시한다.
 

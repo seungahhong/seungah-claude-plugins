@@ -1,6 +1,6 @@
 {
   "name": "agent-orchestration",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "한 작업을 여러 에이전트로 병렬화할지·어떻게 협업시킬지를 판단 규칙으로 결정하고, 그 협업이 단일 에이전트 baseline을 실제로 능가하는지 적대적으로 검증하는 멀티 에이전트 하네스. 분해 가능성·도구 밀도 평가 → 아키텍처 결정(single/multi·토폴로지) → 협업 가드 설계(communication·commitment·expectation·컨텍스트 격리) → baseline 능가 검증의 4단계를 승인 게이트로 진행한다. 에이전트를 더 붙인다고 항상 이득이 아니며, 순이득을 증명하지 못하면 단일 에이전트를 권고한다.",
   "author": {
     "name": "seungah.hong",

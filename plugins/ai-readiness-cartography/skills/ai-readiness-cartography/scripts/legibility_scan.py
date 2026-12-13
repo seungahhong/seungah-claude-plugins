@@ -9,6 +9,7 @@
 
     auto-high    AST/토크나이저로 결정론적으로 판정. 거짓양성이 구조적으로 낮다.
     auto-med     결정론적으로 *후보*를 뽑되 사람/LLM 확인이 필요하다.
+    auto-low     제네릭 언어 정규식 선언 기반 결정론 판정. auto-med보다 거짓양성이 높다.
     heuristic    근거가 약하거나 없다. 진단 정보로만 쓴다.
     report-only  판정하지 않는다. 목록만 제공한다.
 
@@ -159,7 +160,7 @@ PY_RESERVED = frozenset(keyword.kwlist) | frozenset(dir(builtins))
 RE_SPHINX_PARAM = re.compile(r"^\s*:param\s+(?:[\w\[\],. |]+\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*:")
 RE_GOOGLE_SECTION = re.compile(r"^\s*(Args|Arguments|Parameters)\s*:\s*$")
 RE_GOOGLE_PARAM = re.compile(r"^\s{1,}\*{0,2}([A-Za-z_][A-Za-z0-9_]*)\s*(?:\([^)]{0,80}\))?\s*:")
-RE_OTHER_SECTION = re.compile(r"^\s*(Returns|Raises|Yields|Example|Examples|Attributes|Note|Notes)\s*:\s*$")
+RE_OTHER_SECTION = re.compile(r"^\s*(Returns|Raises|Yields|Example|Examples|Attributes|Note|Notes)\s*:")
 RE_NUMPY_PARAM_HDR = re.compile(r"^\s*(Parameters)\s*$")
 
 # 제네릭(비-Python) 선언 추출 — 단순 패턴, 백트래킹 안전.
@@ -323,6 +324,10 @@ def iter_source_files(root: Path, max_files: int, skipped: list[dict[str, str]])
                 continue
             if path.is_symlink():
                 skipped.append({"file": relpath(path, root), "reason": "symlink"})
+                continue
+            if not path.is_file():
+                # FIFO·소켓·장치 파일은 read_bytes()에서 영구 블록될 수 있다(신뢰할 수 없는 저장소 전제).
+                skipped.append({"file": relpath(path, root), "reason": "not-regular-file"})
                 continue
             try:
                 size = path.stat().st_size
@@ -1019,9 +1024,15 @@ def _masked_body(path: Path, src: str) -> str:
     return _mask(src, (RE_JS_TEMPLATE, RE_JS_STRING, RE_JS_BLOCK_COMMENT, RE_JS_LINE_COMMENT))
 
 
-def is_test_file(path: Path) -> bool:
+def is_test_file(path: Path, root: Path | None = None) -> bool:
     name = path.name.lower()
-    parts = {seg.lower() for seg in path.parts}
+    rel = path
+    if root is not None:
+        try:
+            rel = path.relative_to(root)
+        except ValueError:
+            pass
+    parts = {seg.lower() for seg in rel.parts[:-1]}
     if parts & {"__tests__", "__test__", "tests", "e2e", "cypress", "playwright", "spec"}:
         return True
     return (".test." in name or ".spec." in name
@@ -1145,7 +1156,7 @@ def scan_tests(path: Path, src: str, state: ScanState) -> None:
 
     **존재·개수에 가점하지 않는다** — 통제 연구상 올바른 설명의 LLM 이해 이득은 유의하지 않고
     오도 설명만 측정 가능하게 해롭다(비대칭). 그래서 후보는 **모호·오도 제목**뿐이다."""
-    if "tests" not in state.axes or not is_test_file(path):
+    if "tests" not in state.axes or not is_test_file(path, state.root):
         return
     rel = relpath(path, state.root)
     state.test_files += 1
@@ -1294,7 +1305,7 @@ def build_report(state: ScanState, top: int) -> dict[str, Any]:
         "markup_report_only": {
             "note": "시맨틱 마크업 census. **가점·감점 어느 쪽으로도 점수가 아니다** — "
                     "랜드마크·button-vs-div를 격리해 LLM 이해 델타를 잰 연구는 없고, ARIA 볼륨은 "
-                    "오히려 탐지 오류와 상관한다(WebAIM·상관≠인과). 개입 후보는 명백한 결함(MK1~MK3)뿐.",
+                    "오히려 탐지 오류와 상관한다(WebAIM·상관≠인과). 결함 후보(MK1~MK3)는 참고용이며 대응 개입 클래스가 없다.",
             "stats": dict(sorted(state.markup_stats.items())),
         },
         "tests_report_only": {

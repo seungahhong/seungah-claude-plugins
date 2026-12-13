@@ -125,7 +125,7 @@ Phase 2의 통합 리포트, Phase 3의 수정 분기, Phase 4의 루프 종료 
 
 #### 1-A. `/simplify` 서브에이전트
 
-Agent 도구로 `code-simplifier` 서브에이전트를 spawn한다.
+Agent 도구로 `code-simplifier` 서브에이전트를 spawn한다(이 플러그인에 정의가 없는 외부 에이전트다 — spawn 실패 시 내장 `/simplify`로 폴백하고, 그것도 불가하면 사용자에게 알리고 이 항목만 건너뛴다).
 
 - 변경된 코드의 명확성·중복·가독성을 점검하고 **개선을 직접 적용**한다
 - 기능 변경은 금지 — 동작 동일성 유지
@@ -176,7 +176,7 @@ Agent 도구로 서브에이전트를 spawn하여 `../skills/qa-inspector/SKILL.
 
 ### Phase 2: 결과 통합 및 통보
 
-다섯 결과를 통합하여 사용자에게 보고한다.
+선택된 항목의 결과를 통합하여 사용자에게 보고한다.
 
 ```markdown
 # Review 라운드 N — 통합 리뷰 결과
@@ -234,7 +234,7 @@ Agent 도구로 서브에이전트를 spawn하여 `../skills/qa-inspector/SKILL.
 | Score | N      | ≥ 90    | ✅/⚠️/❌ |
 | LCP   | Ns     | ≤ 2.5s  | ✅/⚠️/❌ |
 | CLS   | N      | ≤ 0.1   | ✅/⚠️/❌ |
-| INP   | Nms    | ≤ 200ms | ✅/⚠️/❌ |
+| TBT (INP 대리 — Lighthouse 내비게이션 측정엔 INP가 없다) | Nms | ≤ 200ms | ✅/⚠️/❌ |
 
 ### 개선 기회
 
@@ -321,7 +321,7 @@ Agent 도구로 서브에이전트를 spawn하여 `../skills/qa-inspector/SKILL.
 - 수정 후 변경 diff를 사용자에게 보여준다
 - 수정이 다른 곳에 영향을 줄 수 있는 경우(공용 함수 시그니처 변경 등) 사용자 승인을 별도로 받는다
 
-수정 완료 후 **Phase 1로 돌아가** 동일한 5개 서브에이전트를 다시 병렬 실행한다 (라운드 카운터 +1).
+수정 완료 후 **Phase 1로 돌아가** Phase 0에서 선택된 항목만 다시 병렬 실행한다 (라운드 카운터 +1).
 
 ### Phase 4: 재리뷰 루프 종료 조건
 

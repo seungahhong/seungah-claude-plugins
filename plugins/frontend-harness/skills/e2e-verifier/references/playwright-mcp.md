@@ -55,7 +55,7 @@ npx playwright install chromium
 |------|-----------|---------------|
 | 브라우저 실행 | 사용자가 직접 Chrome 디버깅 모드 실행 | Playwright가 자동 실행/관리 |
 | 요소 식별 | CSS 선택자 기반 | 접근성 스냅샷(ref) + CSS 선택자 |
-| 스크린샷 | `take_screenshot` | `browser_screenshot` |
+| 스크린샷 | `take_screenshot` | `browser_take_screenshot` |
 | JS 실행 | `evaluate_script` | `browser_evaluate` |
 | 네트워크 분석 | `list_network_requests` | `browser_network_requests` |
 | 헤드리스 지원 | 별도 설정 필요 | `--headless` 플래그 |
@@ -65,7 +65,7 @@ npx playwright install chromium
 | 동작 | Playwright MCP 도구 | 주요 파라미터 |
 |------|-------------------|-------------|
 | 페이지 이동 | `browser_navigate` | `url` |
-| 스크린샷 | `browser_screenshot` | 없음 (현재 페이지 전체) |
+| 스크린샷 | `browser_take_screenshot` | 없음 (현재 페이지 전체) |
 | 스냅샷 (접근성 트리) | `browser_snapshot` | 없음 |
 | 요소 클릭 | `browser_click` | `element` (스냅샷 ref) 또는 `selector` |
 | 텍스트 입력 | `browser_type` | `element`, `text`, `submit` (선택) |
@@ -74,7 +74,7 @@ npx playwright install chromium
 | 호버 | `browser_hover` | `element` |
 | 드래그 | `browser_drag` | `startElement`, `endElement` |
 | JS 실행 | `browser_evaluate` | `javascript` |
-| 텍스트 대기 | `browser_wait_for_text` | `text`, `timeout` (선택) |
+| 텍스트 대기 | `browser_wait_for` | `text`(또는 `time`) |
 | 네트워크 요청 | `browser_network_requests` | 없음 |
 | 콘솔 메시지 | `browser_console_messages` | 없음 |
 | 파일 업로드 | `browser_file_upload` | `paths` |
@@ -127,9 +127,9 @@ browser_click(selector: "[data-testid='submit-btn']")
 
 ```
 1. browser_navigate(url: "개발서버URL") — 최초 1회만 허용
-2. browser_wait_for_text(text: "페이지 로드 완료 텍스트")
+2. browser_wait_for(text: "페이지 로드 완료 텍스트")
 3. browser_snapshot() — 접근성 트리로 페이지 구조 파악
-4. browser_screenshot() — 시각적 화면 확인
+4. browser_take_screenshot() — 시각적 화면 확인
 ```
 
 ### 페이지 내 이동
@@ -138,8 +138,8 @@ browser_click(selector: "[data-testid='submit-btn']")
 1. browser_snapshot() — 현재 페이지의 접근성 트리 확인
 2. 이동할 링크/메뉴의 ref 식별
 3. browser_click(element: "ref값") — 스냅샷 ref로 클릭
-4. browser_wait_for_text(text: "이동 완료 텍스트")
-5. browser_screenshot() — 이동 결과 확인
+4. browser_wait_for(text: "이동 완료 텍스트")
+5. browser_take_screenshot() — 이동 결과 확인
 ```
 
 ## 요소 인터랙션 패턴
@@ -149,8 +149,8 @@ browser_click(selector: "[data-testid='submit-btn']")
 ```
 1. browser_snapshot() — 대상 요소 ref 확인
 2. browser_click(element: "ref값")
-3. browser_wait_for_text(text: "클릭 결과 텍스트")
-4. browser_screenshot() — 결과 확인
+3. browser_wait_for(text: "클릭 결과 텍스트")
+4. browser_take_screenshot() — 결과 확인
 ```
 
 ### 텍스트 입력
@@ -159,7 +159,7 @@ browser_click(selector: "[data-testid='submit-btn']")
 1. browser_snapshot() — 입력 필드 ref 확인
 2. browser_click(element: "입력필드 ref") — 포커스
 3. browser_type(element: "입력필드 ref", text: "입력값")
-4. browser_screenshot() — 입력 결과 확인
+4. browser_take_screenshot() — 입력 결과 확인
 ```
 
 폼 제출과 함께 입력:
@@ -172,7 +172,7 @@ browser_type(element: "ref", text: "입력값", submit: true)
 ```
 1. browser_snapshot() — select 요소 ref 확인
 2. browser_select_option(element: "ref", values: ["선택값"])
-3. browser_screenshot() — 선택 결과 확인
+3. browser_take_screenshot() — 선택 결과 확인
 ```
 
 ### 스크롤
@@ -180,7 +180,7 @@ browser_type(element: "ref", text: "입력값", submit: true)
 ```
 1. browser_evaluate(javascript: "window.scrollTo(0, document.body.scrollHeight)")
 2. browser_snapshot() — 스크롤 후 접근성 트리 확인
-3. browser_screenshot() — 스크롤 결과 확인
+3. browser_take_screenshot() — 스크롤 결과 확인
 ```
 
 ## 상태 검증 패턴
@@ -214,7 +214,7 @@ JSON.stringify({
 
 ```
 1. browser_snapshot() — 접근성 트리에서 유사 요소 탐색
-2. browser_screenshot() — 시각적 확인
+2. browser_take_screenshot() — 시각적 확인
 3. 여전히 찾을 수 없으면:
    - 스냅샷과 스크린샷을 함께 사용자에게 제시
    - 사용자 안내를 받아 재시도
@@ -223,9 +223,9 @@ JSON.stringify({
 ### 타임아웃
 
 ```
-1. browser_wait_for_text의 timeout 값을 2배로 증가하여 재시도
+1. browser_wait_for의 대기 시간(`time`)을 2배로 늘려 재시도
 2. 여전히 타임아웃이면:
-   - browser_screenshot으로 현재 상태 캡처
+   - browser_take_screenshot으로 현재 상태 캡처
    - 해당 시나리오를 FAIL로 기록
    - 다음 시나리오로 진행
 ```
@@ -241,8 +241,8 @@ JSON.stringify({
 ## 증거 수집 패턴
 
 모든 주요 동작 전후에 스크린샷과 스냅샷을 캡처한다:
-- **Before**: 동작 수행 직전 `browser_screenshot()` + `browser_snapshot()`
-- **After**: 동작 수행 후 `browser_screenshot()`
-- **Evidence**: 검증 결과를 보여주는 `browser_screenshot()`
+- **Before**: 동작 수행 직전 `browser_take_screenshot()` + `browser_snapshot()`
+- **After**: 동작 수행 후 `browser_take_screenshot()`
+- **Evidence**: 검증 결과를 보여주는 `browser_take_screenshot()`
 
 각 시나리오가 완료될 때마다 결과를 즉시 출력한다.

@@ -168,9 +168,9 @@ Agent(
 검증 결과 분기:
 
 - **모든 조항 충족 + comprehension 게이트 통과** → `conformance.md`에 Verdict를 write하고 **완료 종료**.
-- **미충족 조항 존재** → 어느 조항이 왜 미충족인지에 따라 라우팅한다 — 구현 결함이면 `spec-implementer`(Phase 2) 재호출, 명세 자체가 틀렸으면 `spec-author`(Phase 0) 명세 보정 후 다시 진행. 명세를 source of truth로 유지한 채 보정한다.
-- **검증불가(BLOCKED)** → 미충족으로 두지 말고, `acceptance-designer`/`spec-author`로 테스트 계획·검증 환경을 보정한다(거짓 미충족 방지). 이 점검은 미충족 카운트에 산입하지 않는다.
-- **comprehension 게이트 미통과** → 완료를 선언하지 않고, 설명 불가 변경의 명세 근거를 `spec-implementer`에 요구하거나 명세 보정으로 되돌린다.
+- **미충족 조항 존재** → Verdict를 `conformance.md`에 write(미충족 조항 포함)한 뒤, 어느 조항이 왜 미충족인지에 따라 라우팅한다 — 구현 결함이면 `spec-implementer`(Phase 2) 재호출, 명세 자체가 틀렸으면 `spec-author`(Phase 0) 명세 보정 후 다시 진행. 명세를 source of truth로 유지한 채 보정한다.
+- **검증불가(BLOCKED)** → Verdict를 `conformance.md`에 write(BLOCKED 조항 표시)한 뒤, 미충족으로 두지 말고, `acceptance-designer`/`spec-author`로 테스트 계획·검증 환경을 보정한다(거짓 미충족 방지). 이 점검은 미충족 카운트에 산입하지 않는다.
+- **comprehension 게이트 미통과** → Verdict를 `conformance.md`에 write한 뒤 완료를 선언하지 않고, 설명 불가 변경의 명세 근거를 `spec-implementer`에 요구하거나 명세 보정으로 되돌린다.
 
 ## 마무리 — 결과 보고
 
@@ -181,4 +181,4 @@ Agent(
 - **comprehension 게이트**: 통과/미통과와 사유.
 - **산출물 경로**: `.claude/specs/{spec-slug}/`(spec.md·conformance.md).
 
-보고 형식(최종): `[SDD 완료] 명세 {조항 수}개 중 {충족}/{전체} 충족 — comprehension 게이트 {통과|미통과} → .claude/specs/{spec-slug}/`
+보고 형식(최종): `[SDD {완료|보정 필요}] 명세 {조항 수}개 중 {충족}/{전체} 충족 — comprehension 게이트 {통과|미통과} → .claude/specs/{spec-slug}/`

@@ -101,7 +101,7 @@ def main() -> int:
                 failures.append(f"{rel}:{lineno}: 점수·등급 어휘 사용 ({label}) — INV-3 위반")
 
     # evidence.md 자체 무결성: 모든 F번호가 등급 라벨을 갖는가
-    for block in re.findall(r"\*\*(F\d+)\*\*\s*(`\[[A-Z\-]+[^`]*`)?", evidence):
+    for block in re.findall(r"^\*\*(F\d+)(?:\s*(`\[[^`]*\]`))?\*\*", evidence, re.M):
         fid, grade = block
         if not grade and fid not in ("F1", "F24", "F35"):  # F1/F24/F35는 판정·구조 항목
             failures.append(f"evidence.md: {fid}에 등급 라벨이 없다")

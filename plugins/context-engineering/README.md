@@ -74,7 +74,7 @@ LLM·에이전트에 전달할 **컨텍스트 페이로드를 체계적으로 �
 4. **처리 (Process)** — `context-processor`가 압축·정렬·중복제거해 핵심을 예산 안에 위치 배치합니다(구조적 증분).
 5. **관리·조립 (Manage)** — `context-curator`가 playbook으로 큐레이션하고 collapse·예산·근거를 검증해 **최종 페이로드 + 재사용 playbook**을 냅니다. 멀티 에이전트 컨텍스트면 per-agent 격리(REGISTRY/FOCUS) 설계를 함께 출력합니다.
 
-각 단계 후 `[Phase n] {산출 요약} — 토큰 {사용/예산}` 1줄 보고, 최종 `[Context 조립 완료] 페이로드 {토큰}/{예산}, 출처 {k}건, playbook → {경로}`.
+각 단계 후 `[Phase n] {산출 요약} — 토큰 {사용/예산}` 1줄 보고, 최종 `[Context 조립 완료] 페이로드 {n}/{N} 토큰, 출처 {k}건, 충돌 {c}건 해소 → .claude/context-engineering/{slug}/`.
 
 ## 산출물 배치
 

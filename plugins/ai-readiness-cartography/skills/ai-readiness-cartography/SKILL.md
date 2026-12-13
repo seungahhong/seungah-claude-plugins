@@ -25,7 +25,7 @@ description: git 저장소가 AI 코딩 에이전트가 읽고 안전하게 기�
 ### 조합 실행 규약
 - **순서 고정 ①→②→③** — 측정 → 구조 적용(계획·개별 승인) → 본문 수정(3게이트). ②가 구조를 먼저 바꾸고 ③이 그 위에서 본문을 정리한다(③은 ② 이후 census 재실행).
 - **score.py는 한 번만** — ①의 산출물과 ②의 Phase 0 seed는 같은 실행을 공유한다(재실행 금지). ①+②면 ②는 ①의 `score.json`을 seed로 삼고, Gate-3 상한이 반영된 ②의 등급이 최종이다. ③은 `legibility_scan.py`를 별도로 한 번 돌린다.
-- **Gate-3 표기 일원화** — ②가 함께 돌면 Gate-3는 ②의 위반 probe 판정이 최종이고 측정 산출물의 "미평가"를 덮어쓴다.
+- **Gate-3 표기 일원화** — ②가 함께 돌면 Gate-3는 ②의 위반 probe 판정이 최종이고 측정 산출물의 "미평가"를 덮어쓴다. 단 대시보드는 ②③ 적용 *이전* 스냅샷이므로 그 Gate-3 칸에는 ② Phase 0의 **예비판정**(적용 전 빌드 설정 인용)을 채우고, 적용 후 확정 판정(Phase 4b)과 최종 등급은 ② 마무리 보고에 낸다 — 적용 전 점수에 적용 후 Gate-3를 붙이지 않는다.
 - **②+③ 겹침 제거** — 둘 다 고르면 구조 리팩터는 **②가 설계·적용으로 소유**하고 ③의 **C3는 끈다**(이중 처리 금지). ③은 C0·C1·C2만 적용한다.
 - **등급은 합치지 않는다** — 저장소 층 등급은 score.py에서만 나온다. ③의 census는 등급이 아니며 총점에 접붙이지 않는다. ①이 낸 등급은 ②③ 적용 *이전* 스냅샷이고, 적용 효과를 강제 probe 없이 등급 델타·툴그래프 수치로 귀속하지 않는다(오귀속·Goodhart 금지). ②의 재측정은 Phase 4 score.py 델타 + 강제 probe로만.
 - **산출물 경로 분리** — ①은 `docs/`·`.claude/`의 `ai-readiness-*`, ②③은 `.claude/ai-readability/{대상-slug}/`(②=assessment·remediation·score, ③=census·proposals·verdicts). 한 실행에서 서로 덮어쓰지 않는다.
@@ -109,7 +109,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/ai-readiness-cartography/scripts/score.py <
 
 **이스케이프(non-negotiable·보안)**: 대시보드 채움에는 score.py가 함께 출력한 **`*.htmlsafe.json`**(모든 문자열 `html.escape` 사전 이스케이프 사본)만 사용한다. git 브랜치명·파일 경로·findings는 `<script>` 같은 문자를 합법적으로 포함할 수 있는 신뢰 불가 입력이라, 이스케이프는 LLM 판단이 아닌 결정론 코드로 강제한다.
 
-바꿀 블록: **헤더**(repo·날짜·branch·modules·context/code files·dangling_refs) · **Gate strip**(Gate-1/2 pass/fail + Gate-3 "미평가" — **①+② 조합이면 ②의 probe 판정을 채우고 대시보드는 그 확정 후 렌더**, 실패 시 빨간 배지 + "등급 상한") · **Score hero**(`total`·`grade`, capped면 `raw_grade` 병기·최약 2개) · **9 카테고리 막대차트**(E22·D18·B15·C12·H9·A8·F8·I5·G3, 색: ≥0.75 green·0.5-0.74 amber·<0.5 red) · **구조 맵(SVG)**(대형 파일은 *결합도* 우선, 라인 수는 보조) · **Wins/Top ROI**(`actions` 상위 5-7, gate 해소 최상단) · **푸터**.
+바꿀 블록: **헤더**(repo·날짜·branch·modules·context/code files·dangling_refs) · **Gate strip**(Gate-1/2 pass/fail + Gate-3 "미평가" — **①+② 조합이면 ② Phase 0 예비판정을 채운다**(적용 후 확정 판정은 ② 마무리 보고), 실패 시 빨간 배지 + "등급 상한") · **Score hero**(`total`·`grade`, capped면 `raw_grade` 병기·최약 2개) · **9 카테고리 막대차트**(E22·D18·B15·C12·H9·A8·F8·I5·G3, 색: ≥0.75 green·0.5-0.74 amber·<0.5 red) · **구조 맵(SVG)**(대형 파일은 *결합도* 우선, 라인 수는 보조) · **Wins/Top ROI**(`actions` 상위 5-7, gate 해소 최상단) · **푸터**.
 
 **대시보드 스타일(고정)**: 템플릿의 CSS 변수 팔레트·폰트(Inter/JetBrains Mono, 오프라인이면 시스템 폰트 폴백)를 그대로 쓰고 다크 모드를 만들지 않는다. 모든 시각화는 **인라인 SVG + CSS**(차트 라이브러리 금지). 이름이 cartography라고 지도 은유 장식(컴퍼스 로즈·양피지·이모지)을 넣지 않는다.
 
@@ -245,9 +245,9 @@ Agent(
   [역할] Phase 1·2 설계자와 분리된 독립 검증자로서 ① 수용 증명(자동 E2E·데모) 인프라를 설계하고 ② 결정론 델타(score.py 재실행) 위에 강제 probe를 얹어 Gate-3·등급을 적대 재측정한다.
   [입력] Phase 0 seed + Phase 4a 재실행 결과 + Phase 1 가드레일 설계 + Phase 2 standalone 설계 + **Phase 3 적용본**(remediation-plan.md Applied 섹션): {산출물}
   [규칙] 결정론 델타(total·gate·카테고리 변화)를 인용하되, score.py는 구조의 *존재*만 재고 *강제*는 못 재므로 그것만으로 등급을 올리지 않는다.
-         결정적 판정 '이제 금지 경계 위반이 실제 빌드 실패를 일으키는가'(Gate-3)는 위반 케이스를 직접 만들어 관측한다(score.py로 대체 불가). 결정론 델타가 올랐어도 강제 probe가 red build를 못 내면 Gate-3 실패로 상한 AI-Assisted 유지.
+         결정적 판정 '이제 금지 경계 위반이 실제 빌드 실패를 일으키는가'(Gate-3)는 위반 케이스를 직접 만들어 관측한다(score.py로 대체 불가)(강제 probe는 임시 워크트리·복사본에서 만들고 관측 직후 폐기한다 — 작업 트리는 건드리지 않는다). 결정론 델타가 올랐어도 강제 probe가 red build를 못 내면 Gate-3 실패로 상한 AI-Assisted 유지.
          수용 증명은 리뷰를 '동작하나→설계가 좋은가'로 옮긴다. 못 잡는 것(성능·보안 인가 우회·동시성 정합·가독성)은 사람 몫으로 반드시 명시(과신 금지). green ≠ 개선, reward-hacking 의심·역점검.
-         Phase 0 백로그의 각 격차(G1, G2…) 해소를 증거와 함께 귀속하고, 미해소는 되돌릴 Phase로 라우팅. 증거 확보 불가는 '미달'이 아니라 '검증 불가(BLOCKED)'로 분리. **이 에이전트는 파일을 직접 수정하지 않는다**(설계·Verdict만).
+         Phase 0 백로그의 각 격차(G1, G2…) 해소를 증거와 함께 귀속하고, 미해소는 되돌릴 Phase로 라우팅. 증거 확보 불가는 '미달'이 아니라 '검증 불가(BLOCKED)'로 분리. **이 에이전트는 작업 트리 파일을 직접 수정하지 않는다**(설계·Verdict만 — 임시 워크트리의 probe만 예외).
   [출력] 수용 증명 설계 + 등급 재측정 Verdict(결정론 델타·Gate-3 강제 probe 증거·한계·격차 해소·BLOCKED·결론·라우팅).
   """
 )
@@ -298,7 +298,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/ai-readiness-cartography/scripts/legibility
   --axes <naming,comments,structure 중 선택분(+참고용 markup,tests)> --out {출력 경로}/census-before.json
 ```
 
-census(등급 없음·`auto-high/auto-med/heuristic/report-only` 라벨)를 seed로, 선택된 클래스에 해당하는 에이전트만 병렬 호출(모두 `model: "opus"`): [`comment-auditor`](../../agents/comment-auditor.md)(C0/C1 + comment-gap C7~C9)·[`naming-analyst`](../../agents/naming-analyst.md)(C2)·[`structure-cartographer`](../../agents/structure-cartographer.md)(C3만). `skipped`·`truncated`·`coverage`(**미측정≠결함 없음**)를 함께 읽는다. **에이전트는 파일을 수정하지 않는다.**
+census(등급 없음·`auto-high/auto-med/auto-low/heuristic/report-only` 라벨)를 seed로, 선택된 클래스에 해당하는 에이전트만 병렬 호출(모두 `model: "opus"`): [`comment-auditor`](../../agents/comment-auditor.md)(C0/C1 + comment-gap C7~C9)·[`naming-analyst`](../../agents/naming-analyst.md)(C2)·[`structure-cartographer`](../../agents/structure-cartographer.md)(C3만). `skipped`·`truncated`·`scanned`(파일 수·축 — **미측정≠결함 없음**)를 함께 읽는다. **에이전트는 파일을 수정하지 않는다.**
 
 ## B2 — 제안표 + 게이트 A (계획 승인)
 
@@ -329,7 +329,7 @@ census 재측정(`census-after.json`) 델타로 개입 반영을 결정론 확�
 ## Files
 
 - `scripts/score.py`·`test_score.py` — ① v3 결정론 스코어러(gating·import 그래프·결합도·reference integrity·`*.htmlsafe.json` 동시 출력, stdlib only) + 회귀 테스트 25건.
-- `scripts/legibility_scan.py`·`test_legibility_scan.py` — ③ 본문 census 스캐너(등급 없음·5축: naming N1~N4 · comments C1~C9 · structure(report-only) · **markup MK1~MK4·tests TL1~TL2는 census 전용**) + 회귀 테스트 68건.
+- `scripts/legibility_scan.py`·`test_legibility_scan.py` — ③ 본문 census 스캐너(등급 없음·5축: naming N1~N4 · comments C1~C5·C7~C9 · structure(report-only) · **markup MK1~MK4·tests TL1~TL2는 census 전용**) + 회귀 테스트 68건.
 - `references/scoring-rubric.md` — ① v3 루브릭(9 카테고리 + 3 gate, 근거 등급·auto/manual 라벨).
 - `references/ai-readable-codebase-principles.md` — ② 개선 모드 원리(2축·빌드 가드레일·피드백 3차원·standalone·수용 증명·anti-pattern).
 - `references/intervention-catalog.md`·`references/legibility-principles.md` — ③ 개입 카드(C0~C3)·본문 층위 원리 8.

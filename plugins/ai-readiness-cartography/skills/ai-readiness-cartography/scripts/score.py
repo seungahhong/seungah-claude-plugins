@@ -9,7 +9,7 @@ references/research/ 세션 md 참조). 핵심 변경:
   · Gate-1 Reference Integrity: 문서가 인용한 파일 경로/line range에 dangling(비존재)
     참조가 1건이라도 있으면 등급 상한 AI-Fragile. (명령 실재·패키지 lock 대조는
     session-3 함의이나 v3 스코어러 미구현 — 향후 확장 후보.)
-  · Gate-2 Executable Verification: 실행 가능한 test/build/lint 명령이 하나도
+  · Gate-2 Executable Verification: 실행 가능한 test/build 명령(또는 test 파일)이 하나도
     없으면 등급 상한 AI-Fragile.
 - **가중치 재배분**(ORACLE-SWE ablation 서열): 실행·검증(E) > 의존 구조(D) >
   컨텍스트 문서(B/C) — 문서는 novelty·비중복일 때만 가점.
@@ -362,8 +362,7 @@ def build_import_graph(repo: Path) -> tuple[dict[str, GraphNode], int, int, int]
         elif p.suffix in JS_EXTS:
             found = RE_JS_IMPORT.findall(text)
             local = [m for m in found if m.startswith(".")]
-            if found:
-                parseable += 1
+            parseable += 1  # 읽힌 JS/TS 파일은 import가 없어도(leaf) 판독 가능하다 — Python AST 판정과 대칭
             for m in local:
                 target = _resolve_js(p, m, repo)
                 if target:
@@ -465,7 +464,7 @@ def check_reference_integrity(repo: Path, context_files: list[Path]) -> dict[str
             except OSError:
                 continue
             hi = int(end) if end else start
-            if hi > n or start < 1:
+            if start < 1 or start > n or hi > n:
                 dangling_ranges.append((str(p.relative_to(repo)), f"{fname}:{start}-{end or start} (파일 {n}줄)"))
     dangling = len(dangling_paths) + len(dangling_ranges)
     return {
@@ -527,8 +526,13 @@ def detect_verification(repo: Path) -> dict[str, Any]:
         if p.suffix not in CODE_EXTS:
             continue
         n = p.name.lower()
-        in_test_dir = bool(test_dir_names & {seg.lower() for seg in p.parts})
-        if "test" in n or "spec" in n or in_test_dir:
+        try:
+            rel_parts = p.relative_to(repo).parts[:-1]
+        except ValueError:
+            rel_parts = ()
+        in_test_dir = bool(test_dir_names & {seg.lower() for seg in rel_parts})
+        name_is_test = bool(re.search(r"(^test_|^tests?\.|_test\.|\.test\.|\.spec\.|_spec\.|^spec_)", n)) or n == "conftest.py"
+        if name_is_test or in_test_dir:
             test_files += 1
     has_test_dir = any((repo / d).exists() for d in ("tests", "test", "__tests__", "spec", "e2e"))
 
@@ -699,14 +703,17 @@ def score_B(repo: Path, context_files: list[Path]) -> CategoryScore:
     for p in pool:
         lines = [l.strip().lower() for l in read_text(p).splitlines() if len(l.strip()) > 20]
         if not lines:
-            redundancy_scores.append(0.0)
-            continue
+            continue  # 내용 없는 파일은 '중복 낮음'의 증거가 아니다 — 분모에서 뺀다(문서 존재 ≠ 좋음)
         dup = sum(1 for l in lines if l in readme)
         redundancy_scores.append(dup / len(lines))
         if len(lines) > 120:
             over_long_prose += 1
-    avg_redundancy = sum(redundancy_scores) / n
-    b1 = round(5 * (1 - min(1.0, avg_redundancy)))
+    if redundancy_scores:
+        avg_redundancy = sum(redundancy_scores) / len(redundancy_scores)
+        b1 = round(5 * (1 - min(1.0, avg_redundancy)))
+    else:
+        avg_redundancy = 0.0
+        b1 = 0  # 모든 context 파일이 비어 있으면 B1 근거가 없다
     if over_long_prose:
         b1 = max(0, b1 - 1)
     sub["B1_RedundancyDiscipline"] = b1
@@ -938,7 +945,7 @@ def score_G(repo: Path) -> CategoryScore:
     eval_dirs = [p for p in ("evals", "benchmarks", "agent-evals", "agent-metrics") if (repo / p).exists()]
     # 단어 경계 필터: "retrieval.json"·"medieval.json" 같은 substring 과탐 방지
     metric_files = [m for m in (list(repo.glob("**/agent-results.json")) + list(repo.glob("**/*eval*.json")))
-                    if not any(seg in m.parts for seg in IGNORE_DIRS)
+                    if not any(seg in m.relative_to(repo).parts for seg in IGNORE_DIRS)
                     and (m.name == "agent-results.json"
                          or re.search(r"(^|[-_.])evals?([-_.]|$)", m.stem))]
     efficiency_hint = any(
@@ -1092,7 +1099,8 @@ def derive_actions(cats: dict[str, CategoryScore], gates: list[Gate], refint: di
             impact_score=5, priority=5 / 6.0, evidence_grade="auto-med",
         ))
 
-    actions.sort(key=lambda a: -a.priority)
+    # gate 실패 해소가 최상단(rubric·SKILL) — priority와 무관하게 1차 정렬키로 둔다
+    actions.sort(key=lambda a: (not a.title.endswith("등급 상한 해제)"), -a.priority))
     return actions
 
 

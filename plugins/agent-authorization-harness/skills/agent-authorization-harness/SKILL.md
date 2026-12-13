@@ -57,7 +57,7 @@ description: 에이전트·MCP 도구·A2A 시스템을 만들거나 배선할 �
 ## 내재화 원칙 (모든 Phase가 따른다)
 
 - **최소 권한(least privilege)** — 에이전트는 현재 task가 필요로 하는 도구·권한·자율만 보유한다. OWASP LLM06:2025은 과대행위를
-  *과대 기능·과대 권한·과대 자율*로 분해한다(references §1; research §3).
+  *과대 기능·과대 권한·과대 자율*로 분해한다(references §1; research §5).
 - **단명·스코프 토큰 > 장수 마스터 자격증명** — 공유 API 키/서비스계정 시크릿(token sprawl)을 자주 갱신되는 좁은 스코프
   그랜트로 대체한다. LLM06은 JIT ephemeral 토큰을 권고하고 ID-JAG는 리프레시 토큰을 의도적으로 억제한다(references §2).
 - **audience/resource 바인딩(RFC 8707)** — 가장 구체적인 resource URI를 요청해 발급 토큰의 `aud`를 하나의 resource server로

@@ -22,7 +22,7 @@ and permissioned environments"; §12(b) sandbox=격리 경계). 코드는 *state
   변경·네트워크 egress·시크릿·프로덕션 접촉)은 **실행 전 사람 승인**을 받는다 — 가역 행동은 그대로 진행해 마찰을 줄이되
   비가역 손상은 막는다(references §3·§9; research §5(e)·§7 프로는 에이전트 설치 의존성을 거부·직접 디버깅).
 - **구조화된 실행 trace 적재**: 각 단계를 *계획조항 → diff/행동 → 관측 피드백(명령 출력·에러)* 으로 trace에 남긴다 —
-  Phase 2(검증)·Phase 3(진단)가 *직접 인용·조회*할 수 있게(references §1·§7; research §3.5.1 telemetry as substrate).
+  Phase 2(검증)·Phase 3(진단)가 *직접 인용·조회*할 수 있게(references §1·§7; research §3(서베이 §3.5.1) telemetry as substrate).
 - **검증 금지(실행·적재만)**: 센서를 돌려 PASS/FAIL을 판정하지 않는다(Phase 2의 일). reward-hacking을 유발하는 *테스트
   약화·하드코딩*을 하지 않는다(references §5).
 

@@ -87,7 +87,7 @@
 설계 근거는 2025+ 1차 자료를 3-vote 적대 검증해 채택했습니다(출처·인용·신뢰도·CAVEAT·반박된 주장은 [references/agent-orchestration-research.md](skills/agent-orchestration/references/agent-orchestration-research.md)).
 
 - **arXiv:2512.08296** — "Towards a Science of Scaling Agent Systems" (Yubin Kim et al.; Google Research·MIT·Google DeepMind·Anthropic; Dec 2025). *architecture-task alignment가 멀티 성패를 결정*(단일 대비 +80.8% ~ −70.0%), capability ceiling(단일 정확도가 경험적 임계 ~45% 초과 시 추가 에이전트 음의 수익), 오류 증폭(independent > centralized). vote 3-0(high). — 단, 45%는 경험적 임계지 결정론 rule이 아님(R²≈0.51).
-- **arXiv:2601.13295** — "CooperBench: Why Coding Agents Cannot be Your Teammates Yet" (Khatua, Zhu, …, Diyi Yang; Jan 2026). *curse of coordination*(페어 협업이 각자 수행보다 평균 30% 낮은 성공률, 팀 크기 단조 감소) + 세 root-cause 실패 메커니즘(communication/commitment/expectation). vote high. — gap 크기는 난도별 비균일.
+- **arXiv:2601.13295** — "CooperBench: Why Coding Agents Cannot be Your Teammates Yet" (Khatua, Zhu, …, Diyi Yang; Jan 2026). *curse of coordination*(페어 협업이 각자 수행보다 평균 30% 낮은 성공률, 팀 크기 단조 감소) + 세 root-cause 실패 메커니즘(communication/commitment/expectation). vote 2-1 medium. — gap 크기는 난도별 비균일.
 - **arXiv:2604.07911** — "Dynamic Attentional Context Scoping" (Nickson Patel; 2026). *context pollution*(N개 에이전트가 컨텍스트 공유 시 cross-agent 오염) → per-agent 격리 완화. vote 2-1(**medium** — 질적 메커니즘만 채택, 합성 벤치 수치 미채택).
 
 ## evals

@@ -79,7 +79,7 @@
 | 항목 | 사실 |
 |---|---|
 | 메커니즘 | `Accept: text/markdown` 콘텐츠 협상(엣지 실시간 변환) 또는 `.md` 접미사 — **관행이 표준화되어 있지 않다**(F26) |
-| 제약 | 존 단위 **옵트인**, **Pro 이상 플랜**(Free 제외), HTML만, 오리진 응답 **2MB 상한**, **`ETag`·`Last-Modified` 제거**(조건부 요청·캐시 재검증 포기) (F25) |
+| 제약 | 존 단위 **옵트인**, **Pro 이상 플랜**(Free 제외 — 원문 문서 안에서 플랜 서술이 불일치하므로 Availability 절 기준, 불일치 병기), HTML만, 오리진 응답 **2MB 상한**, **`ETag`·`Last-Modified` 제거**(조건부 요청·캐시 재검증 포기) (F25) |
 | MIME | `.md`가 `text/markdown`을 보장하지 않는다(react.dev·Stripe는 `text/plain`) (F26) |
 | 절감률 | **공식 문서에 수치가 없다.** 남의 수치를 옮기지 말고 `x-original-tokens`·`x-markdown-tokens`로 **자기 페이지에서 직접** 재고 **베이스라인 정의**를 함께 적는다(인용 금지 #7) |
 | 못 쓰는 팀 | 플랫폼이 지원하지 않으면(Docusaurus·Nextra·Starlight 기본값) **해당없음**으로 판정한다. 미통과가 아니다 |

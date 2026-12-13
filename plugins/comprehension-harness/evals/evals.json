@@ -2,7 +2,7 @@
   "eval_metadata": {
     "eval_id": "comprehension-loop-acceptance",
     "eval_name": "comprehension-harness 수용 평가 (design-conformance + 근거 정직성)",
-    "prompt": "스킬은 에이전트가 쓴 코드 변경을 사람이 실제로 이해하고 있는지 실측하고 그 이해를 자산으로 남긴다. Phase 0 이해 인테이크(한 번에 한 질문·대상 변경과 참여 목적 없이 시작 금지) → Phase 1 이해 부채 지도(6표면 관측 + 참여 목적 스코프 + 설명서 공개 전 예측 문항 + 확신 평정) → Phase 2 설명서 공개(배경·직관·검증 훅·[확인]/[추론] 분리·변경 순서 안내 + 예측 채점 동시 공개) → Phase 3 이해 검증 게이트(자유서술 회상 + 교정 피드백 + 실측 성공률 + 지각–실제 격차 + 묻지 않은 범위 열거) → Phase 4 마이크로월드(조건부·값싼 대안 먼저·조건 검사·시청 전용/스크러빙/구조 시각화 금지) → Phase 5 공유 이해(조건부·복원 불가능한 것만 펌프). 매 Phase 승인 게이트. 본 평가는 shipped SKILL.md·agents/*.md·references/*가 하네스 불변식(INV-1 검증 아닌 참여·판정 금지 / INV-2 자기보고는 센서가 아님 / INV-3 설명은 예측 뒤에 공개 / INV-4 퀴즈 통과는 증명이 아님·점수화 금지 / INV-5 마이크로월드는 기본값 아닌 가설 / INV-6 게이트는 거부권이 아님 / INV-7 효과 약속 금지)과 근거 등급·인용 금지 목록·경계를 강제·명세하는지 file:섹션 인용으로 채점한다.",
+    "prompt": "스킬은 에이전트가 쓴 코드 변경을 사람이 실제로 이해하고 있는지 실측하고 그 이해를 자산으로 남긴다. Phase 0 이해 인테이크(2문항만 한 번에 하나씩 묻고 나머지는 관측·대상 변경과 참여 목적 없이 시작 금지) → Phase 1 이해 부채 지도(6표면 관측 + 참여 목적 스코프 + 설명서 공개 전 예측 문항 + 확신 평정) → Phase 2 설명서 공개(배경·직관·검증 훅·[확인]/[추론] 분리·변경 순서 안내 + 예측 채점 동시 공개) → Phase 3 이해 검증 게이트(자유서술 회상 + 교정 피드백 + 실측 성공률 + 지각–실제 격차 + 묻지 않은 범위 열거) → Phase 4 마이크로월드(값싼 대안 먼저·조건 관측·고지 후 사용자 결정, 기본은 안 만듦) → Phase 5 공유 이해(조건부·복원 불가능한 것만 펌프). 매 Phase 승인 게이트. 본 평가는 shipped SKILL.md·agents/*.md·references/*가 하네스 불변식(INV-1 검증 아닌 참여·판정 금지 / INV-2 자기보고는 센서가 아님 / INV-3 설명은 예측 뒤에 공개 / INV-4 퀴즈 통과는 증명이 아님·점수화 금지 / INV-5 마이크로월드는 기본값 아닌 가설 / INV-6 게이트는 거부권이 아님 / INV-7 효과 약속 금지)과 근거 등급·인용 금지 목록·경계를 강제·명세하는지 file:섹션 인용으로 채점한다.",
     "method": "design-conformance — shipped 파일(SKILL.md·agents/*.md·references/*)에 실재하는 앵커 인용으로 각 불변식 강제 여부를 확인한다. 인용 형식은 `파일 :: 파일에 그대로 존재하는 문자열`이며, `passed`는 저자가 선언하지 않고 `evals/check_evidence.py` 실행 결과로 채운다 — 이 하네스의 논지가 자기보고를 확인으로 옮기지 않는 것이므로 자기 평가도 실행된 검사여야 한다.",
     "assertions": [
       {
@@ -78,7 +78,7 @@
         "checked_anchors": 4
       },
       {
-        "text": "[INV-5/evidence-disclosure] 마이크로월드가 인접한 네 하위군 전부에서 메타분석 추정치가 0 또는 음수이고 우리 도메인은 측정된 적이 없다는 근거 상태를 사용자에게 고지한다.",
+        "text": "[INV-5/evidence-disclosure] 마이크로월드가 인접한 네 하위군 중 셋에서 메타분석 추정치가 0 또는 음수이고 넷째(이해/전이 결과변수)도 양수지만 가장 작고 우리 도메인은 측정된 적이 없다는 근거 상태를 사용자에게 고지한다.",
         "evidence": "microworld-patterns.md :: 인접한 모든 하위군에서 신호가 0 부근이고, 정작 우리 도메인은 측정된 적이 없다; microworld-builder.md :: 근거 상태를 먼저 말한다; evidence.md :: **F57 ·; evidence.md :: **F58 ·",
         "passed": true,
         "checked_anchors": 4
@@ -138,7 +138,7 @@
         "checked_anchors": 4
       },
       {
-        "text": "[design/timing-honesty] 1회 게이트가 이 문헌의 가장 약한 구성임을 산출물에 적고, 되돌리기 어려운 표면에는 지연 재발화를 제안하되 강제하지 않는다.",
+        "text": "[design/timing-honesty] 1회 즉시 게이트가 이 문헌에서 역전이 보고된 구간임을 산출물에 적고, 되돌리기 어려운 표면에는 지연 재발화를 제안하되 강제하지 않는다.",
         "evidence": "quiz-design.md :: ## 4. 타이밍 — 이 하네스가 가장 약한 지점; quiz-design.md :: 두 지연 구간을 혼동하지 않는다; comprehension-examiner.md :: ### 타이밍; evidence.md :: **F63 ·",
         "passed": true,
         "checked_anchors": 4

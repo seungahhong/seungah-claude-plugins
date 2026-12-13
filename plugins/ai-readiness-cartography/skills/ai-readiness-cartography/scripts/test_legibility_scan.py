@@ -61,9 +61,11 @@ def findings_of(report: dict, detector: str) -> list[dict]:
 class InvariantTests(unittest.TestCase):
     def test_report_never_contains_a_grade_or_score(self):
         """등급·점수를 만들면 자매 플러그인(ai-readiness-cartography)과 충돌한다."""
-        report = scan({"a.py": "def get_x():\n    pass\n"})
+        report = scan({"a.py": "def get_total(xs):\n    total = sum(xs)\n    print(total)\n"})
+        self.assertTrue(findings_of(report, "N3_MISLEADING_GETTER"), "픽스처가 finding을 내야 아래 라벨 루프가 실제로 돈다")
         blob = json.dumps(report, ensure_ascii=False).lower()
-        for banned in ('"score"', '"grade":', '"total_score"', '"level"', '"band"'):
+        # finding의 "grade"는 근거 등급 라벨이므로 금지 목록에 넣지 않는다(아래에서 값 집합으로 검사).
+        for banned in ('"score"', '"total_score"', '"level"', '"band"'):
             self.assertNotIn(banned, blob, f"census에 등급성 키 {banned} 가 들어갔다")
         # `grade` 는 탐지기의 근거 등급 라벨로만 쓰인다.
         for f in findings_of(report, "N3_MISLEADING_GETTER"):
@@ -568,7 +570,9 @@ class CliTests(unittest.TestCase):
                 [sys.executable, str(Path(__file__).parent / "legibility_scan.py"), td, "--out", str(out)],
                 capture_output=True, timeout=60,
             )
-        self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+            self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+            self.assertTrue(out.exists(), "--out 경로에 census JSON이 써져야 한다")
+            json.loads(out.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

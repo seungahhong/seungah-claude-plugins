@@ -60,6 +60,10 @@ description: 백엔드/API를 실행 기반 검증으로 구현하는 멀티 에
 
 # 인터랙티브 플로우
 
+## 산출물 배치
+
+각 Phase는 게이트 승인 직후 산출물을 `.claude/backend/{slug}/`에 저장한다(slug는 Phase 0에서 범위로 정한다): `scope.md`(Phase 0) · `design.md`(Phase 1 Design Spec) · `env.md`(Phase 2 Readiness·실제 통과 증거) · `impl.md`(Phase 3 변경 요약·로컬 확인 증거) · `verdict.md`(Phase 4 Verdict·명령·종료코드·커버리지). 되돌아가 다시 실행한 Phase는 같은 파일에 회차를 덧붙인다(덮어쓰지 않음).
+
 ## Phase 0 — 범위/계약 입력 · 승인 게이트
 
 사용자에게서 다음을 모은다(없으면 한 번에 질문):
@@ -152,7 +156,7 @@ Agent(
 ## 마무리 — 결과 보고
 
 - **결과**: PASS(빌드·테스트 실제 통과·계약 충족·reward-hacking 없음) / 미완(되돌린 Phase·사유).
-- **산출물**: 설계(API 계약·데이터 모델)·환경 준비 절차·구현 변경·검증 증거(명령·종료코드·커버리지) 경로.
+- **산출물**: `.claude/backend/{slug}/`의 `scope.md`·`design.md`·`env.md`·`impl.md`·`verdict.md` 경로(설계·환경 준비 절차·구현 변경·검증 증거).
 - **남은 위험**: 미충족 계약·미측정 커버리지·flaky·환경 병목.
 
 최종 보고 형식: `[Backend 종료] {PASS|미완:되돌린 Phase} — 엔드포인트 {구현/검증 수}, 테스트 {통과/전체}, 커버리지 {수치 또는 미측정}.`

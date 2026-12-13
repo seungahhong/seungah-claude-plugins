@@ -151,7 +151,7 @@ candidate 1건의 측정 결과. lightweight validation(Phase 5) 통과 여부�
     {"id":"why-first","desc":"새 규칙이 이유를 먼저 제시","pass":true}
   ],
   "pareto": {"behavior_alignment":0.82,"rule_body_cost":41,"trigger_precision":0.90,"generalization":0.78},
-  "trigger_eval_ref": "run-2026-06-03-001/cand-claude-md-1/traces/trigger-eval.jsonl"
+  "trigger_eval_ref": ".claude/_workspace/run-2026-06-03-001/trigger_eval_1.json"
 }
 ```
 

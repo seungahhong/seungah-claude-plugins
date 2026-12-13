@@ -25,7 +25,7 @@ description: >-
 - **접촉면 인벤토리**: 시스템이 접촉하는 *모든* 도구·리소스·에이전트 hop을 열거한다 — agent→tool, agent→agent(A2A)
   각각(research §8 A2A Agent Card auth 스킴). 빠진 hop이 곧 미검증 공격면이다.
 - **최소 스코프 배정**: 상호작용마다 *실제로 필요한 최소 스코프*만 배정한다(references §1). 과대 권한을 OWASP LLM06의 세
-  축 — *과대 기능(functionality)·과대 권한(permissions)·과대 자율(autonomy)* — 으로 태깅한다(research §3).
+  축 — *과대 기능(functionality)·과대 권한(permissions)·과대 자율(autonomy)* — 으로 태깅한다(research §5).
 - **신뢰 경계 긋기**: 어디서 신뢰가 바뀌는가 — *토큰 교환이 필요한 경계*를 표시한다(references §5). 경계 없는 flat trust는 안티패턴이다.
 - **모델만, 토큰·정책 금지**: 토큰 유형·수명·그랜트·정책·동의를 여기서 확정하지 않는다(각각 Phase 1·2). *모델(입력)* 만 만든다.
 - **정직성**: 관찰 가능한 근거로 적고 벤더/IdP(Keycloak/Okta)를 규정하지 않으며 수치를 발명하지 않는다(모르면 '미상'). ID-JAG

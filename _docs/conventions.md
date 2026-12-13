@@ -8,7 +8,7 @@
 - 참고 자료는 `plugins/<plugin-name>/skills/<skill-name>/references/` 하위에 배치
 - 훅 스크립트는 `plugins/<plugin-name>/hooks/` 하위에 배치하고 `hooks.json`에서 참조
 - 스킬/커맨드 설명은 한국어로 작성
-- 스킬 간 교차 참조 시 파일 기준 상대 경로 사용 (예: `../a11y/SKILL.md`). 단 **커맨드 파일**은 플러그인 루트 기준 `./skills/...`·`./commands/...` 표기를 공인 스타일로 사용한다(frontend-harness·review-harness 커맨드 전반의 기존 일관 표기)
+- 스킬 간 교차 참조 시 파일 기준 상대 경로 사용 (예: `../a11y/SKILL.md`). **커맨드 파일**도 파일 기준 상대 경로 `../skills/...`를 쓴다(frontend-harness·review-harness 커맨드 전반의 실제 표기, 2026-07-07 교정)
 - 메타/도메인 무관 스킬은 `frontend-harness`에 두지 않고 별도 플러그인으로 분리 (예: `harness-generator`, `git-harness`, `meta-harness`)
 - 4개 이상의 에이전트가 협업하는 하네스(예: `meta-harness`)는 `agents/{name}.md` 정의 파일을 두고 모든 Agent 호출에 `model: "opus"` 명시. 예외: 커맨드가 *스킬*을 서브에이전트로 spawn하는 legacy 패턴(`frontend-harness` commands)은 `agents/` 정의 없이 허용하되, spawn 지시에 `model: "opus"`를 명시한다. 예외 2: 하네스 규칙이 결과에 새어 들면 안 되는 **의도적 무정의 호출**(예: `ux-ai-workflow-harness` Phase 3 경로 (b) — 사용자 채팅 AI 조건을 흉내 내 프롬프트 본문만 주는 초안 생성)은 `general-purpose`로 spawn하되 `model: "opus"`를 명시하고, 정의 파일을 두지 않는 이유를 SKILL.md에 적는다
 - 루트 `CLAUDE.md`는 100줄 이내로 유지하고, 세부 내용은 `_docs/` 하위 특징별 .md 파일로 분리해 참조

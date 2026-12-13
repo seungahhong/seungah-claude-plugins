@@ -130,5 +130,9 @@
   {
     "query": "AI 코드 리뷰어가 에이전트 작성자랑 끝없이 핑퐁해. 라운드 상한이랑 리뷰 노이즈 측정 정책 설계해줘",
     "should_trigger": false
+  },
+  {
+    "query": "RAG 답변을 응답 직전에 근거 문서로 검증해 PASS·보류·FAIL로 막는 런타임 grounding 가드레일을 설계해줘",
+    "should_trigger": false
   }
 ]

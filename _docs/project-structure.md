@@ -430,7 +430,7 @@ plugins/
         SKILL.md                                         # LLM/에이전트 앱의 안전을 시스템 프롬프트가 아니라 모델 바깥의 외부·인라인 제어 평면으로 요청 시점에 강제하는 런타임 가드레일 하네스. "입력 파이프라인에 jailbr…
         references/                                      # 참고 자료
           llm-guardrails-harness-principles.md           # 원칙·anti-pattern·결정 신호표
-          llm-guardrails-harness-research.md             # 설계 근거 dossier (OWASP LLM Top 10 2025·NeMo Guardrails·Llama Guard(arXiv:2312.06674)·SoK Jailbreak(arXiv:2506.10597)·등급·CAVEAT)
+          llm-guardrails-harness-research.md             # 설계 근거 dossier (OWASP LLM Top 10 2025·NeMo Guardrails·Llama Guard(arXiv:2312.06674)·SoK Jailbreak(arXiv:2506.10597)·v0.2.0 LY 블로그·LlamaFirewall·arXiv:2510.09023·2504.11168·ToolGuards·OWASP Agentic·등급·CAVEAT)
     evals/                                               # 평가 (수용·트리거)
       evals.json                                         # 수용 평가 (핵심 불변식 file:section 인용 채점)
       trigger-eval.json                                  # 트리거 경계 평가 (should_trigger 9 / should_not 14, 인접 도메인 reciprocal 가드)

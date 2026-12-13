@@ -1,6 +1,6 @@
 {
   "name": "product-spec-harness",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "기획자(PM)가 요구·문제나 기획안 초안으로 제품 기획문서(PRD)·사용자 스토리·인수조건(Given-When-Then)을 단계별로 작성·검증하는 인터랙티브 멀티 에이전트 하네스. 기획안이 있으면 문서를 만들기 전에 기획 완성도 점검(DoR)과 보완 문답을 거치고, PRD는 계획→설계→비평 루프로 확정하며, PRD↔스토리·스토리↔인수조건을 두 번 적대적으로 검증한다. 문서를 만든 뒤 기획안이 보완되면 닿는 범위만 다시 갱신한다. 매 단계 사용자 승인 후 진행하고, 산출 파일은 PRD.md·user-stories.md·acceptance-criteria.md·product-spec-review.md 넷이다.",
   "author": {
     "name": "seungah.hong",

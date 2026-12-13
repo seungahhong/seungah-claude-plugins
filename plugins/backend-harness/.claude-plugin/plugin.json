@@ -1,6 +1,6 @@
 {
   "name": "backend-harness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "백엔드/API를 실행 기반 검증으로 구현하는 멀티 에이전트 하네스. 범위·계약 → 설계 → 환경 구성(1급) → 구현 → 실행 검증의 5단계를 매 단계 승인 게이트로 진행하고, 통과는 에이전트 자기보고가 아니라 빌드·테스트의 실제 통과로만 인정한다(reward-hacking 가드). 같은 플러그인에 기존 코드의 실행기반 테스트를 generate→compile→execute→repair 루프로 생성·수리하는 test-generator 스킬을 둔다.",
   "author": {
     "name": "seungah.hong",

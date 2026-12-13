@@ -53,7 +53,7 @@
       {
         "text": "[Boundary/domain-guard] loop-engineering은 작업 산출물을 검증 루프로 완성하는 데 특화하고, 하네스 진단·개선·하네스 생성·기획문서(PRD)·커밋/PR 리뷰·native /loop·native /goal과 경계를 두며, 인접 도메인 요청에는 발동하지 않도록 should-not 가드를 둔다.",
         "passed": true,
-        "evidence": "SKILL.md description '발동하지 않는다 — ... native /loop ... native /goal ...' + 경계 섹션 + native /goal 관계 블록. plugin.json description 경계 절. evals/trigger-eval.json should_not(하네스 진단·개선·하네스 생성·기획·커밋/PR 리뷰·/loop·/goal·단발성)."
+        "evidence": "SKILL.md description 비발동 경계('…에는 쓰지 않는다') + 경계 섹션 + native /goal 관계 블록. evals/trigger-eval.json should_not(하네스 진단·개선·하네스 생성·기획·커밋/PR 리뷰·/loop·/goal·단발성)."
       },
       {
         "text": "[Factory/six-building-blocks] references/loop-engineering-principles.md §8은 여섯 빌딩블록(automations·worktrees·skills·plugins/connectors·sub-agents·external memory)을 각 레인이 막는 결함과 Claude Code 1차 매핑으로 표화하고, 본 하네스가 이미 구현/체현한 3레인(skills(하네스 자체)·sub-agents·external memory)과 opt-in add-on 레인(automations·worktrees·connectors)을 구분해 factory model이 코어 흐름을 바꾸지 않는 framing임을 명세해야 한다.",

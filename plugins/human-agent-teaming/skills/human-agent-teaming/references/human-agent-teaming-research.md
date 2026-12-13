@@ -52,7 +52,7 @@
   설계된 체크포인트(특히 비가역 행동 이전)에서 인간에게 추가 정보·판단을 요청한다.
 - **인용**: "Teams at Anthropic grant agents autonomy in proportion to demonstrated reliability, then expand it deliberately." / "Tracking which kinds of tasks each agent has earned autonomy on and expanding scope per task type after repeated successes." / "At the beginning, humans reviewed every decision made by an agent." / (Building Effective Agents) "you must have some level of trust in its decision-making" + "checkpoints where agents pause for human review ... before they carry out irreversible actions." / (designative) "The goal is not maximizing trust. The goal is appropriate reliance ... A system trusted too much becomes dangerous. A system trusted too little becomes ignored."
 - **CAVEAT**: "some level of trust"(원전 hedge)를 "prerequisite"로 굳히지 않는다 — *경험적 권장*이다. 자율 확대의 단위
-  (작업 종류별)는 견고하나, 구체적 확대 속도는 팀·도메인마다 다르다. CHI 2025 연구(arXiv §reliance)는 **reliance
+  (작업 종류별)는 견고하나, 구체적 확대 속도는 팀·도메인마다 다르다. CHI 2025 연구(출처 ID 미기재 — 확인 전 핵심 근거로 쓰지 않는다)는 **reliance
   intervention이 과의존은 줄이나 적절한 의존을 *개선하지 못하고* 일부 맥락에선 오답 후 자신감을 *높인다***고 보고한다 —
   신뢰 보정 장치가 역효과를 낼 수 있음을 함께 적는다(§10과 연결).
 

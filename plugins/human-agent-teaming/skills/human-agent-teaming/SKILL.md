@@ -166,13 +166,14 @@ Agent(
   [역할] 비례 검증·핸드오프 연속성·후속 재정렬·책임을 설계한다.
   [입력] Team Charter(고위험 결정점·역할·책임): {Phase 0}
          Oversight & Trust Plan(자율·체크포인트): {Phase 2}
-  [규칙] 인간 검증을 요구되는 마지막 층으로 운영화한다 — 코드엔 테스트, 그 외 작업엔 루브릭/스타일 가이드, 그리고 Doer-Verifier
+  [규칙] 검증 강도는 Oversight Plan의 위험 등급(stakes×uncertainty)에 비례시킨다 — 등급별로 검증 수단·사람 검토 깊이를 매핑하고(저위험=자동 검증+샘플링, 고위험=Doer-Verifier+사람 전수 검토), 일률 적용하지 않는다.
+         인간 검증을 요구되는 마지막 층으로 운영화한다 — 코드엔 테스트, 그 외 작업엔 루브릭/스타일 가이드, 그리고 Doer-Verifier
          (작업/검사 분리, 이상적으로 fresh-context + Write/Edit 없는 평가자). 검증을 명시적으로 스캐폴딩한다(예: 사람 사용자처럼 테스트,
          "신중히 테스트한 뒤에만 passing 표시")해 조기 완료 선언을 막는다. 검증 비용=생산 비용(대칭 전문성)이면 검증 가능한 하위 주장 분해·
          ground-truth 프로브·독립 컨텍스트 검증으로 비용을 낮춘다. 검증은 필요조건이지 충분조건이 아님을 명시한다(성공률<100%·도구 사각).
          핸드오프 연속성 산출물(진행 로그·구조화된 기능/요구 목록 passes:true/false·서술적 커밋)을 둔다. 후속 재정렬(After-Action Review/
          Explanation)로 다음 회차 mental model을 개선하고, 자율은 작업 종류별 반복 성공 후 확대한다. 책임은 사람이 진다(moral crumple zone 금지).
-  [출력] Verification & Sustain Plan(검증 산출물·Doer-Verifier·스캐폴딩·대칭 전문성 대응·핸드오프 연속성·재정렬 루프·책임).
+  [출력] Verification & Sustain Plan(위험 등급별 검증 강도 매핑·검증 산출물·Doer-Verifier·스캐폴딩·대칭 전문성 대응·핸드오프 연속성·재정렬 루프·책임).
   """
 )
 ```

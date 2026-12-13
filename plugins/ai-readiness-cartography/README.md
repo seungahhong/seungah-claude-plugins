@@ -24,7 +24,7 @@
 | 산출 | JSON 점수표 · HTML 대시보드 · ROI | 2축 진단 · 가드레일 · standalone · 수용 증명 | census + 개입 제안(C0~C3) |
 | 코드 수정 | 안 함(측정만) | **계획·개별 승인 후(고위험 opt-in)** | **3게이트 승인 후에만** |
 | 등급(0~100) | 낸다 | 낸다(seed) | 안 냄(census만) |
-| 비용 | python 1회 | python + opus 4회 | python + opus 3~4회 |
+| 비용 | python 1회 | python + opus 4~5회 | python + opus 3~4회 |
 
 **조합 규약**: ①의 산출물과 ②의 Phase 0 seed는 **같은 score.py 실행을 공유**한다(③은 `legibility_scan.py` 별도). ②가 함께 돌면 Gate-3 판정이 측정의 "미평가"를 대체하고, **②+③이면 구조 리팩터는 ②가 소유**하고 ③의 C3는 끈다(이중 처리 방지). 저장소 층 등급은 score.py에서만 나오고, ③의 census를 총점에 접붙이거나 본문 편집 효과를 등급 델타로 귀속하지 않는다. 비용은 선택분의 가산 합이라 **원치 않는 모드만 안 고르면 된다**.
 
@@ -101,7 +101,7 @@ python3 skills/ai-readiness-cartography/scripts/score.py /path/to/repo \
 - **USENIX 2025 slopsquatting** — hallucinated path → **Gate-1 binary**
 - **RepoMirage(2605.26177)** — structure-first anchor; god-file=결합도(라인 수 근거 부재)
 
-개선 모드 원리는 **flex.team 'AI가 읽을 수 있는 코드베이스' 5부작** + 2025+ 출처(arXiv:2505.10443 의미보존 변형·2602.11481 컴파일러-인-더-루프·2306.09896 피드백 병목)로 조작화됐다. 상세·판정은 [`skills/ai-readiness-cartography/references/`](skills/ai-readiness-cartography/references/). 검증 중 **지어낸 인용 적발·과장 수치 강등**을 포함해 CONFIRMED 근거만 반영한다.
+개선 모드 원리는 **flex.team 'AI가 읽을 수 있는 코드베이스' 5부작** + 2025+ 출처(arXiv:2505.10443 의미보존 변형·2602.11481 컴파일러-인-더-루프) + 2024 배경 1건(2306.09896 피드백 병목)로 조작화됐다. 상세·판정은 [`skills/ai-readiness-cartography/references/`](skills/ai-readiness-cartography/references/). 검증 중 **지어낸 인용 적발·과장 수치 강등**을 포함해 CONFIRMED·강한 PLAUSIBLE 근거만 반영한다.
 
 ## 정직성
 

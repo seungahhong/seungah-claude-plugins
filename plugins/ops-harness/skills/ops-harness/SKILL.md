@@ -38,7 +38,7 @@ description: 프로덕션 운영·인시던트 대응 멀티 에이전트 오케
 ## 내재화 원칙 (모든 Phase가 따른다)
 
 - **중재된 읽기 전용 관측** — 인프라 직접 변경 금지. 완화는 사람 승인 후 제안. (운영 자율화는 미성숙 영역 — §research)
-- **단계 분해(L1→L4)** — Detection → Localization → RCA → Mitigation. 단계를 건너뛰지 않고, 각 단계는 직전 단계의 *증거*만 입력으로 받는다.
+- **단계 분해(L1→L4)** — Detection → Localization → RCA → Mitigation. 단계를 건너뛰지 않고(단순 케이스만 Phase 0 Straight-Shot 예외), 각 단계는 직전 단계의 *증거*를 1차 입력으로 받는다 — 앞 단계 산출물(L1 영향 범위·L2 후보 표면)은 참조로만 쓴다.
 - **역할 분리(진단 ≠ 조치계획 ≠ 위험평가)** — 한 에이전트가 진단과 완화 위험평가를 겸하지 않는다(자기 진단을 자기가 정당화하는 편향 차단). 단일 에이전트보다 역할 분리 오케스트레이션이 *실행 가능한* 권고를 낸다(§research, CAVEAT 동반).
 - **DQ 품질 게이트** — 완화·권고의 품질을 `DQ = 0.40·타당성(Validity) + 0.30·구체성(Specificity) + 0.30·정확성(Correctness)`로 자가 채점하고 임계 미달이면 보강을 요구한다.
 - **RCA 가드레일** — anchoring bias·반복 정체(stalled)·임의적 증거 선택·신념 미갱신을 명시적으로 경계한다. (각 실패모드는 정확도 하락과 *연관* — 인과 아님, §research)
@@ -86,6 +86,8 @@ description: 프로덕션 운영·인시던트 대응 멀티 에이전트 오케
 3. `incident-slug`를 도출하고 `.claude/ops-incidents/{slug}/`를 초기화한다.
 4. **Straight-Shot 판정**: 증상·영향이 단일 원인을 명백히 가리키고(예: 단일 배포 직후 단일 서비스 100% 5xx) 케이스가 단순하면, L2~L3 다단계 대신 단일 직답 RCA를 제안한다(§research — 단순 케이스에 다단계는 해로울 수 있음).
 
+**Straight-Shot 승인 시 경로**: Phase 1(Detection) → Phase 3(root-cause-analyst, 입력=Detection 리포트, 추론 모드=Straight-Shot) → Phase 4. `localization.md`에는 "생략(Straight-Shot)"만 기록한다. RCA가 단일 원인을 확정하지 못하면 Straight-Shot을 철회하고 Phase 2로 돌아간다.
+
 `[Phase 0] 텔레메트리 substrate {traces/logs/metrics} 확정·슬러그 {slug} — 다음: L1 Detection (또는 Straight-Shot). 진행할까요?`
 
 승인 전에는 다음 단계를 시작하지 않는다.
@@ -132,7 +134,7 @@ Agent(
   subagent_type="root-cause-analyst", model="opus",
   prompt="""
   [역할] 국소화된 표적의 root cause를 인과사슬로 확정한다.
-  [입력] Localization 리포트(후보 순위·증거) + 가용 substrate + (있으면) 최근 변경/배포 이력.
+  [입력] Localization 리포트(후보 순위·증거 — Straight-Shot이면 Detection 리포트) + 가용 substrate + (있으면) 최근 변경/배포 이력.
   [가드레일(필수)] anchoring bias(첫 가설에 고착) 금지 — 경쟁 가설 ≥2개를 동등하게 검토. 반복 정체(stalled) 감지 시 접근 전환.
          임의적 증거 선택 금지 — 가설을 *반증*할 증거를 먼저 찾는다. 새 증거가 나오면 신념을 갱신한다(belief update).
          단순/명백 케이스면 Straight-Shot(단일 직답)으로 마치고 다단계를 강요하지 않는다.
@@ -150,7 +152,7 @@ Agent(
   subagent_type="mitigation-planner", model="opus",
   prompt="""
   [역할] 확정 RCA에 대한 완화안을 제안하고 각 안의 위험을 평가한다(진단과 분리된 역할).
-  [입력] RCA 리포트(root cause·확정 근거) + 영향 범위/심각도.
+  [입력] RCA 리포트(root cause·확정 근거) + 참조: 영향 범위/심각도(L1)·후보 표면(L2, Straight-Shot이면 없음).
   [규칙] 완화안은 즉시 완화(stop the bleeding)와 근본 수정을 분리해 제시. 각 안에 위험·롤백 절차·blast radius·검증 방법을 붙인다.
          인프라를 직접 바꾸지 않는다 — 모든 안은 *사람 승인 후 사람이 집행*하는 제안. 자동 적용 금지.
          각 안을 DQ = 0.40·타당성 + 0.30·구체성 + 0.30·정확성으로 자가 채점하고 임계 미달이면 보강한다.

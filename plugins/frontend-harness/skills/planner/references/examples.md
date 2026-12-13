@@ -3,7 +3,7 @@
 ## 예제 1: 기능 구현 PRD
 
 ```
-/plan JWT 기반 사용자 인증 구현
+/planner JWT 기반 사용자 인증 구현
 ```
 
 **인터뷰 단계:**
@@ -37,7 +37,7 @@ PRD가 .claude/plans/user-authentication-jwt.md에 저장되었습니다.
 ## 예제 2: 리팩토링 PRD (수정 요청 포함)
 
 ```
-/plan API에 의존성 주입 패턴 적용
+/planner API에 의존성 주입 패턴 적용
 ```
 
 **인터뷰 단계:**

@@ -25,7 +25,7 @@ description: >-
 
 ## Input
 - L3 RCA 리포트(root cause·확정/가설 라벨·확정 근거).
-- 영향 범위·심각도(L1)와 후보 표면(L2).
+- 참조: 영향 범위·심각도(L1)와 후보 표면(L2, Straight-Shot이면 없음).
 
 ## Output
 **Mitigation 리포트**(한국어):

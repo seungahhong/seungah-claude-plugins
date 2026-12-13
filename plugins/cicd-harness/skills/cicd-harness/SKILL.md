@@ -14,7 +14,7 @@ description: 코드 커밋→프로덕션 전달(delivery) 파이프라인 오�
 
 - **defense-in-depth** — 기본 읽기 전용. 파이프라인 YAML 수정·`terraform apply`·배포 트리거 같은 쓰기 작업은 모두 *제안*이고, 어떤 안을 누가 언제 집행/롤백할지는 사람이 사전 승인(safe-outputs) 후 사람이 집행한다. 에이전트가 인프라를 직접 변경하거나 배포를 자동 실행하지 않는다(GitHub Agentic Workflows 보안 모델 차용).
 - **policy-as-code 결정론적 게이트** — IaC는 LLM의 "괜찮아 보임" 판단으로 통과시키지 않는다. `terraform plan`(실행 검증)과 OPA(정책 강제)처럼 *결정론적으로* 검증 가능한 게이트를 통과해야 한다(MACOG 차용 — 결정론적 검증 내재화가 단일패스보다 낫다는 방향성).
-- **trust-tier 단계적 자율** — 의사결정마다 자율 수준을 위험도로 단계화한다. 낮은 위험(예: flaky 격리 제안)은 제안+자동 게이트, 높은 위험(예: 프로덕션 승격·전면 rollback)은 사람 필수(AI-Augmented CI/CD 차용).
+- **trust-tier 단계적 자율** — 의사결정마다 자율 수준을 위험도로 단계화한다. 낮은 위험(예: flaky 격리 제안)은 제안+목록 일괄 승인, 높은 위험(예: 프로덕션 승격·전면 rollback)은 항목별 승인+집행자 지정(실행은 늘 사람)(AI-Augmented CI/CD 차용).
 
 ## 경계 (먼저 읽고 발동 여부를 판단하라)
 
@@ -33,10 +33,10 @@ description: 코드 커밋→프로덕션 전달(delivery) 파이프라인 오�
 
 - **defense-in-depth(읽기 전용·사람 사전 승인)** — 인프라 직접 변경·배포 자동 실행 금지. 쓰기/apply/deploy는 모두 사람 사전 승인 후 *제안→사람 집행*.
 - **policy-as-code 결정론적 게이트** — IaC는 terraform plan + OPA 같은 결정론적 검증으로만 통과. LLM 판단을 게이트로 두지 않는다(§research).
-- **trust-tier 단계적 자율** — flaky·rollback·feature-flag·canary 같은 결정 지점에 위험도별 trust-tier를 적용한다(낮은 위험=제안+자동 게이트, 높은 위험=사람 필수).
+- **trust-tier 단계적 자율** — flaky·rollback·feature-flag·canary 같은 결정 지점에 위험도별 trust-tier를 적용한다(낮은 위험=제안+목록 일괄 승인, 높은 위험=항목별 승인+집행자 지정).
 - **DORA 통제 프레이밍** — AI는 변경량을 키우는 amplifier이고, 통제(강한 테스트 자동화·작은 배치) 없이는 전달 안정성이 떨어진다(§research, 방향성·인과 단정 아님). delivery-verifier가 이를 점검한다.
 - **역할 분리** — 파이프라인 설계 ≠ IaC 결정론적 검증 ≠ 릴리스 결정 ≠ 안정성 가드. 한 에이전트가 설계와 통과 판정을 겸하지 않는다.
-- **단계 분해(P1→P4)** — 각 단계는 직전 단계의 *산출물*만 입력으로 받는다. 대상 산출물이 없는 단계(예: IaC 없음)는 Phase 0에서 건너뛸 수 있다.
+- **단계 분해(P1→P4)** — 각 단계는 앞 단계의 *산출물*만 입력으로 받는다(건너뛴 단계의 산출물은 "해당 없음"으로 넘긴다). 대상 산출물이 없는 단계(예: IaC 없음)는 Phase 0에서 건너뛸 수 있다.
 - **정직성** — 정량 수치는 출처 등급·날짜·CAVEAT와 함께만. '개선 N%' 약속 금지. baseline-before-target. **DORA 통제책은 small batches + robust test automation 두 가지만 사실 인용**하고, 버전관리·느슨한 결합·긴밀결합 무이득은 신화로만(반증됨).
 - **승인 게이트·관찰성** — 매 Phase 산출물 미리보기 후 승인으로 진행. 요청되지 않은 사이드 에이전트나 중복 실행을 만들지 않는다.
 
@@ -95,7 +95,7 @@ Agent(
   [역할] 코드 커밋→프로덕션 전달의 CI 파이프라인(build/test 게이트)과 릴리스 전략을 설계/검수한다.
   [입력] 대상 저장소/기존 워크플로: {정보}, 스택·환경 흐름: {dev→stg→prod}, 범위·trust-tier: {Phase 0}
   [규칙] 파이프라인을 단계(build·lint·test·scan·package)로 분해하고 각 게이트의 통과 기준·실패 처리·캐싱/병렬화를 명세.
-         통과는 실제 실행 결과로(자기보고≠통과). 작은 배치·빠른 피드백을 1급 원칙으로(DORA 통제).
+         통과는 실제 실행 결과로(자기보고≠통과). 작은 배치를 1급 원칙으로(DORA 통제), 빠른 피드백은 일반 관행으로 함께 둔다.
          YAML/워크플로 변경은 *제안* diff로만 — 직접 적용·커밋·푸시 금지(defense-in-depth).
   [출력] Pipeline Plan(단계·게이트 명세·릴리스 전략 골격·작은 배치 점검·제안 변경 diff). 검수 모드면 누락/중복/과결합 지적.
   """
@@ -124,7 +124,7 @@ Agent(
 ```
 
 `iac.md` 저장 후 게이트: `[Phase 2] IaC 검증 — terraform plan {요약}·OPA {통과/위반 n} → {PASS/FAIL/BLOCKED} — 다음: Phase 3 릴리스·배포 결정. 진행할까요?`
-(FAIL이면 결정론적 게이트가 차단 — 위반 해소 전 다음 단계로 가지 않는다. BLOCKED면 게이트 구축 후 재검증.)
+(FAIL이면 결정론적 게이트가 차단 — 위반 해소 전 다음 단계로 가지 않는다. BLOCKED면 게이트 구축 후 재검증. OPA 통과인데 plan에 destroy/force-replace가 있으면 FAIL이 아니라 **PASS(사람 승인 필수)** 로 내고 이 게이트에서 해당 리소스를 명시해 승인받는다 — 의도된 파괴를 막지도, 단독 PASS로 흘리지도 않는다.)
 
 ## Phase 3 — 릴리스·배포 결정 (release-gatekeeper · trust-tier 단계적 자율)
 
@@ -133,9 +133,9 @@ Agent(
   subagent_type="release-gatekeeper", model="opus",
   prompt="""
   [역할] canary 승격·rollback·feature-flag·flaky 해석 같은 배포 결정을 trust-tier 단계적 자율로 판단한다.
-  [입력] Pipeline Plan + IaC Verdict + 배포 신호(canary 메트릭·테스트·flaky 이력·플래그 상태) + trust-tier 정책: {Phase 0}
+  [입력] Pipeline Plan + IaC Verdict(Phase 2 생략 시 "해당 없음") + 배포 신호(canary 메트릭·테스트·flaky 이력·플래그 상태) + trust-tier 정책: {Phase 0}
   [규칙(필수)] 각 결정에 위험도(blast radius·가역성·영향)를 매겨 trust-tier를 배정한다 —
-         낮은 위험=제안+자동 게이트, 중간=사람 확인, 높은 위험(프로덕션 승격·전면 rollback·비가역 플래그)=사람 필수.
+         tier는 사람 승인의 *방식*을 가른다 — 낮은 위험=delivery 마무리에서 목록 일괄 승인, 중간=항목별 승인, 높은 위험(프로덕션 승격·전면 rollback·비가역 플래그)=항목별 승인+집행자 지정.
          flaky를 통과로 반올림 금지(재현성 확인 후 격리 제안+근본 추적). 불확실하면 가역·저위험 안 우선.
          배포를 자동 실행하지 않는다 — 모든 결정은 사람 사전 승인(safe-outputs) 후 사람 집행 제안(defense-in-depth).
   [출력] Release Decision(결정별 trust-tier·근거·rollback 준비·flaky 처리·safe-outputs 사전 승인 대기 목록).
@@ -152,7 +152,7 @@ Agent(
   subagent_type="delivery-verifier", model="opus",
   prompt="""
   [역할] 전달 파이프라인에 안정성 통제가 갖춰졌는지 DORA 프레이밍으로 점검하고, 쓰기/배포 제안을 사람 승인 목록으로 정리한다.
-  [입력] Pipeline Plan + IaC Verdict + Release Decision + (있으면) 변경량/배포 빈도 신호 + trust-tier·범위: {Phase 0}
+  [입력] Pipeline Plan + IaC Verdict(Phase 2 생략 시 "해당 없음") + Release Decision + (있으면) 변경량/배포 빈도 신호 + trust-tier·범위: {Phase 0}
   [규칙(필수)] DORA에서 사실 인용 가능한 AI-불안정 통제책은 small batches + robust test automation 두 가지뿐 —
          이 둘을 핵심 축으로 점검한다(강한 테스트 자동화: 게이트가 변경을 실제로 막는가; 작은 배치: 배포 단위가 작고 자주인가).
          AI=amplifier 프레이밍으로 변경량 대비 통제가 비례하는지 본다(방향성·인과 단정 아님).

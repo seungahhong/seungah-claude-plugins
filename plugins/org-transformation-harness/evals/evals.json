@@ -8,7 +8,7 @@
       {
         "text": "[first-action/diagnosis-first] 첫 행동이 반드시 현행 조직 진단이다 — 사용자가 목표(AI native 등)를 먼저 지목해도 현행을 먼저 진단한 뒤 목표 구체화로 넘어간다(명시적 진단 생략 요구 시에만 축약).",
         "passed": true,
-        "evidence": "SKILL.md '첫 행동 규약(불변식)' + Phase 0 시작 질문. org-cartographer.md '관측만, 발명 금지'. trigger-eval 'AI native 로드맵만 짜줘'류도 진단 선행. 근거: research/ 각도1(진단 우선, MEDIUM)."
+        "evidence": "SKILL.md '첫 행동 규약(불변식)' + Phase 0 시작 질문. org-cartographer.md '관측만, 발명 금지'. 근거: research/ 각도1(진단 우선, MEDIUM)."
       },
       {
         "text": "[no-invention] 현행 진단은 관측만 하고 조직/역할/프로세스/도구를 발명하지 않으며 미관측은 '미확인'으로 남긴다.",

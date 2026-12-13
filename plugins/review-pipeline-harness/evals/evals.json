@@ -108,7 +108,7 @@
       {
         "text": "[boundary] PR 한 건 머지 판정·착수 전 산출물 검수·CI/IaC/릴리스 설계·LLM 채점기 설계·사람↔에이전트 협업 일반·커밋/PR 작성·장애 대응·하네스 진단을 범주로만 배제하고 다른 플러그인을 이름으로 참조하지 않는다.",
         "passed": true,
-        "evidence": "SKILL.md '경계' + description 비발동 문구. README.md '경계'. CLAUDE.md '경계'. 각 agents '경계 (역방향 배제)'. evals/trigger-eval.json should_trigger=false 11건."
+        "evidence": "SKILL.md '경계' + description 비발동 문구. README.md '경계'. CLAUDE.md '경계'. 각 agents '경계 (역방향 배제)'. evals/trigger-eval.json should_trigger=false 12건."
       },
       {
         "text": "[model-opus] 5개 에이전트 정의 파일을 두고 SKILL.md의 모든 Agent 호출에 model: \"opus\"를 명시한다.",

@@ -9,7 +9,7 @@
 
 ## §1. 최소 권한 (least privilege across tools, scopes, autonomy)
 
-에이전트는 *현재 task가 필요로 하는* 도구·권한·자율만 보유한다(research §3 OWASP LLM06:2025). LLM06은 과대행위를 세 축으로
+에이전트는 *현재 task가 필요로 하는* 도구·권한·자율만 보유한다(research §5 OWASP LLM06:2025). LLM06은 과대행위를 세 축으로
 분해한다 — **과대 기능(excessive functionality)·과대 권한(excessive permissions)·과대 자율(excessive autonomy)**. MCP는
 `scopes_supported`/`WWW-Authenticate` 스코프 챌린지로 "scope minimization"을 스펙에 새긴다(research §2). 상호작용마다 필요한
 최소 스코프를 배정하고 과대 권한을 이 세 축으로 태깅한다.
@@ -18,12 +18,12 @@
 
 공유 API 키/서비스계정 시크릿(흔히 평문 config에 저장, *token sprawl*)을 *자주 갱신되는 좁은 스코프* 그랜트로 대체한다.
 OWASP LLM06은 **JIT ephemeral 토큰**을 권고하고, ID-JAG의 설계는 **리프레시 토큰을 의도적으로 억제**해 유효기간을 짧게
-유지한다(research §1·§3). 장수 마스터 자격증명은 모든 클라이언트가 상속하며 폐기·최소권한을 불가능하게 한다.
+유지한다(research §1·§5). 장수 마스터 자격증명은 모든 클라이언트가 상속하며 폐기·최소권한을 불가능하게 한다.
 
 ## §3. audience/resource 바인딩 (RFC 8707) — *end-to-end*
 
 **가장 구체적인 resource URI**를 `resource` 파라미터로 요청해 발급 토큰의 `aud`가 *하나의 resource server*로 제한되게
-한다(research §2 RFC 8707). 그리고 이를 *end-to-end*로 집행한다 — **모든 resource server가 `aud`≠자기 URI인 토큰을 거부**하고
+한다(research §3 RFC 8707). 그리고 이를 *end-to-end*로 집행한다 — **모든 resource server가 `aud`≠자기 URI인 토큰을 거부**하고
 AS(authorization server)만 믿지 않는다. MCP는 이를 MUST로 요구한다(`resource` MUST be sent; server MUST validate it is the
 intended audience). audience 바인딩은 토큰 재생/passthrough를 막는 핵심 방어다.
 
@@ -31,7 +31,7 @@ intended audience). audience 바인딩은 토큰 재생/passthrough를 막는 �
 
 IdP는 *누구인가*(identity assertion / ID token)를 증명하고, **별개의** PDP/resource server가 *허가되는가*(scope/policy)를
 결정한다(research §1 ID-JAG 역할 모델). OWASP LLM06은 **인가를 LLM에 위임하지 말고 외부 시스템에서** 하라고 명시한다
-(research §3). 이 둘을 뭉치거나 인가를 에이전트 판단에 맡기면 이후 모든 방어가 무너진다.
+(research §5). 이 둘을 뭉치거나 인가를 에이전트 판단에 맡기면 이후 모든 방어가 무너진다.
 
 ## §5. 표준 on-behalf-of/토큰 교환 위임 + confused-deputy 방어
 
@@ -43,7 +43,7 @@ tokens"). confused deputy는 authority가 요청자에 바인딩되지 않고 *a
 ## §6. 민감/비가역 스코프의 사람 동의
 
 고영향·비가역 행동은 *명시적 동의 게이트*를 요구한다. 인가 authority는 *조직 정책*을 평가하며, 에이전트가 **요청한** 스코프와
-조직이 **실제 허용한** 스코프를 분리한다(research §7 ID-JAG/XAA delegation; §3 LLM06 human-in-the-loop). 동의 없이 민감
+조직이 **실제 허용한** 스코프를 분리한다(research §7 ID-JAG/XAA delegation; §5 LLM06 human-in-the-loop). 동의 없이 민감
 스코프를 자동 부여하지 않는다.
 
 ## §7. deny-by-default + 감사성
@@ -83,12 +83,12 @@ Phase 0(신뢰·스코프 모델링) 직후 승인 게이트는 항상. 각 Phas
 
 | Anti-pattern | 왜 나쁜가 | 올바른 패턴 | 근거 |
 |---|---|---|---|
-| 장수 마스터 자격증명 / 공유 API 키 | token sprawl·폐기 불가·최소권한 불가 | 단명·좁은 스코프·JIT 토큰 | §2·research §1·§3 |
-| 과대·ambient 스코프 (범용 토큰 1개) | 여러 리소스에 재생 가능 | 좁은·audience-bound 토큰(RFC 8707) | §1·§3·research §2 |
+| 장수 마스터 자격증명 / 공유 API 키 | token sprawl·폐기 불가·최소권한 불가 | 단명·좁은 스코프·JIT 토큰 | §2·research §1·§5 |
+| 과대·ambient 스코프 (범용 토큰 1개) | 여러 리소스에 재생 가능 | 좁은·audience-bound 토큰(RFC 8707) | §1·§3·research §3 |
 | confused deputy (prompt injection→특권 도구 호출) | ambient authority가 요청자에 미바인딩 | authority를 요청자·스코프에 바인딩 + 런타임 레일 합성 | §5·research §5·§6 |
 | audience 바인딩 부재 → 토큰 재생/passthrough | resource server가 exfiltration 프록시·감사 깨짐 | 모든 resource server가 aud 검증·no passthrough | §3·research §2·§6 |
 | 무제한 위임 체인 (may_act·narrowing 부재) | 특권 누적·상승 | hop별 may_act 검사·스코프 narrowing | §5·research §4·§5 |
-| 인가를 LLM/에이전트 판단에 위임 | 프롬프트로 우회·미감사 | 외부 PDP/resource server에서 인가 | §4·research §3 |
+| 인가를 LLM/에이전트 판단에 위임 | 프롬프트로 우회·미감사 | 외부 PDP/resource server에서 인가 | §4·research §5 |
 | 네트워크(또는 시스템 프롬프트)를 토큰 대신 신뢰 | 위치·지시는 인가 경계가 아님 | 토큰·스코프·정책으로 집행 | §9·research §5 |
 | 인프라 배포를 인가 설계로 착각 | Keycloak/Athenz 세움 ≠ 모델 설계 | 액터/스코프/위임 모델링 + red-team | §9·research §9 |
 | in-flux 초안을 안정 표준으로 인용 | 과신·표준 변경 시 붕괴 | published(HIGH) vs 초안(MEDIUM) 등급 표기 | §10·research §5 |

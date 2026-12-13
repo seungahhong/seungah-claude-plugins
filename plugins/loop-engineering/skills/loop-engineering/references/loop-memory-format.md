@@ -16,7 +16,7 @@
 
 ```
 .claude/loop-memory/{goal-slug}/
-  goal.md            # 확정 Goal Card (불변 — 목표가 바뀌면 새 슬러그)
+  goal.md            # 확정 Goal Card (목표 문장 불변 — 목표가 바뀌면 새 슬러그; BLOCKED 검증 방법 보정은 개정 이력 append)
   iterations.jsonl   # 반복별 raw trace (append-only)
   lessons.md         # distill된 재사용 규칙 (Consult 대상)
 ```
@@ -25,7 +25,7 @@
 
 Phase 0에서 `goal-setter`가 확정한 Goal Card 원문. slug·목표·성공기준(관찰형)·검증 방법(실행 가능)·중단조건·범위(In/Out).
 **Phase 1 초기화 때 오케스트레이터가 승인된 Goal Card를 이 파일로 write**한다(단일 writer). 기존 goal.md가 있고
-목표가 다르면 이 파일을 수정하지 말고 **새 slug**로 분기한다(불변 규칙 — 메모리 정합성 유지).
+목표가 다르면 이 파일을 수정하지 말고 **새 slug**로 분기한다(불변 규칙 — 메모리 정합성 유지). 예외는 하나 — BLOCKED 후 사용자가 승인한 **검증 방법 보정**은 기존 본문을 고치지 않고 `## 개정 이력` 절에 `{ts} · iter n · 보정 전→후`로 append한다(재실행은 최신 개정의 검증 방법을 읽는다).
 
 ## iterations.jsonl (append-only, 요약 금지)
 
@@ -68,7 +68,7 @@ Phase 0에서 `goal-setter`가 확정한 Goal Card 원문. slug·목표·성공�
 
 ## Consult 규칙
 
-- 실행/진단 **직전**에만, **현재 목표·증상에 관련된** 규칙을 관련성 순 상위 N개만 surface한다(메모리 전체 투하 금지 — 노이즈 차단).
+- 실행/진단 **직전**에만, **현재 목표·증상에 관련된** 규칙을 관련성 순 상위 K개(기본 5)만 surface한다(메모리 전체 투하 금지 — 노이즈 차단).
 - executor는 surface된 규칙을 읽고 과거 실패 접근을 반복하지 않는다.
 - failure-analyst는 진단 시 관련 규칙을 참고해 같은 원인 재발을 빠르게 인지한다.
 

@@ -40,7 +40,7 @@ additive로 결함을 닫을 수 없다고 trace 증거로 입증될 때만 dest
 
 ### 2단계 compose — 직교 승리만 합성
 
-서로 다른 결함 모드의 patch 중, **각각 단독으로 검증(Phase 5 lightweight validation)을 통과한** 것만 합성한다. 직교성 판정: 두 patch가 (a) 다른 파일이거나, (b) 같은 파일이라도 겹치지 않는 영역이고, (c) 한쪽의 변경이 다른 쪽의 가정을 깨지 않는다. 셋 중 하나라도 불확실하면 compose하지 않는다.
+서로 다른 결함 모드의 patch 중, **각각 단독으로 Phase 4 자가점검(4축 비후퇴)을 통과한** 것만 합성 *후보*로 제안하고, 합성본도 Phase 5 lightweight validation을 다시 거친다. 직교성 판정: 두 patch가 (a) 다른 파일이거나, (b) 같은 파일이라도 겹치지 않는 영역이고, (c) 한쪽의 변경이 다른 쪽의 가정을 깨지 않는다. 셋 중 하나라도 불확실하면 compose하지 않는다.
 
 ### 3단계 transfer — 과거 교훈 이식 (raw trace 재확인 후)
 
@@ -71,7 +71,7 @@ experience-store(`recurring-patterns.md`, 과거 `traces/`)에서 같은 표적�
 
 ## description 수정 시 — trigger_eval 동봉 (필수)
 
-description(트리거 표면)을 건드리는 patch는 **검증 없이 흔들면 안 된다.** should-trigger 8~10개, should-not-trigger 8~10개를 trigger_eval로 동봉하고 `trigger-eval.json`에 적재한다. 행위 기준으로 작성하며(플러그인명 거명 금지), 결함이 드러난 실제 trace 케이스를 should-trigger에 최소 1건 포함한다. trigger_eval 없는 description patch는 Phase 5에서 탈락시킨다.
+description(트리거 표면)을 건드리는 patch는 **검증 없이 흔들면 안 된다.** should-trigger 8~10개, should-not-trigger 8~10개를 trigger_eval로 동봉하고 `.claude/_workspace/{run}/trigger_eval_{N}.json`에 적재한다(`traces/`는 원본 raw trace 전용이라 넣지 않는다). 행위 기준으로 작성하며(플러그인명 거명 금지), 결함이 드러난 실제 trace 케이스를 should-trigger에 최소 1건 포함한다. trigger_eval 없는 description patch는 Phase 5에서 탈락시킨다.
 
 ## 결정론적 보강 시 — hook_spec 동봉 (필수)
 
@@ -111,7 +111,7 @@ hook_spec 없는 deterministic-* patch는 Phase 5에서 탈락시킨다(어느 e
   "change_kind": "additive | destructive | compose | transfer | scope-escalation | update-config-handoff | blocked | structural-redesign-required | skip",
   "summary": "should-not-trigger에 '단발 컴포넌트 작성' 케이스 1건 추가 (비파괴)",
   "rationale": "step 12에서 a11y 스킬이 신규 컴포넌트 작성 요청에 오발화. 기존 트리거 문구를 바꾸면 정상 케이스가 깨지므로(trace step 7~9), should-not-trigger 추가만으로 결함 모드를 닫는다. 특정 입력이 아닌 '작성 의도' 일반 패턴을 막으므로 hold-out에도 일반화된다.",
-  "patch_ref": ".claude/experience-store/patches/2026-06-03-a11y-skill.md",
+  "patch_ref": ".claude/_workspace/{run}/patch_003.md",
   "pareto_coords": {
     "behavior_alignment": "+1 (오발화 결함 닫힘)",
     "rule_body_cost": "+1 line, +0 MUST/NEVER",
@@ -119,7 +119,7 @@ hook_spec 없는 deterministic-* patch는 Phase 5에서 탈락시킨다(어느 e
     "generalization": "유지 (작성-의도 일반 패턴)",
     "non_regression": true
   },
-  "trigger_eval_ref": ".claude/experience-store/{run}/{candidate}/traces/trigger-eval.jsonl#diag-003",
+  "trigger_eval_ref": ".claude/_workspace/{run}/trigger_eval_003.json",
   "risks": [
     "should-not 추가가 경계 케이스(작성 직후 점검 요청)를 과차단할 수 있음 — trigger_eval에 should-trigger로 1건 넣어 감시"
   ],
@@ -149,7 +149,7 @@ hook_spec 없는 deterministic-* patch는 Phase 5에서 탈락시킨다(어느 e
 
 - diff hunk는 변경 라인 **위아래 3줄 context**를 반드시 포함한다 — 적용 위치를 사람이 검증할 수 있게.
 - 헤더 주석에 `diag-id`, `change_kind`, `non_regression`을 명시한다.
-- patch 사본은 `{store-root}/patches/{date}-{target-slug}.md`에도 적재한다(experience-historian가 ledger와 대조).
+- `{store-root}/patches/`는 **적용된 patch 사본 전용**이다 — Phase 7에서 오케스트레이터만 쓴다. refiner 산출(승인 전 patch)은 `.claude/_workspace/{run}/`에만 둔다.
 
 ## 흔한 실패 (이렇게 하지 마라)
 

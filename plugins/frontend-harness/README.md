@@ -20,6 +20,7 @@
 | Skill | Command | 설명 |
 |-------|---------|------|
 | Planner | `/planner` | 인터뷰 → 조사 → 계획 생성 → 승인 4단계 PRD 작성 |
+| Figma Extract | `/figma-extract` | Figma 링크에서 디자인 컨텍스트를 추출해 파일화(부모에는 경로·요약만) |
 | Architecture | `/architecture` | 시스템 구조, API, 데이터 흐름 설계 |
 | Critic | `/critic` | 설계의 약점·리스크·누락 분석 |
 | Grill Me | `/grill-me` | 요구사항 명확화를 위한 집요한 질문 |
@@ -39,7 +40,7 @@
 | `/orchestrator` | research → prd → develop → review → verify 6단계 순차 실행 후 통합 리포트 |
 | `/research` | grill-me로 요구사항 분석·명세 도출 |
 | `/prd` | planner → architecture → critic 루프로 PRD 작성 |
-| `/frontend-guidelines` | a11y·semantic-html·seo-geo·tdd 병렬 실행 (가이드라인 기반 개발) |
+| `/frontend-guidelines` | TDD 선행(단독·순차) → a11y·semantic-html·seo-geo 등 나머지 선택 스킬 병렬 (가이드라인 기반 개발) |
 | `/review` | 5개 관점(/simplify·/review·security-audit·lighthouse·qa-inspector) 중 선택 항목 병렬 + 재리뷰 루프 |
 | `/verifier` | e2e-verifier로 PRD 인수 조건 기반 E2E 검증 |
 | `/verify` | E2E 검증 + 타입/빌드 검사(`tsc --noEmit`, `npm run build`) 통합 |
@@ -59,7 +60,7 @@
 ```
 Phase 1. Research   # 요구사항 분석 (grill-me)
 Phase 2. PRD        # planner → architecture → critic 루프
-Phase 3. Develop    # a11y + semantic-html + seo-geo + tdd 병렬
+Phase 3. Develop    # TDD 선행 → a11y + semantic-html + seo-geo 병렬
 Phase 4. Review     # 5개 관점 중 선택 항목 병렬 → 수정·재리뷰 루프 (최대 3회)
 Phase 5. Verify     # E2E 검증 + 타입/빌드 검사
 Phase 6. 통합 리포트

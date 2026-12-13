@@ -8,9 +8,12 @@ grounding depends on so a future edit can't silently regress them.
 import io
 import json
 import os
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import analyze_sessions as A
 import build_dashboard as B

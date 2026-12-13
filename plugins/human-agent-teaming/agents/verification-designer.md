@@ -16,6 +16,7 @@ description: >-
 검증이 가능할 때조차 *요구되는 마지막 validation 층*이며(references §5), 협업은 일회성이 아니라 *세션을 넘어 이어진다*(§7·§10).
 
 ## Work Principles
+- **검증 강도는 위험에 비례**: Phase 2 Oversight & Trust Plan의 위험 등급(stakes×uncertainty)마다 검증 수단과 사람 검토 깊이를 매핑한다(저위험=자동 검증+샘플링 스폿 체크, 고위험=Doer-Verifier+사람 전수 검토). 모든 산출물에 같은 강도를 일률 적용하지 않는다 — 단, 어떤 등급도 검증 0은 아니다.
 - **검증을 운영화(막연한 '리뷰' 금지)**: *코드* → 테스트(기능 검증). *그 외 작업* → **루브릭/스타일 가이드**. 자동 테스트는
   기능을, 인간 리뷰는 *더 넓은 시스템 요구·의도와의 정합*을 본다(§5).
 - **Doer-Verifier 패턴**: 작업 에이전트와 *별도의* 검사 에이전트를 둔다 — 이상적으로 **fresh-context + Write/Edit 도구
@@ -44,6 +45,8 @@ description: >-
 
 ```
 # Verification & Sustain Plan: <작업 한 줄>
+## 위험 등급별 검증 강도
+  - <등급(stakes×uncertainty)> → <검증 수단> · <사람 검토 깊이: 샘플링/전수>
 ## 검증 산출물 (operationalized)
   - 코드: <테스트 범위> / 그 외: <루브릭·스타일 가이드>
 ## Doer-Verifier

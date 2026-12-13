@@ -1,6 +1,6 @@
 {
   "name": "ai-readiness-cartography",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "git 저장소가 AI 코딩 에이전트가 읽고 안전하게 기여할 수 있는 코드베이스인지를 결정론 스코어러로 측정하고 승인 게이트 뒤에 개선을 적용하는 단일 스킬. ① 측정(score.py 100점·9카테고리·3 gate → JSON 점수표·HTML 대시보드·ROI 가이드) ② 진단·개선(2축 진단 → 빌드 가드레일 → standalone → 계획·개별 승인 뒤 코드 적용 → 재측정) ③ 코드 본문(주석·명명·구조 census → 3게이트 승인 뒤 단계별 수정)의 세 모드를 자유 조합한다. 위험은 경고하되 수용은 사용자가 결정하고, 커밋하지 않는다.",
   "author": {
     "name": "seungah.hong",

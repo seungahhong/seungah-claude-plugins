@@ -88,10 +88,14 @@ done
 # 현재 브랜치 측정
 npx lighthouse <URL> --output=json --output-path=./lighthouse-current.json --chrome-flags="--headless --no-sandbox" --only-categories=performance --quiet
 
-# main 브랜치 측정 (git stash 활용)
-git stash && git checkout main
+# main 브랜치 측정 — 이번에 만든 stash만 되돌린다(로컬 변경이 없으면 `git stash`가 아무것도 안 만들고도 성공해, 무조건 pop하면 남의 이전 stash를 꺼낸다)
+before=$(git stash list | wc -l)
+git stash push -m "lighthouse-baseline"
+after=$(git stash list | wc -l)
+git checkout main
 npx lighthouse <URL> --output=json --output-path=./lighthouse-baseline.json --chrome-flags="--headless --no-sandbox" --only-categories=performance --quiet
-git checkout - && git stash pop
+git checkout -
+[ "$after" -gt "$before" ] && git stash pop
 ```
 
 ### Phase 2: 결과 분석

@@ -120,10 +120,9 @@ def load_pricing(path):
             print(f"[error] --pricing row for '{model}' must have at least "
                   f"{{\"in\": <usd/1M>, \"out\": <usd/1M>}}", file=sys.stderr)
             sys.exit(2)
-        if "cw5" in row:
-            table[model] = row
-        else:
-            table[model] = _row(row["in"], row["out"])
+        # 일부 캐시 필드만 준 행은 파생값 위에 덮어써 5개 키를 모두 갖게 한다
+        # (그렇지 않으면 비용 계산에서 KeyError가 나 그 모델 사용량이 조용히 버려진다).
+        table[model] = {**_row(row["in"], row["out"]), **row}
     return table
 
 
@@ -437,6 +436,10 @@ def parse_weights(spec):
                 w[k] = float(v)
             except ValueError:
                 print(f"[error] --weights: '{pair.strip()}' is not <axis>=<number>",
+                      file=sys.stderr)
+                sys.exit(2)
+            if w[k] < 0:
+                print(f"[error] --weights: '{k}' must be >= 0 (점수 0~100 범위 유지)",
                       file=sys.stderr)
                 sys.exit(2)
     total = sum(w.values())

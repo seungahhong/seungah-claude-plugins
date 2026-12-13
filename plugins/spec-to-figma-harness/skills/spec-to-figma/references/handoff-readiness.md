@@ -82,7 +82,7 @@ Phase 4(`handoff-critic`)가 **"FE가 이 패키지만 들고 되묻지 않고 �
 | HN-3 | 팀이 **쓸 수 없는 기능을 전제하지 않았다**, 전제했다면 대체 경로가 병기됐다 | 플랜/시트 제약이 걸리는 항목에 대체안 1줄이 붙어 있다 | 팀이 실제로 쓸 수 있는 대체 경로가 적히지 않음 → FE가 그 정보를 어디서 받을지 추측하게 됨(INV-4) |
 | HN-4 | **디자인 결정을 대신하지 않았다** | 레이아웃·비주얼·톤 지시가 아니라 "무엇이 필요한가"만 적혀 있다 | 하네스가 적은 비주얼 지시와 디자이너 확정본이 구분되지 않음 → FE가 어느 쪽이 실제 디자인인지 추측하게 됨(INV-3) |
 
-> **플랜·시트 제약 요약 [GOLD]** — 어노테이션 *생성* = Full seat + can edit(유료 플랜), *열람* = Full 또는 Dev seat + can view / dev status 변경 = Full 또는 Dev seat, `Ready for dev`는 전 유료 플랜이나 **`Completed` 상태와 `Ready for dev` view/focus view는 Organization·Enterprise 전용** / Code Connect = Dev 또는 Full seat + Organization·Enterprise. 제약에 걸리면 해당 항목을 **해당없음**으로 두고 대체 경로(예: 프레임명 접미사·별도 표 관리)를 적는다.
+> **플랜·시트 제약 요약 [GOLD]** — 어노테이션 *생성* = Full seat + can edit(유료 플랜), *열람* = Full 또는 Dev seat + can view / dev status 변경 = Full 또는 Dev seat, `Ready for dev`는 전 유료 플랜이나 **`Completed` 상태와 `Ready for dev` view/focus view는 Organization·Enterprise 전용** / Code Connect = Dev 또는 Full seat + Organization·Enterprise. 제약에 걸리면 해당 항목을 **해당없음**으로 두고 대체 경로(섹션명 접두사 `[READY]` 하나 — figma-blueprint §8)를 적는다.
 
 ---
 

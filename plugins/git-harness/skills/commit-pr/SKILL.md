@@ -106,6 +106,8 @@ gh pr view --json number,url,title,state 2>/dev/null   # 현재 브랜치의 열
 | secret 의심 문자열 | commit · push | 대상 diff에 `API_KEY=` · `SECRET=` · `TOKEN=` · `Bearer ` · `-----BEGIN` |
 | gh 사용 가능 | pr | `which gh && gh auth status` |
 
+**커밋 대상 확정(commit 모드)** — 스테이징이 비어 있고 작업트리에만 변경이 있으면, 변경 파일 목록을 보여주고 커밋할 파일을 고르게 한 뒤 `git add -- <파일들>`로 명시적으로 스테이징한다(`git add -A`·`.` 금지). 이후 §9 리뷰는 이 스테이징된 diff를 대상으로 한다 — 그래야 리뷰한 내용과 커밋할 내용이 같고, §5 커밋이 "no changes added to commit"으로 실패하지 않는다.
+
 **기존 PR 리뷰에는 보호 브랜치 검사를 적용하지 않는다** — 리뷰는 저장소에 쓰는 행위가 아니라서 보호 브랜치 여부가 위험 요소가 아니다.
 
 보호 브랜치 목록은 팀마다 다르다. 위 목록에 없는 통합 브랜치를 쓰는 저장소라면 사용자가 알려준 이름을 그 세션 동안 보호 브랜치로 취급한다.

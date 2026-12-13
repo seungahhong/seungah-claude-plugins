@@ -76,7 +76,7 @@ push    →  push → PR 생성 → PR 리뷰 문의
 
 ### 4. 안전장치
 
-- 보호 브랜치(`main`/`master`/`dev`/`cdev`/`develop`/`release`/`rc*`) 커밋·push·PR 생성 전 중단
+- 보호 브랜치(`main`/`master`/`dev`/`cdev`/`develop`/`release`/`rc`·`rc2`·`rc3`·`rc4`) 커밋·push·PR 생성 전 중단
 - diff 내 secret 의심 문자열(`API_KEY=`, `SECRET=`, `TOKEN=`, `Bearer `, `-----BEGIN`) 검사
 - `--force` 류 플래그는 명시 요청 없이는 사용하지 않음, push 실패 시 원문 에러 출력 후 중단
 - 커밋 메시지에 출처 표기(`Co-Authored-By`) 미기재

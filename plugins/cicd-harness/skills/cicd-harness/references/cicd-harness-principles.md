@@ -24,7 +24,7 @@ IaC·환경·릴리스·배포 게이트 — 을 오케스트레이션하는 것
 3. **Phase 3 릴리스·배포 결정** — canary·rollback·feature-flag·flaky를 trust-tier 단계적 자율로 결정(release-gatekeeper).
 4. **Phase 4 전달 안정성 가드** — DORA 통제(테스트 자동화·작은 배치) 점검 + defense-in-depth 승인 목록(delivery-verifier).
 
-각 단계는 직전 단계의 *산출물*만 입력으로 받고, **대상 산출물이 없는 단계(예: IaC 없음)는 Phase 0에서 건너뛴다**.
+각 단계는 앞 단계의 *산출물*만 입력으로 받고(건너뛴 단계는 "해당 없음"), **대상 산출물이 없는 단계(예: IaC 없음)는 Phase 0에서 건너뛴다**.
 
 ## 3. defense-in-depth (핵심 안전장치 ①)
 
@@ -55,9 +55,9 @@ IaC 변경을 LLM의 "안전해 보임" 판단으로 통과시키면, 환각·�
 
 | trust-tier | 자율 폭 | 예시 |
 |------------|---------|------|
-| 낮은 위험 | 제안 + 자동 게이트 | flaky 테스트 격리 제안, 플래그 비율 소폭 조정 제안 |
-| 중간 위험 | 제안 + 사람 확인 | canary 다음 단계 승격 |
-| 높은 위험 | 사람 필수 | 프로덕션 전면 배포 승격·전면 rollback·비가역 플래그 변경 |
+| 낮은 위험 | 제안 + 목록 일괄 승인 | flaky 테스트 격리 제안, 플래그 비율 소폭 조정 제안 |
+| 중간 위험 | 제안 + 항목별 사람 승인 | canary 다음 단계 승격 |
+| 높은 위험 | 항목별 사람 승인 + 집행자 지정 | 프로덕션 전면 배포 승격·전면 rollback·비가역 플래그 변경 |
 
 이는 AI-Augmented CI/CD가 LLM/에이전트를 "policy-bounded co-pilot"로 두고 자율 처리 후보 의사결정 지점
 (flaky 해석·rollback 선택·feature-flag 튜닝·canary 승격 타이밍)에 trust-tier framework for staged autonomy를

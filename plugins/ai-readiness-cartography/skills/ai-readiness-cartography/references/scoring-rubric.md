@@ -30,11 +30,11 @@
 **게이팅(핵심)**: blocking gate가 실패하면 등급에 상한을 씌운다 — Gate-1/2(Auto) 실패는 **상한 AI-Fragile**, Gate-3(Heuristic, 아키텍처 강제) 실패는 **상한 AI-Assisted**. 총점이 높아도 blocking 결함이 있으면 그 위로 올라가지 못한다. 순수 가중합은 blocking 결함을 다른 고득점에 희석해 오탐을 낸다(session-5 C1·C8).
 
 ### Gate-1 · Reference Integrity *(Auto, 등급 상한)*
-문서(CLAUDE.md/AGENTS.md/ADR)가 인용한 **파일 경로·line range**에 **dangling(비존재) 참조가 1건이라도 있으면 실패**. hallucinated path는 agent를 능동적으로 오도한다(session-3 C1·C5). 절대 % 임계값이 아니라 **dangling 0**이라는 검증 가능한 불변식(비율은 모델·연도 의존, session-3 C9). *명령 실재·패키지 lock 대조는 session-3의 함의이나 v3 스코어러 미구현 — 향후 확장 후보이며, 그때까지는 LLM 수동 보강 항목이다.*
+문서(CLAUDE.md/AGENTS.md/README.md)가 인용한 **파일 경로·line range**에 **dangling(비존재) 참조가 1건이라도 있으면 실패**. hallucinated path는 agent를 능동적으로 오도한다(session-3 C1·C5). 절대 % 임계값이 아니라 **dangling 0**이라는 검증 가능한 불변식(비율은 모델·연도 의존, session-3 C9). *명령 실재·패키지 lock 대조는 session-3의 함의이나 v3 스코어러 미구현 — 향후 확장 후보이며, 그때까지는 LLM 수동 보강 항목이다.*
 > **정직성**: score.py는 dangling *후보*를 flag한다. 첫 세그먼트가 실제 top-level 엔트리이거나 `./`·`../`인 repo-상대 경로만 검증해 precision을 높였고(placeholder 제외), **repo 경계 밖으로 resolve되는 참조는 probe하지 않고 검증 대상에서 제외**한다(보안·traversal 가드). 그래도 illustrative 예시(`_docs/feature-x-spec.md`)를 flag할 수 있다 → 스킬 워크플로에서 LLM이 후보를 확인해 실 dangling만 gate에 반영한다.
 
 ### Gate-2 · Executable Verification *(Auto, 등급 상한)*
-실행 가능한 **test/build/lint 명령이 하나도 없으면 실패**(package.json scripts·Makefile·pyproject/tox·CI + 실제 test 파일). reproduction/실행 신호는 agent 성공률 최대 기여자이므로 그 부재는 blocking(session-1 C1).
+실행 가능한 **test/build 명령(또는 실제 test 파일)이 하나도 없으면 실패**(lint만으로는 통과하지 않음)(package.json scripts·Makefile·pyproject/tox·CI + 실제 test 파일). reproduction/실행 신호는 agent 성공률 최대 기여자이므로 그 부재는 blocking(session-1 C1).
 
 ### Gate-3 · Architecture Enforcement *(Heuristic · 진단·개선 모드 전용 · 등급 상한 AI-Assisted)*
 **금지된 의존 경계 위반이 *실제로 빌드 실패를 일으키지 않으면* 실패.** 구조가 legible해도(높은 D 점수) 아키텍처를 *물리적으로 강제*하지 않으면 에이전트가 경계를 조용히 넘는다 — codebase enforcement 축(구 L3 "빌드 통과·아키텍처 위반도 통과" vs L4 "빌드가 아키텍처 물리 강제")을 게이팅으로 흡수한 것이다. **score.py는 이 gate를 계산하지 않는다**(import 그래프 *가독성*만 측정) → 측정 모드에서는 "미평가", 진단·개선 모드의 `acceptance-verifier`가 위반 케이스를 만들어 red build를 관측해 판정한다.
@@ -68,7 +68,7 @@
 | D3 | 결합도 기반 god-file | 4 | fan-in+fan-out hotspot 적음 (**라인 수 아님**) |
 | D4 | Architecture doc/mermaid/deps 섹션 | 2 | (부차) 구조화된 의존 표현 |
 
-*god-file은 결합도(fan-in/out)로 정의한다.* 라인 수(>500)는 "휴리스틱, 근거 약함"으로 보조 신호일 뿐 — agent 편집 정확도로 검증된 라인 임계값은 없다(session-4 C8).
+*god-file은 결합도(fan-in/out)로 정의한다.* 라인 수(>300, 리포트 나열용 컷오프)는 "휴리스틱, 근거 약함"으로 보조 신호일 뿐 — agent 편집 정확도로 검증된 라인 임계값은 없다(session-4 C8).
 
 ### B. Context Quality: Novelty & Discipline · /15 *(Heuristic · heuristic-med)*
 > 근거: ETH Zurich(2602.11988) — 문서 존재≠성능, 중복·산문 overview는 순비용(추론 token +20%).

@@ -36,6 +36,18 @@
     "should_trigger": true
   },
   {
+    "query": "서비스마다 허용 범위가 달라 — 시스템 프롬프트에서 서비스 정의를 뽑아 토픽 컨트롤 레일을 만들고, 가벼운 분류기 먼저·애매한 것만 LLM으로 올리는 계단식으로 구성해줘",
+    "should_trigger": true
+  },
+  {
+    "query": "RAG 챗봇 답변을 응답 직전에 근거 문서로 검증해서 PASS·보류·FAIL로 나누는 런타임 grounding 레일을 붙여줘",
+    "should_trigger": true
+  },
+  {
+    "query": "우리 프롬프트 인젝션 분류기가 이모지 스머글링 같은 문자 주입이랑 적응형 공격에 버티는지 red-team하고 오탐·미탐 데이터도 만들어줘",
+    "should_trigger": true
+  },
+  {
     "query": "내 모델 답변을 오프라인에서 LLM-as-a-judge로 정확도·일관성 채점하고 benchmark validity를 감사해줘",
     "should_trigger": false
   },
@@ -89,6 +101,10 @@
   },
   {
     "query": "기존 하네스 결함을 trace 기반으로 진단하고 루트 CLAUDE.md/스킬을 고도화해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "RAG 답변 정확도를 평가셋으로 오프라인 채점하고 LLM judge 신뢰도를 감사해줘",
     "should_trigger": false
   }
 ]

@@ -132,7 +132,7 @@ allowed-tools: Read, Grep, Glob
    - **durable(Smoke/Regression/nightly)**: 라벨이 아니라 **구체 태그 토큰 + 그 태그를 뽑는 셀렉터**를 명시한다 — 예 `@smoke → playwright test --grep @smoke`(러너별 정확 문법·최소 버전은 §3.5.2). 계획에 **'분리 실행 스크립트(추가될 것)'** 항목을 포함한다: `test:smoke`/`test:regression`/`test:nightly`가 Phase 3에서 `package.json`(또는 저장소 관습: Makefile/tox/pytest.ini)에 추가될 예정임을 적는다.
      - **⚠️ E2E smoke가 계획에 있으면 스크립트가 두 갈래로 갈린다**(§3.6.5-a): `test:smoke`는 **비-E2E smoke만** 뽑도록 셀렉터를 짜고(`@e2e-live`가 섞이면 CI가 실제 API를 친다), E2E smoke는 별도 **수동 레시피 `test:e2e:smoke:live`**(예 `E2E_MODE=live BASE_URL=… playwright test --grep "(?=.*@smoke)(?=.*@e2e-live)"`)로 적는다. **`test:e2e:smoke:live`를 어떤 CI 스테이지에도 배치하지 않는다** — CI 스테이지↔스위트 매핑표(§3.5.5)에는 **"(스테이지 없음) E2E smoke — 수동 on-demand" 행으로만 기록**한다(표에서 지우지도, 스테이지 행으로 올리지도 않는다).
    - **sanity(선택 시)**: 태그가 아니라 **변경-스코프 선택 레시피(command)** 를 적는다(§3.5.3) — 1순위 `git diff --name-only` 경로 매핑, 폴백은 전체. `@sanity` 태그는 계획하지 않는다(무-태그 가드).
-   - **membership 대수 택1 선언**(§3.5.4): 옵션 A(멀티태그) 또는 옵션 B(regression=durable 기본체+carve-out). 계층별로 선언할 수 있고, **E2E는 항상 A**, ID 없는 nightly 전용 테스트가 있는 계층도 **A**다. 이후 분리 검증이 well-defined 되게 한다.
+   - **membership 대수 택1 선언**(§3.5.4): 옵션 A(멀티태그) 또는 옵션 B(regression=durable 기본체+carve-out). 계층별로 선언할 수 있고, **E2E는 항상 A**, ID 없는 nightly 전용 테스트나 ID 없는 sanity 부족분 테스트가 있는 계층도 **A**다. 이후 분리 검증이 well-defined 되게 한다.
    - **CI 스테이지↔스위트 매핑표(§3.5.5)** 를 계획에 첨부한다(CI yaml은 직접 편집하지 않고 스니펫 제안).
    - 정직성: 태그 모델은 membership/분리에 관한 것이지 **비중이 아니다** — "smoke는 전체의 X%"라고 말하지 않는다. smoke/sanity 동의어 caveat를 이 표에도 병기한다.
 

@@ -4,7 +4,7 @@
 
 - 여기에 **없는** Figma 기능·수치·효과는 **쓰지 않는다.** 모르면 안 쓰는 것이 정답이다.
 - 여기 **인용 금지 목록**에 있는 주장은 하네스 출력 어디에서도 사실로 말하지 않는다.
-- 확인 시점: **2026-07**. 플랜·시트 정책은 자주 바뀐다(§7 재검증).
+- 확인 시점: **2026-07**. 플랜·시트 정책은 자주 바뀐다(§8 재검증).
 
 ---
 
@@ -31,7 +31,7 @@
 | 어노테이션 **생성** = Full seat + can edit 권한(유료 플랜). **열람** = Full 또는 Dev seat + can view | GOLD | 위와 동일 | ⚠️ 무료/View-only 사용자는 생성 불가 → 팀 시트 확인 후 제안(INV-4) |
 | `Dev status` 대상 = **Section / Frame / Component**, UI 라벨은 `Mark as ready for dev` | GOLD | help.figma.com/hc/en-us/articles/26781702258583 | 임의 오브젝트(그룹·벡터)에는 못 붙는다 |
 | 상태 3종 = `Ready for dev` / `Completed` / 마킹 후 디자인 수정 시 자동 `Changed` | GOLD | 위와 동일 | ⚠️ **`Completed`는 Organization/Enterprise 전용.** `Ready for dev`는 전 유료 플랜 |
-| `Ready for dev` **view / focus view** | GOLD | 위와 동일 | ⚠️ **Organization·Enterprise 전용.** 하위 플랜은 전용 페이지/섹션 분리 등 대체 경로 병기 |
+| `Ready for dev` **view / focus view** | GOLD | 위와 동일 | ⚠️ **Organization·Enterprise 전용.** 하위 플랜은 섹션명 접두사 `[READY]` 대체 경로 병기(figma-blueprint §8) |
 | 상태 변경 권한 = Full 또는 Dev seat | GOLD | 위와 동일 | 기획자가 직접 마킹하는 워크플로우를 전제하지 말 것 |
 | 마킹 시 해당 파일을 Dev Mode로 본 Full/Dev seat 사용자에게 **알림**, 파일별로 끌 수 있음 | GOLD | 위와 동일 | "마킹하면 FE가 반드시 안다"고 단정 금지(알림 off 가능·Dev Mode 열람 이력 조건) |
 | `Code Connect` = 리포지토리 컴포넌트 ↔ Figma 컴포넌트 매핑 | GOLD | developers.figma.com/docs/code-connect/ | ⚠️ **Dev 또는 Full seat + Organization/Enterprise 플랜 필요.** 하위 플랜 팀에는 요구 항목으로 넣지 말 것 |

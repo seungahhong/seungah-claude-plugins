@@ -1,6 +1,6 @@
 {
   "name": "agent-authorization-harness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "에이전트·MCP 도구·A2A 시스템의 머신 아이덴티티·인가(authorization) 아키텍처를 벤더 무관하게 설계하고 적대적으로 red-team하는 멀티 에이전트 하네스. 신뢰·스코프 모델링 → 그랜트·위임 설계(단명 audience-bound 토큰·RFC 8693 토큰 교환) → 동의·집행(인증/인가 분리·deny-by-default·audience 검증) → 적대 검증(confused-deputy·토큰 재생·스코프 크리프)의 4단계를 매 단계 승인 게이트로 진행한다. 산출물은 인가 설계와 위협 분석이지 특정 IdP 배포가 아니며, 근거 등급(RFC·OWASP는 HIGH, MCP·A2A 초안은 MEDIUM)을 명시한다.",
   "author": {
     "name": "seungah.hong",

@@ -78,5 +78,9 @@
   {
     "query": "이 PR 하나 말고 우리 팀 리뷰 체계 자체를 설계해줘. 위험 등급별 사람 승인 수랑 REVIEW.md, 라운드 상한까지",
     "should_trigger": false
+  },
+  {
+    "query": "방금 에이전트가 바꾼 결제 모듈, 내가 제대로 이해했는지 퀴즈 내고 설명서로 정리해줘",
+    "should_trigger": false
   }
 ]

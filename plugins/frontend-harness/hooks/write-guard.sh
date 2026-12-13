@@ -20,21 +20,21 @@ BASENAME=$(printf '%s' "$BASENAME" | tr '[:upper:]' '[:lower:]')
 # .env 파일 생성 차단
 case "$BASENAME" in
   .env|.env.local|.env.production|.env.development|.env.staging)
-    echo "BLOCKED: '$BASENAME' 파일 생성 금지. 환경변수 파일은 직접 관리하세요." && exit 2
+    echo "BLOCKED: '$BASENAME' 파일 생성 금지. 환경변수 파일은 직접 관리하세요." >&2 && exit 2
     ;;
 esac
 
 # 인증서/키 파일 생성 차단
 case "$BASENAME" in
   *.pem|*.key|*.p12|*.pfx|*.jks)
-    echo "BLOCKED: 인증서/키 파일('$BASENAME') 생성 금지." && exit 2
+    echo "BLOCKED: 인증서/키 파일('$BASENAME') 생성 금지." >&2 && exit 2
     ;;
 esac
 
 # 시크릿/자격증명 파일 차단
 case "$BASENAME" in
   credentials.json|secrets.json|service-account.json)
-    echo "BLOCKED: 자격증명 파일('$BASENAME') 생성 금지." && exit 2
+    echo "BLOCKED: 자격증명 파일('$BASENAME') 생성 금지." >&2 && exit 2
     ;;
 esac
 

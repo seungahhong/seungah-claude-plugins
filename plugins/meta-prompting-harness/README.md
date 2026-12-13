@@ -42,7 +42,7 @@
 각 기법을 실증 강도로 정직하게 구분한다(상세: [evidence.md](skills/meta-prompting/references/evidence.md)).
 
 - **STRONG (1차 근거·단 조건부)**
-  - 메타프롬프팅이 직접 프롬프팅 상회 — Suzgun&Kalai(2401.12954)·OPRO(2309.03409)·PromptAgent(2310.16427). *단, 모델·과제 조건부이고 전이 불안정.*
+  - 메타프롬프팅이 직접 프롬프팅 상회 — OPRO(2309.03409)·PromptAgent(2310.16427). Suzgun&Kalai(2401.12954)는 정의가 다른 인접 연구라 지지 근거로 세지 않는다. *단, 모델·과제 조건부이고 전이 불안정.*
   - 생성 전 명확화 질문이 정확도 상승 — ClarifyGPT(FSE 2024)·Orchid(2604.21505). *단, 명확화는 모델 의존 역량이라 명시 유도 필요.*
   - 성공+검증 조건 명시 — Anthropic 공식 가이드. *외부 기준 대비 검증(순진한 자기수정 아님).*
   - fresh 컨텍스트 주입 — Lost in the Middle(2307.03172)·Chroma Context Rot. *방향성 추론.*

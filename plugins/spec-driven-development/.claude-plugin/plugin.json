@@ -1,6 +1,6 @@
 {
   "name": "spec-driven-development",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "엔지니어용 실행 가능 명세(spec)를 source of truth로 작성하고, 에이전트가 그 명세대로 코드를 생성한 뒤 명세 대비 자기검증하게 하는 멀티 에이전트 하네스. 명세 작성(승인 게이트) → 인수기준·자기검증 설계 → 명세 대비 구현 → 명세 대비 검증 + comprehension 게이트(diff를 읽고 무엇이 왜 바뀌었는지 확인)의 4단계로 진행한다. 명세가 1차 산출물이고 코드는 그로부터 생성·검증되는 2차 산출물이다.",
   "author": {
     "name": "seungah.hong",

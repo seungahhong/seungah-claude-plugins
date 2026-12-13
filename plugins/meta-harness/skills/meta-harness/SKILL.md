@@ -94,7 +94,7 @@ Agent(
   [입력] R1: redirect 발화 원문 + 직전 산출물 경로 + active SKILL 경로
          R3: 대상 .md 경로(전문) — 3단 폴백으로 출처 에이전트/skill 역추적 + confidence 부여
   [산출] {store-root}/{run}/{candidate}/traces/*.jsonl 에 원형 raw trace 적재(요약 금지).
-         출처 역추적 결과는 .claude/_workspace/{run}/phase2_origin.json 에 confidence와 함께 기록.
+         출처 역추적 결과는 trace-capturer가 쓰는 `traces/capture_index.json`(confidence·`low_confidence_provenance` 포함)을 정본으로 읽는다.
   """
 )
 ```
@@ -145,7 +145,7 @@ Agent(
 
 ## Phase 5 — lightweight validation (오케스트레이터 직접)
 
-비싼 적용 전 값싸게 거른다. **frontmatter 파싱**(name/description만 존재하는가), **상호참조 경로 존재**, **트리거 충돌**, **Why-없는 MUST/NEVER** 정적 점검. `interface-invalid` 후보는 탈락시키고 사유를 `.claude/_workspace/{run}/phase5_validation.json`에 남긴다.
+비싼 적용 전 값싸게 거른다. **frontmatter 파싱**(name/description만 존재하는가), **상호참조 경로 존재**, **트리거 충돌**, **Why-없는 MUST/NEVER** 정적 점검. 여기에 더해 **trigger_eval 없는 description patch**와 **hook_spec 없는 deterministic-* patch**는 탈락시키고, description patch의 trigger_eval은 실제로 돌려 정답/전체를 기록한다(돌리지 못했으면 trigger-precision을 "미실행"으로 적고 자기보고 값을 쓰지 않는다). `interface-invalid` 후보는 탈락시키고 사유를 `.claude/_workspace/{run}/phase5_validation.json`에 남긴다.
 
 ## Phase 6 — 사용자 승인 게이트 (필수)
 

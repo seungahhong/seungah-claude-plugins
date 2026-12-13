@@ -20,7 +20,7 @@ description: 도메인 무관 하네스 엔지니어링(에이전트 팀 + 스�
 - **에이전트 팀이 기본** — 2명 이상 협업이 필요하면 `TeamCreate` 기반 팀을 우선 검토하고, 통신 오버헤드가 불필요할 때만 서브에이전트 모드를 선택한다.
 - **에이전트 정의 파일 필수** — 빌트인 타입(`general-purpose`/`Explore`/`Plan`)을 쓰더라도 `agents/{name}.md`로 정의를 남긴다. Agent 호출 프롬프트에 역할을 직접 박지 않는다.
 - **모든 Agent 호출은 `model: "opus"`** — 추론 품질이 하네스 품질을 좌우한다.
-- **CLAUDE.md에는 포인터만** — 트리거 규칙과 변경 이력만 남기고, 에이전트/스킬 목록·디렉토리 구조는 적지 않는다.
+- **CLAUDE.md에는 포인터만** — 트리거 규칙·핵심 불변식만 남기고(변경 이력은 `CHANGELOG.md`에 쌓는다), 에이전트/스킬 목록·디렉토리 구조는 적지 않는다.
 - **스킬 본문은 < 500줄** — 초과분은 `references/`로 분리한다(Progressive Disclosure).
 - **명령형/Why-First** — "~한다/~하라" 어조와 이유 설명을 함께 둔다. LLM은 이유를 알면 엣지 케이스에서 옳게 판단한다.
 
@@ -35,7 +35,8 @@ plugins/{plugin}/
   skills/{agent-or-step}/SKILL.md         # 도메인별 단계 스킬들
   agents/{name}.md                        # (Claude Code 에이전트 정의)
   evals/trigger-eval.json                 # Phase 6-4 트리거 검증 산출물 (재검증 가능한 자산)
-  CLAUDE.md (또는 루트 CLAUDE.md)         # 하네스 포인터 + 변경 이력
+  CLAUDE.md (또는 루트 CLAUDE.md)         # 하네스 포인터 + 핵심 불변식
+  CHANGELOG.md                            # 변경 이력 표(Date | Change | Target | Reason)
 ```
 
 플러그인 외부(루트 `.claude/`)에서 동작 시에는 `.claude/skills/`, `.claude/agents/`로 매핑한다. 이때 eval 산출물은 하네스 루트의 `evals/`에 동일하게 둔다. 디렉토리 형태는 환경에 맞춰 결정하되, **에이전트 정의는 별도 파일, 오케스트레이터는 단일 진입 스킬**이라는 구조는 항상 유지한다.
@@ -216,7 +217,7 @@ description: {언제 호출되는가, pushy하게}
 **모든 오케스트레이터 공통 골격:**
 
 ```
-Phase 0  — 컨텍스트 확인 (초기 / 후속 / 부분 재실행 자동 판별)
+Phase 0  — 컨텍스트 확인 (초기 / 부분 재실행 / 새 실행 자동 판별)
 Phase 1  — 입력 분석 + _workspace/ 준비
 Phase 2..N — 도메인 본 작업 (팀/서브/하이브리드 중 모드 명시)
 Phase 마지막 — 통합 산출물 작성, _workspace/ 정리/보존 결정
@@ -257,17 +258,22 @@ Phase 마지막 — 통합 산출물 작성, _workspace/ 정리/보존 결정
 
 **Trigger:** {도메인} 요청 시 `{orchestrator-skill}`를 사용한다. 단순 질의는 직접 답변.
 
-**Change History:**
+변경 이력은 [CHANGELOG.md](CHANGELOG.md)에 있다.
+```
+
+`CHANGELOG.md`:
+
+```markdown
 | Date | Change | Target | Reason |
 | ---- | ------ | ------ | ------ |
 | YYYY-MM-DD | Initial build | All | - |
 ```
 
-에이전트/스킬 목록, 디렉토리 구조, 세부 규칙은 적지 않는다.
+CLAUDE.md에는 에이전트/스킬 목록, 디렉토리 구조, 세부 규칙, 변경 이력을 적지 않는다.
 
 **후속 실행 지원 (필수):**
 - 오케스트레이터 description에 후속 키워드 포함 — "재실행", "업데이트", "수정", "보완", "이전 결과 기반으로"
-- Phase 1에 컨텍스트 체크: `_workspace/` 존재 여부 + 입력 변화로 초기/후속/부분 재실행 자동 판별
+- Phase 1에 컨텍스트 체크: `_workspace/` 존재 여부 + 입력 변화로 초기/부분 재실행/새 실행 자동 판별
 - 에이전트 정의에 재호출 가이드: 이전 산출물이 있으면 읽고 개선, 사용자 피드백이 있으면 선택적 수정
 
 ### Phase 6: 검증 (Validation)
@@ -371,7 +377,7 @@ dry-run은 런타임 실행이 아니라 **설계 정합(design-conformance)** �
 | 트리거 누락 | 스킬 description |
 
 #### 7-3 변경 이력 기록 (필수)
-모든 수정은 CLAUDE.md의 Change History에 1줄로 남긴다. 날짜는 절대 날짜로 적는다.
+모든 수정은 `CHANGELOG.md` 표 맨 아래에 1줄로 남긴다. 날짜는 절대 날짜로 적는다.
 
 #### 7-4 진화 트리거
 - 사용자의 명시적 수정 요청
@@ -393,7 +399,7 @@ dry-run은 런타임 실행이 아니라 **설계 정합(design-conformance)** �
 - **흐름 결함** — Phase 순서를 갈아엎지 말고 **가드/폴백 분기를 덧댄다**.
 - **스키마 결함** — 필드를 제거·개명하지 말고 **optional 필드 추가 또는 기본값 명시**로 완화한다.
 
-비파괴 추가로 결함을 닫을 수 없다는 근거가 분명할 때만 덮어쓰기(destructive 수정)를 택하되, 그 사실과 깨질 수 있는 동작을 7-3 CLAUDE.md Change History에 함께 남긴다. 특히 7-4 진화 트리거상 '동일 피드백 2회 이상 반복'에 해당하거나 Change History에 같은 대상을 이미 한 번 고친 기록이 있으면 additive를 우선한다 — 같은 곳을 반복해 덮어쓰는 건 본문 비용만 늘리고 회귀 위험을 키운다.
+비파괴 추가로 결함을 닫을 수 없다는 근거가 분명할 때만 덮어쓰기(destructive 수정)를 택하되, 그 사실과 깨질 수 있는 동작을 7-3 `CHANGELOG.md`에 함께 남긴다. 특히 7-4 진화 트리거상 '동일 피드백 2회 이상 반복'에 해당하거나 Change History에 같은 대상을 이미 한 번 고친 기록이 있으면 additive를 우선한다 — 같은 곳을 반복해 덮어쓰는 건 본문 비용만 늘리고 회귀 위험을 키운다.
 
 > 이 원칙은 보완의 *방향*(덧대기 우선)을 정하며, 7-5의 '한 번에 하나만 수정'(변경 granularity)과는 직교한다 — 둘을 함께 지킨다.
 
@@ -412,7 +418,7 @@ dry-run은 런타임 실행이 아니라 **설계 정합(design-conformance)** �
 - [ ] SKILL.md < 500줄
 - [ ] 자연 프롬프트 2–3건으로 실제 트리거 확인
 - [ ] 트리거 should/should-not 검증 + evals/trigger-eval.json 저장
-- [ ] CLAUDE.md에 하네스 포인터(트리거 규칙 + 변경 이력)
+- [ ] CLAUDE.md에 하네스 포인터(트리거 규칙 + 불변식) · `CHANGELOG.md`에 변경 이력
 - [ ] 오케스트레이터 Phase 1에 컨텍스트 체크(초기/후속/부분 자동 판별)
 
 ### 인수 점검 (Acceptance Check) — 체크리스트의 evidence 판정
@@ -422,7 +428,7 @@ dry-run은 런타임 실행이 아니라 **설계 정합(design-conformance)** �
 - **evidence의 두 형태** — (a) 정적 구조 항목(예: `model: "opus"`, frontmatter, CLAUDE.md 포인터)은 **생성된 파일의 실제 위치(file:line 또는 섹션명)**를 인용한다. (b) 수행형 항목(자연 프롬프트 트리거 확인, should/should-not 검증, 트리거 충돌 부재)은 **검증 수행 기록(테스트 프롬프트와 관찰 결과 1줄 요약)**을 인용한다.
 - **판정 형식은 Phase 4의 출력 데이터 스키마 중 `grading.json`을 그대로 쓴다** — 필드 정의는 `references/skill-guide.md` §7이 단일 출처다(필드명 변형 금지). 이 스킬이 생성물에 시키는 평가 형식을 자기 마감에도 쓴다.
 - **evidence 없는 passed 금지** — 인용할 수 없으면 failed다. 자기 산출물에 관대해지는 칭찬형 자기평가를 막는 장치다.
-- **failed 항목 처리** — (a) 즉시 수정 후 해당 항목만 재판정하거나, (b) 사용자가 의도적으로 수락하면 그 사실을 CLAUDE.md Change History에 1줄로 남긴다. 묵살 금지.
+- **failed 항목 처리** — (a) 즉시 수정 후 해당 항목만 재판정하거나, (b) 사용자가 의도적으로 수락하면 그 사실을 `CHANGELOG.md`에 1줄로 남긴다. 묵살 금지.
 - 사용자가 원하면 판정 결과를 `_workspace/acceptance-check.json`(grading.json 형식)으로 저장한다. 후속 보완(Phase 7-5 감사) 시 직전 인수 상태와의 드리프트 기준선이 된다.
 
 사용자 제시용 판정 표 예시(1행):

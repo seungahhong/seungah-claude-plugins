@@ -96,7 +96,8 @@ css_pairs=()
 
 while IFS= read -r file; do
   [ -z "$file" ] && continue
-  # 절대 물리 경로로 정규화 (git diff 상대경로는 CWD=레포 루트 기준으로 해석; symlink 대응)
+  # 절대 물리 경로로 정규화 (git diff --name-only는 레포 루트 기준 상대경로이므로 PROJECT_ROOT를 붙인다; symlink 대응)
+  case "$file" in /*) ;; *) file="$PROJECT_ROOT/$file" ;; esac
   fdir=$(cd "$(dirname "$file")" 2>/dev/null && pwd -P) || continue
   file="$fdir/$(basename "$file")"
   [ ! -f "$file" ] && continue

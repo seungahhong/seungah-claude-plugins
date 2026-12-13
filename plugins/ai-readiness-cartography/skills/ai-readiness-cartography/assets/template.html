@@ -40,7 +40,7 @@
       .header-meta strong { color: var(--text); font-weight: 500; }
 
       /* GATE STRIP */
-      .gate-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+      .gate-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
       .gate { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 8px;
         border: 1px solid var(--border); background: var(--surface); font-size: 13px; }
       .gate.pass { border-color: var(--green); background: var(--green-soft); }
@@ -153,7 +153,7 @@
         <div>
           <div class="eyebrow">레포지토리 감사 · AI 준비도 · v3 루브릭 (gated)</div>
           <h1>{{REPO}} — AI 준비도 지도</h1>
-          <div class="sub">9개 카테고리 채점 · 2 blocking gate · 구조 지도 · ROI 리팩토링 가이드</div>
+          <div class="sub">9개 카테고리 채점 · 3 gate · 구조 지도 · ROI 리팩토링 가이드</div>
         </div>
         <div class="header-meta">
           <div>점수 측정 <strong>{{YYYY-MM-DD}}</strong></div>
@@ -162,7 +162,7 @@
         </div>
       </header>
 
-      <!-- GATE STRIP (score.py gates[]) — pass면 class="gate pass" 아이콘 ✓, fail이면 "gate fail" 아이콘 ⛔ -->
+      <!-- GATE STRIP (score.py gates[] + Gate-3) — pass면 class="gate pass" 아이콘 ✓, fail이면 "gate fail" 아이콘 ⛔. Gate-3는 측정만이면 "미평가"(class="gate", 아이콘 –), ①+②면 ② Phase 0 예비판정 -->
       <section class="gate-strip">
         <div class="gate fail">
           <span class="icon">⛔</span>
@@ -171,6 +171,10 @@
         <div class="gate pass">
           <span class="icon">✓</span>
           <div><div class="g-name">Gate-2 · Executable Verification</div><div class="g-detail">실행 가능한 test/build 존재</div></div>
+        </div>
+        <div class="gate">
+          <span class="icon">–</span>
+          <div><div class="g-name">Gate-3 · Architecture Enforcement</div><div class="g-detail">미평가 — 위반 probe는 ② 진단·개선 모드에서 판정</div></div>
         </div>
       </section>
 

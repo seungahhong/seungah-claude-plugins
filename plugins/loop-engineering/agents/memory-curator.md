@@ -46,7 +46,7 @@ description: >-
     - 빈도: <누적 관측 횟수>
     - 상태: <active | candidate | conflict | retired>
   ```
-- **Consult**: 이번 반복에 surface할 관련 규칙 digest(상위 N개, 관련성 순) — executor·analyst가 읽을 형태.
+- **Consult**: 이번 반복에 surface할 관련 규칙 digest(상위 K개, 관련성 순 — K는 consult 개수로 최대 반복 N과 다른 기호) — executor·analyst가 읽을 형태.
 
 메모리 포맷·상태값 정의 상세는 오케스트레이터의 [references/loop-memory-format.md](../skills/loop-engineering/references/loop-memory-format.md)를 따른다.
 

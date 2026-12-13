@@ -96,13 +96,13 @@ N개 에이전트가 한 오케스트레이터의 컨텍스트 윈도우를 *공
 - **more-agents-is-better** — 에이전트 수를 늘리면 좋아진다는 가정. 성패는 architecture-task alignment가 결정한다(§1·§2).
 - **capability-ceiling 무시** — 단일이 이미 잘 푸는 작업에 에이전트를 붙여 음의 수익을 낸다(§2).
 - **capability-ceiling 과강화(over-rule)** — 경험적 임계를 결정론적 금지 rule로 단정해 정당한 멀티(분해형 centralized)를 막는다(§2 CAVEAT). 반대 방향의 실수.
-- **토폴로지 무시** — single/multi만 정하고 centralized/independent를 안 정해 오류 증폭을 방치한다(§1·§3).
+- **토폴로지 무시** — single/multi만 정하고 centralized/independent를 안 정해 오류 증폭을 방치한다(research §1·principles §3).
 - **curse of coordination 무시** — 협업 비용을 0으로 가정해 멀티의 순이득을 과대평가한다(§3).
 - **증상 기반 가드** — "메시지가 많아서 느리다" 같은 증상만 보고 root-cause(communication/commitment/expectation)를 안 겨냥한다(§4).
 - **과잉 coordination** — 메시지·동기화 지점을 과하게 늘려 채널을 정체시킨다(communication 실패를 *스스로* 만든다, §4).
 - **컨텍스트 공유 방치** — 에이전트들이 한 컨텍스트를 공유해 cross-agent 오염을 방치한다(§5).
-- **검증 없는 채택** — baseline과 비교하지 않고 멀티 계획을 그대로 채택한다(§6의 게이트 생략).
-- **거절을 실패로 취급** — 단일이 낫다는 결론(REJECT)을 패배로 보고 억지로 멀티를 채택한다(§6).
+- **검증 없는 채택** — baseline과 비교하지 않고 멀티 계획을 그대로 채택한다(principles §6의 게이트 생략).
+- **거절을 실패로 취급** — 단일이 낫다는 결론(REJECT)을 패배로 보고 억지로 멀티를 채택한다(principles §6).
 
 ## 8. 결정 신호 요약 (한눈에)
 

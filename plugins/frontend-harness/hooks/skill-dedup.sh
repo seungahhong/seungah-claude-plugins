@@ -34,7 +34,7 @@ GLOB_SAFE_NAME=$(printf '%s' "$SKILL_NAME" | sed 's/[][*?\\]/\\&/g')
 EXISTING=$(find "$PROJECT_ROOT" -path "*/skills/$GLOB_SAFE_NAME/SKILL.md" -not -path "$FILE_PATH" 2>/dev/null | head -1)
 
 if [ -n "$EXISTING" ]; then
-  echo "BLOCKED: 동일 이름의 스킬이 이미 존재합니다: $EXISTING" && exit 2
+  echo "BLOCKED: 동일 이름의 스킬이 이미 존재합니다: $EXISTING" >&2 && exit 2
 fi
 
 exit 0

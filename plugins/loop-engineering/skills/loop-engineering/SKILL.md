@@ -133,9 +133,9 @@ Goal Card(slug 포함)를 사용자에게 보여주고 **승인 게이트**:
 1. **Execute** — `loop-executor`(model:opus). 입력: Goal Card + consult digest + (2회차+) 직전 next-approach. 산출: Iteration Attempt(기계검증 증거 surface).
 2. **Verify** — `loop-verifier`(model:opus). 입력: Goal Card + Attempt. 산출: **Verdict(PASS/FAIL/BLOCKED + 기준별 증거)**.
 3. 분기:
-   - **PASS** → (코드 산출 루프면 opt-in) **이해/머지 게이트** — 성공 종료 선언 전에 실제 diff(`git diff`)를 사람(또는 쓰기권한 없는 comprehension 서브에이전트)이 읽고 "무엇이 왜 바뀌었고 목표를 *구현*하는가"를 확인한다(green CI ≠ 구현 완료 — loop-verifier의 증거 기반 PASS 위에 사람의 *이해 확인*을 얹을 뿐, 대체하지 않는다). 이어 `memory-curator`로 execute·verify 줄을 iterations.jsonl에 append(run-id·ts 포함)하고 "무엇이 통과시켰는가"를 distill → **성공 종료**. (gated 모드면 이 게이트는 사람 승인과 합쳐진다.)
+   - **PASS** → (코드 산출 루프면 **기본 활성** — 사용자가 끄면 "사람 이해 확인 생략" 위험을 경고하고 기록한 뒤에만 생략) **이해/머지 게이트** — 성공 종료 선언 전에 실제 diff(`git diff`)를 사람이 읽고(쓰기권한 없는 comprehension 서브에이전트는 요약·대응표로 사람의 확인을 돕는 보조일 뿐 대체하지 않는다) "무엇이 왜 바뀌었고 목표를 *구현*하는가"를 확인한다(green CI ≠ 구현 완료 — loop-verifier의 증거 기반 PASS 위에 사람의 *이해 확인*을 얹을 뿐, 대체하지 않는다). 이어 `memory-curator`로 execute·verify 줄을 iterations.jsonl에 append(run-id·ts 포함)하고 "무엇이 통과시켰는가"를 distill → **성공 종료**. (gated 모드면 이 게이트는 사람 승인과 합쳐진다.)
    - **FAIL** → `failure-analyst`(model:opus)로 root cause 진단 + 다음 접근 작성 + 무진전 판정(같은 root cause 누적 k/M). 이어 `memory-curator`로 execute·verify·diagnose 줄을 iterations.jsonl에 append하고 *확정된* 교훈만 distill(다음 반복이 consult하도록). 다음 반복 입력에 next-approach와 consult digest를 싣는다.
-   - **BLOCKED**(검증 불가/검증 인프라 문제) → failure-analyst를 호출하지 **않는다**(환경 문제는 작업 결함이 아님). `goal-setter`를 재호출해 Goal Card 검증 방법을 보정하고(사용자 승인) 같은 반복 번호로 재검증한다. **이 반복은 무진전·최대 반복 카운트에 산입하지 않는다**(거짓 FAIL 방지).
+   - **BLOCKED**(검증 불가/검증 인프라 문제) → failure-analyst를 호출하지 **않는다**(환경 문제는 작업 결함이 아님). `goal-setter`를 재호출해 Goal Card 검증 방법을 보정하고(사용자 승인) 보정본을 goal.md에 **개정 이력으로 append**한 뒤(목표 문장은 불변) 같은 반복 번호로 재검증한다. 이 BLOCKED 시도도 `memory-curator`로 execute·verify(BLOCKED) 줄을 iterations.jsonl에 append한다(원본 보존, distill 없음). **이 반복은 무진전·최대 반복 카운트에 산입하지 않는다**(거짓 FAIL 방지).
 4. **중단조건 점검** — 성공(PASS) / 반복 N 도달 / 무진전(**failure-analyst가 반환한 무진전 판정**을 단일 권위로 신뢰) / 예산 소진 중 하나면 멈춘다. 예산은 SDK 실행 시 Goal Card 예산값을 `max_turns`/`max_budget_usd` 하드캡으로 집행하고(에러 시 중단), 모델이 토큰/달러를 측정 못 하는 인터랙티브 실행에선 **최대 반복 N이 유일한 하드 경계**다(BLOCKED 반복 제외). BLOCKED는 중단조건이 아니라 Goal Card 보정 게이트다.
 5. **보고** — 매 반복 후 1줄: `[Iter n] {PASS|FAIL|BLOCKED}: {핵심 증거/원인} — {계속|종료 사유}`. gated 모드면 다음 반복 전 승인을 받는다.
 
@@ -144,7 +144,7 @@ Goal Card(slug 포함)를 사용자에게 보여주고 **승인 게이트**:
 ```
 # Consult (매 반복 직전)
 Agent(subagent_type="memory-curator", model="opus",
-  prompt="[메모리] .claude/loop-memory/{slug}/\n[consult 대상] 이번 목표·직전 증상\n관련 규칙만 관련성 순 상위 N개 digest로 surface하라(메모리 전체 투하 금지). 재실행이면 과거 run 교훈도 포함.")
+  prompt="[메모리] .claude/loop-memory/{slug}/\n[consult 대상] 이번 목표·직전 증상\n관련 규칙만 관련성 순 상위 K개(기본 5) digest로 surface하라(메모리 전체 투하 금지). 재실행이면 과거 run 교훈도 포함.")
 
 # Execute
 Agent(subagent_type="loop-executor", model="opus",

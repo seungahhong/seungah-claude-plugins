@@ -15,7 +15,7 @@ repo-wide에서 agents/·hooks/ 등을 **읽되 패치하지 않는** 이유: �
 
 진단 시 표적 자산의 위치에 따라 `scope_status`와 `change_kind`를 부여한다. repo-wide 기준:
 
-- **in-boundary** → 표적이 루트 CLAUDE.md 또는 임의 SKILL.md. 정상적으로 patch.md를 생성한다(`change_kind`는 description/skill-body/claude-md 중 하나).
+- **in-boundary** → 표적이 루트 CLAUDE.md 또는 임의 SKILL.md. 정상적으로 patch.md를 생성한다(`target.kind`는 description/skill-body/claude-md 중 하나).
 - **scope-escalation** → 표적이 agents/·commands/·`hooks/`·plugin.json·플러그인별 CLAUDE.md. **patch를 만들지 않고** `change_kind:"scope-escalation"`으로 보고하며, "이 표적을 고치려면 plugin 모드로 재실행하라"고 권고한다. 경계 밖을 몰래 고치지 않는 이유: repo-wide 승인 범위를 넘어서기 때문이다. **표적 kind가 `hook`이면** 단순 권고가 아니라 **제안 `hook_spec`(event·matcher·exit·스크립트 스케치)을 동봉**해, 사용자가 plugin 모드로 바로 옮기게 한다(아래 §메커니즘 배치).
 - **update-config-handoff** → 표적 kind가 `permission`(`.claude/settings.json` permissions)·프로젝트 `rule`(`.claude/rules/*.md`). meta-harness는 `.claude/settings.json`을 **직접 수정하지 않는다**(이는 `update-config` 스킬·사용자 영역이며, 레포 루트 메타 보호와 같은 선상). `change_kind:"update-config-handoff"`로 권장 spec을 담아 보고하고 적용은 사용자/​update-config에 넘긴다.
 - **out-of-scope / blocked** → 표적이 레포 루트 메타(`.claude-plugin/marketplace.json` 등 마켓플레이스/레지스트리 메타)·`global-memory`(사용자 `~/.claude`). `change_kind:"blocked"`로 보고하고 **사용자 직접 수정**을 안내한다. 자동화가 손대면 배포 메타가 깨질 수 있어 의도적으로 막는다.

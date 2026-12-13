@@ -16,8 +16,8 @@
 ## 1. DORA 2025 — AI는 amplifier, 전달 안정성은 통제가 필요
 
 **주장**: AI 도입은 **전달 처리량(throughput)·제품 성과와 양(+)** 의 관계이나, **전달 안정성(delivery stability)과는
-음(-)** 의 관계다. 핵심 프레이밍은 **AI=amplifier** — AI가 변경량을 키우면, *통제 시스템(강한 자동화 테스트·빠른
-피드백)이 없으면* 그 변경량 증가가 불안정으로 이어진다.
+음(-)** 의 관계다. 핵심 프레이밍은 **AI=amplifier** — AI가 변경량을 키우면, *통제 시스템(강한 자동화 테스트·작은
+배치)이 없으면* 그 변경량 증가가 불안정으로 이어진다.
 
 - 출처: **DORA 2025**(dora.dev / cloud.google.com, 2025).
 - 등급: **[GOLD]** (대규모 산업 조사).
@@ -48,7 +48,7 @@ decision taxonomy + **policy-as-code guardrail** + **trust-tier framework for st
 - 출처: **arXiv:2508.11867 (2025-08)**.
 - 등급: **[SILVER]** (방법론 공개 preprint).
 - **CAVEAT**: 프레임워크 제안 성격으로, 특정 효과크기를 약속하지 않는다. 채택하는 것은 *구조*(policy-bounded co-pilot + trust-tier 단계적 자율 + policy-as-code guardrail)와 *자율 처리 후보 의사결정 지점 4종*이다.
-- **설계 함의**: release-gatekeeper(Phase 3)에 **trust-tier 단계적 자율**(낮은 위험=제안+자동 게이트, 높은 위험=사람 필수)을 1급 원칙으로 내장하고, flaky·rollback·feature-flag·canary를 그 적용 대상으로 둔다.
+- **설계 함의**: release-gatekeeper(Phase 3)에 **trust-tier 단계적 자율**(낮은 위험=제안+목록 일괄 승인, 높은 위험=항목별 승인+집행자 지정)을 1급 원칙으로 내장하고, flaky·rollback·feature-flag·canary를 그 적용 대상으로 둔다.
 
 ## 4. GitHub Agentic Workflows — defense-in-depth(읽기전용·사람 사전승인)
 

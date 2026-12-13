@@ -1,6 +1,6 @@
 {
   "name": "code-as-harness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "코드를 실행 가능·검사 가능·상태 보존한 운영 기반으로 다루고, 한 번의 거버넌스된 Plan→Execute→Verify 제어 루프로 코드 변경을 안전하고 검증 가능하게 수행하는 멀티 에이전트 하네스. 계획 계약(의도한 변경·결정적 센서·행동 위험 분류) → 권한·샌드박스 실행(가역 우선·안전임계 사람 게이트) → 실행 검증(자기보고 불신·UNVERIFIED 정직성) → 텔레메트리 진단·수렴(CONVERGED/ITERATE/ESCALATE)의 4단계로 진행한다. 통과까지 자율 반복하는 루프가 아니라 단일 거버넌스 사이클이며, 근거는 arXiv 2605.18747 'Code as Agent Harness'다.",
   "author": {
     "name": "seungah.hong",

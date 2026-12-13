@@ -39,7 +39,7 @@
 - **저자**: Khatua, Zhu, …, Diyi Yang
 - **arXiv ID / 연도**: arXiv:2601.13295 (submitted Jan 2026)
 - **규모**: 600+ collaborative coding tasks, 12 libraries, 4 languages.
-- **신뢰도(vote)**: 2-1 (high)
+- **신뢰도(vote)**: 2-1 (medium)
 - **핵심**: **curse of coordination** — 페어 협업이 각자 수행 대비 평균 30% 낮은 성공률을 보인다. 팀 크기가 커질수록 성공률이
   단조 감소(2→68.6%, 3→46.5%, 4→30.0%). 사람 팀과 대조적(사람은 보통 인원 추가가 생산성↑) — 에이전트 협업은 그 보장이 없다.
 - **인용**: "we observe the curse of coordination: agents achieve on average 30% lower success rates when working together compared to performing both tasks individually, across the full spectrum of task difficulties."

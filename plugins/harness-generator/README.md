@@ -78,7 +78,8 @@
   agents/{agent}.md            # 에이전트 정의 (모두 model: "opus")
   skills/{step}/SKILL.md       # 단계별 스킬
   (오케스트레이터 스킬)         # 전체 흐름 진입점
-  CLAUDE.md                    # 하네스 포인터 + 변경 이력
+  CLAUDE.md                    # 하네스 포인터 + 불변식
+  CHANGELOG.md                 # 변경 이력
 ```
 
 ## 트리거 평가 (evals)

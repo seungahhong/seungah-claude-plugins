@@ -74,5 +74,9 @@
   {
     "query": "이 저장소가 AI 에이전트가 기여하기 좋은 코드베이스인지 점수로 측정해줘",
     "should_trigger": false
+  },
+  {
+    "query": "이 변경 내가 진짜 이해했는지 예측 문항이랑 퀴즈로 확인해줘",
+    "should_trigger": false
   }
 ]

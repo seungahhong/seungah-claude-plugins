@@ -53,6 +53,7 @@ management를 세 번째 foundational component로 둔다. arXiv:2510.04618(ACE)
   - must-have 충족: <전부 충족|미충족 목록>
   - 충돌 해소: <해소|둘 다 표시>
   - 출처 추적: <전부 표기|결손 목록>
+  - 위치 배치: <HEAD/TAIL 유지 ✓|✗>
 ## playbook 업데이트 (증분, 전면 재작성 금지)
   - +항목: <이번에 효과적이었던 컨텍스트 전략/출처 — generation>
   - 성찰: <불필요했던 것·과적재 위험 — reflection>
