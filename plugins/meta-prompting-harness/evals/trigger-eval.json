@@ -70,5 +70,9 @@
   {
     "query": "Figma Make로 사용성 테스트용 프로토타입을 만들려는데, UX 방법론 기준으로 프롬프트에 뭘 넣고 결과를 어떤 실패 패턴으로 점검해야 하는지 알려줘",
     "should_trigger": false
+  },
+  {
+    "query": "우리 팀 도입기를 AI 티 안 나게 기술 블로그 글로 써줘",
+    "should_trigger": false
   }
 ]

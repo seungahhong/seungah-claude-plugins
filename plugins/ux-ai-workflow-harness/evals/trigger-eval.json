@@ -110,5 +110,9 @@
   {
     "query": "이 인터뷰 노트들 테마별로 묶어줘",
     "should_trigger": false
+  },
+  {
+    "query": "장애 회고를 내 문체로 기술 블로그 글로 쓰고 싶어. 재료 정리부터 도와줘",
+    "should_trigger": false
   }
 ]

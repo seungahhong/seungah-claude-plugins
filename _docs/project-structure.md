@@ -752,7 +752,7 @@ plugins/
           acceptance-probe.md                            # 태스크 배터리 설계(개입 전 고정·대조 심볼 포함)·두 축 분리·수용 리포트 형식
           evidence.md                                    # 근거 정본(등급 5종 + DV 필수 표기 · F1~F36 · 인용 금지 14항 · UNVERIFIED)
     evals/                                               # 평가 (수용·트리거)
-      trigger-eval.json                                  # 트리거 경계 20문항 (SEO/GEO·저장소 정적 점수·이해 실측·머지 판정·컨텍스트 파일 작성과 분리)
+      trigger-eval.json                                  # 트리거 경계 21문항 (SEO/GEO·저장소 정적 점수·이해 실측·머지 판정·컨텍스트 파일 작성과 분리)
   ux-ai-workflow-harness/                                # [독립 플러그인] UX 실무자가 구체적인 UX 작업 하나에 생성형 AI를 어디까지 어떻게 쓸지 단계별로 정하는 4단계 4에이전트 하네스. 한 문장 원칙 = AI는 UX 작업을 압축할 수 있지만, 팀이 사용자에게서 배우는 단계는 대신할 수 없다(판정 단위는 작업이 아니라 단계 — evidence E10). Phase 0 인테이크(작업·누가 무엇을 결정하는지·참가자 원자료가 AI에 들어가는지 한 번에 한 질문) → 1 위임 지도(7개 테스트 D1~D7 → L1 AI에 넘김/L2 AI 초안+사람 검수/L3 사람이 한다/L4 AI로 대체하지 않음) → 2 맥락·지시 설계(CARE + 방법론 규칙 묶음, [확인 필요]) → 3 AI 초안 점검(방법론별 점검표, 통과/미통과/해당없음/미확인, 생성자·점검자 분리) → 4 사람 체크포인트·인계(담당·팀 학습 장치·출처 라벨 11종·데이터 보호). 8불변식: INV-1 학습 단계 기본 사람 · INV-2 출처 섞지 않음 · INV-3 AI 초안은 초안 · INV-4 행동≠텍스트 · INV-5 발명 금지 · INV-6 효과 약속·점수 금지 · INV-7 경고이지 거부권 아님 · INV-8 참가자 데이터 보호(하네스 자신도 외부 AI). NN/g 'Using AI for UX Work' 스터디 가이드 + 링크 원문 약 40편 + 1차 연구 대조. 커밋 안 함·opt-in 저장·다른 플러그인 비참조·비의존
     .claude-plugin/
       plugin.json                                        # 플러그인 메타데이터
@@ -778,7 +778,7 @@ plugins/
           human-checkpoints.md                           # 사람 단계 배정 · 검증 체크포인트 · 출처 라벨 11종 · 재사용 자산 · 데이터 보호 · 워크숍·도구 검토안 · 최종 보고 형식
           evidence.md                                    # 근거 정본(등급 7종 + DV 표기 · E1~E40 · 인용 금지 X1~X15 · UNVERIFIED)
     evals/                                               # 평가 (수용·트리거)
-      trigger-eval.json                                  # 트리거 경계 28문항 (should 12 / should-NOT 16 — UX 산출물 단순 생성·PRD·AC→Figma·프롬프트 최적화·에이전트 감독·judge 신뢰성·AI 제품 UX·컨텍스트 조립과 분리)
+      trigger-eval.json                                  # 트리거 경계 29문항 (should 12 / should-NOT 17 — UX 산출물 단순 생성·PRD·AC→Figma·프롬프트 최적화·에이전트 감독·judge 신뢰성·AI 제품 UX·컨텍스트 조립과 분리)
   review-pipeline-harness/                               # [독립 플러그인] AI가 코드를 많이 쓰는 팀의 코드 리뷰 시스템을 설계하는 7단계 5에이전트 하네스. 한 문장 원칙 = "사람이 코드를 읽었나"가 아니라 "이 변경에서 무엇이 잘못될 수 있고, 어떤 검사가 그것을 잡기에 맞는가". 0 인테이크·기준선 → 1 방어 계층 지도(L1~L7 있음/약함/없음/미확인) → 2 변경 기반 위험 등급 승인 정책(R1~R7) → 3 AI 리뷰어 구성(REVIEW.md) → 4 수렴·노이즈 → 5 지표·인시던트 eval·circuit breaker → 6 적대 검증(A1~A12). 7불변식(설계만·가드레일 짝·등급은 변경·신뢰 경계·노이즈 비용·근거 정직성·경고이지 거부권 아님). 근거 Anthropic 2026-10 블로그 + 제품 문서, /deep-research 3표 검증. 커밋 안 함·opt-in 저장·다른 플러그인 비참조·비의존
     .claude-plugin/
       plugin.json                                        # 플러그인 메타데이터
@@ -807,6 +807,41 @@ plugins/
     evals/                                               # 평가 (수용·트리거)
       evals.json                                         # design-conformance 22 assertions (INV-1~7·분류 구조·수렴·노이즈·eval·circuit breaker·세 대상 구분·인용 금지·경계)
       trigger-eval.json                                  # 트리거 경계 19문항 (should 8 / should-NOT 11 — PR 단건 판정·저작 워크플로·상류 검수·CI/IaC·채점기·협업 일반·장애·하네스 진단·테스트 생성·저장소 점수)
+  blog-writing-harness/                                  # [독립 플러그인] 기술 블로그를 글쓴이의 재료와 문체로 쓰고 공개 전에 검수하는 2스킬 5에이전트 하네스. 한 문장 원칙 = AI스러움은 나중에 지우는 것이 아니라 글쓴이의 재료와 말투로 시작해서 덜 생기게 하는 것. AI 작성 판정·점수·탐지기 우회 없음, 커밋·발행 안 함, 다른 플러그인 비참조·비의존
+    .claude-plugin/
+      plugin.json                                        # 플러그인 메타데이터
+      icon.png                                           # 디렉터리 리스팅 아이콘 (정사각 PNG)
+    CLAUDE.md                                            # 핵심 불변식 + 위치 포인터
+    CHANGELOG.md                                         # 변경 이력
+    README.md                                            # 사용자용 개요 + 두 흐름 + 근거가 바꾼 설계 + 한계
+    THIRD_PARTY_NOTICES.md                               # techwriting-tools min-check MIT 고지
+    agents/                                              # 5 에이전트 (모두 opus)
+      voice-profiler.md                                  # 예전 글 → voice.md (실제 문장 인용만)
+      draft-writer.md                                    # 승인된 뼈대·재료 장부로 절 단위 초안 (길 B·C)
+      style-critic.md                                    # AI스럽게 읽히는 자리 J1~J8 후보 (판정·점수 없음)
+      quality-gatekeeper.md                              # 최소 품질 M1~M18 판정 (P0/P1/P2/확인 불가)
+      span-editor.md                                     # 글쓴이가 고른 줄만 복사본에서 수정
+    skills/                                              # 스킬 정의
+      blog-write/
+        SKILL.md                                         # 쓰는 흐름 오케스트레이터 (Phase 0~5·게이트 A~E·INV-1~8)
+        references/                                      # 참고 자료
+          material-interview.md                          # 질문 Q1~Q9 · 재료 장부 형식
+          voice-setup.md                                 # 예전 글 고르기 · baseline.json · voice.md 형식
+      blog-review/
+        SKILL.md                                         # 검수 흐름 오케스트레이터 (센서→검수→고르기→고치기→대조)
+        scripts/                                         # 스크립트 (표준 라이브러리만·네트워크 없음)
+          blog_lint.py                                   # 문체 신호 S1~S9 · 결함 후보 M번호 · 필자 기준선 대조 (점수 없음)
+          verify_edit.py                                 # 수정 전후 사실 보존·범위 밖 수정 확인
+          check_evidence.py                              # E·X번호·확인 수준·상대 링크 검사
+          test_scripts.py                                # 스크립트 회귀 테스트
+        references/                                      # 참고 자료
+          evidence.md                                    # 근거 정본(확인 수준 6종 · E1~E36 · 인용 금지 X1~X11 · 미해결 질문)
+          ai-tells.md                                    # AI스러움 점검표 (S 세는 항목 · J 읽는 항목 + 나쁜 예/좋은 예)
+          min-check-18.md                                # 최소 품질 18개 항목·등급·판정 원칙·출력 형식
+          edit-protocol.md                               # 고른 자리만 고치는 편집 규약
+    evals/                                               # 평가 (수용·트리거)
+      evals.json                                         # design-conformance 14 assertions (작성자 자체 점검)
+      trigger-eval.json                                  # 트리거 경계 18문항 (should 8 / should-NOT 10)
 _docs/                                                   # 세부 문서 (루트 CLAUDE.md에서 참조)
   commands-and-hooks.md                                  # Commands & Hooks
   conventions.md                                         # Conventions

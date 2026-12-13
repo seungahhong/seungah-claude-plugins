@@ -78,5 +78,9 @@
   {
     "query": "커밋하고 PR 올려줘",
     "should_trigger": false
+  },
+  {
+    "query": "기술 블로그 초안인데 AI 티 나는 문장이랑 오탈자, 출처 빠진 데 있는지 검수해줘",
+    "should_trigger": false
   }
 ]

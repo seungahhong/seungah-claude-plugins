@@ -6,8 +6,8 @@
     "url": "https://github.com/seungahhong/seungah-claude-plugins"
   },
   "metadata": {
-    "description": "분석 → 설계 → 개발 → 리뷰 → 검증까지 소프트웨어 개발 전 과정을 지원하는 31개 Claude Code 플러그인(멀티 에이전트 스킬·커맨드·훅) 마켓플레이스. 프론트엔드·백엔드·Git·CI/CD·운영 워크플로우, 기획(PRD·사용자 스토리·인수조건)·디자인 핸드오프·QA 상류 검수, 평가·코드 리뷰·AI 준비도 측정, 컨텍스트·오케스트레이션·가드레일·인가 등 에이전트 엔지니어링, 그리고 하네스 자체를 생성·개선하는 메타 플러그인을 포함합니다.",
-    "version": "1.55.1"
+    "description": "분석 → 설계 → 개발 → 리뷰 → 검증까지 소프트웨어 개발 전 과정을 지원하는 32개 Claude Code 플러그인(멀티 에이전트 스킬·커맨드·훅) 마켓플레이스. 프론트엔드·백엔드·Git·CI/CD·운영 워크플로우, 기획(PRD·사용자 스토리·인수조건)·디자인 핸드오프·QA 상류 검수, 평가·코드 리뷰·AI 준비도 측정, 기술 블로그 작성·검수, 컨텍스트·오케스트레이션·가드레일·인가 등 에이전트 엔지니어링, 그리고 하네스 자체를 생성·개선하는 메타 플러그인을 포함합니다.",
+    "version": "1.56.0"
   },
   "plugins": [
     {
@@ -826,6 +826,34 @@
         "noise-measurement",
         "guardrails",
         "circuit-breaker",
+        "multi-agent",
+        "interactive",
+        "evidence-based"
+      ],
+      "category": "workflow",
+      "strict": false
+    },
+    {
+      "name": "blog-writing-harness",
+      "description": "기술 블로그를 AI스럽지 않게 쓰고 공개 전에 검수하는 인터랙티브 멀티 에이전트 하네스. 글쓴이의 재료(수치·오류·틀린 가설)와 예전 글의 문체 기준선에서 시작해 뼈대와 초안을 만들고, 결정론 센서와 분리된 검수 에이전트로 AI스럽게 읽히는 자리와 최소 품질 18개 항목(techwriting-tools)을 찾은 뒤, 글쓴이가 고른 자리만 고치고 전후를 대조한다. 없는 경험을 지어내지 않고, AI 작성 여부를 판정하거나 점수를 내지 않으며, 탐지기 우회를 목표로 하지 않는다.",
+      "source": "./plugins/blog-writing-harness",
+      "version": "0.1.0",
+      "author": {
+        "name": "seungah.hong"
+      },
+      "tags": [
+        "claude-code",
+        "plugin",
+        "blog-writing-harness",
+        "technical-writing",
+        "tech-blog",
+        "korean",
+        "writing",
+        "ai-writing",
+        "style-review",
+        "voice-profile",
+        "quality-gate",
+        "linter",
         "multi-agent",
         "interactive",
         "evidence-based"

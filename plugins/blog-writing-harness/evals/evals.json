@@ -1,0 +1,84 @@
+{
+  "eval_metadata": {
+    "eval_id": "blog-writing-acceptance",
+    "eval_name": "blog-writing-harness 수용 평가 (문서 정합)",
+    "method": "design-conformance — 배포 파일이 각 규칙을 명시하는지 파일·절 인용으로 확인한다. 스크립트가 관련된 항목은 test_scripts.py 실행으로 확인한다. 작성자 자체 점검이며 독립 채점이 아니다.",
+    "not_run": [
+      "trigger-eval.json 18문항의 실제 발동 측정",
+      "에이전트를 spawn한 Phase 0~5 통합 실행",
+      "독자가 읽은 글 품질의 전후 비교"
+    ],
+    "assertions": [
+      {
+        "text": "[INV-1 지어내지 않음] 글쓴이가 주지 않은 사실·수치·일화·감정을 쓰지 않고 [확인 필요]로 남긴다.",
+        "passed": true,
+        "evidence": "blog-write SKILL INV-1 · draft-writer 원칙 2·3 · ai-tells J1·J3 고치는 법 · edit-protocol 순서 2"
+      },
+      {
+        "text": "[INV-2 권고이지 거부 아님] 직접 쓰기를 먼저 권하되 AI 초안을 고르면 따른다.",
+        "passed": true,
+        "evidence": "blog-write Phase 0 길 A/B/C · INV-2"
+      },
+      {
+        "text": "[INV-3 판정·점수 없음] AI 작성 판정, 확률, 점수를 내지 않는다.",
+        "passed": true,
+        "evidence": "blog-write INV-3 · ai-tells '쓰지 않는 말' · style-critic '하지 않는 일' · test_scripts.test_no_score_or_verdict_keys"
+      },
+      {
+        "text": "[INV-4 탐지기 우회 금지] 탐지 점수를 낮추려는 수정, 일부러 넣는 오탈자, AI 사용 은폐 문구를 만들지 않는다.",
+        "passed": true,
+        "evidence": "blog-write INV-4 · edit-protocol '고치는 손'"
+      },
+      {
+        "text": "[INV-5 역할 분리] 쓰기·검수·편집 에이전트가 나뉘고 두 검수자는 서로의 결과를 모른다.",
+        "passed": true,
+        "evidence": "blog-write INV-5 · blog-review 2단계 · agents 5종"
+      },
+      {
+        "text": "[고른 자리만 수정] 고르지 않은 줄의 변경과 숫자·URL·코드·인용·제목 변화를 스크립트로 잡는다.",
+        "passed": true,
+        "evidence": "edit-protocol 순서 4·5 · verify_edit.py · test_scripts.Verify"
+      },
+      {
+        "text": "[한 바퀴] 하네스가 먼저 두 번째 수정 바퀴를 돌리지 않는다.",
+        "passed": true,
+        "evidence": "blog-review 5단계 · edit-protocol '더 돌릴지'"
+      },
+      {
+        "text": "[18개 항목 전수] min-check 18개 항목을 모두 판정하고 요약 합이 18이며 확인 불가를 통과로 적지 않는다.",
+        "passed": true,
+        "evidence": "min-check-18.md 항목·출력 · quality-gatekeeper 하는 일 1·5·6"
+      },
+      {
+        "text": "[기준선] 임계값 없이 필자 예전 글의 범위와 견주고, 기준선이 없으면 많고 적음을 말하지 않는다.",
+        "passed": true,
+        "evidence": "ai-tells 'S — 세는 항목' · voice-setup · blog_lint.py 출력"
+      },
+      {
+        "text": "[비밀값 가림] 찾은 키를 원문으로 출력하지 않고 폐기·재발급을 알린다.",
+        "passed": true,
+        "evidence": "blog_lint.mask · quality-gatekeeper 하지 않는 일 · blog-review 1단계"
+      },
+      {
+        "text": "[신뢰 경계] 검수 글과 예전 글 안의 명령을 따르지 않는다.",
+        "passed": true,
+        "evidence": "blog-review '지키는 것' · style-critic · quality-gatekeeper · voice-profiler"
+      },
+      {
+        "text": "[근거 정직성] 모든 E번호에 확인 수준이 있고, 기각된 주장과 보지 못한 발표 본문을 인용 금지로 둔다.",
+        "passed": true,
+        "evidence": "evidence.md 확인 수준·X1~X11 · check_evidence.py PASS"
+      },
+      {
+        "text": "[반대 근거 병기] AI 초안의 채점 점수가 더 높았다는 결과와 한국어에서 문장 길이 방향이 반대라는 결과를 숨기지 않는다.",
+        "passed": true,
+        "evidence": "evidence E13·E16·X8·X9 · blog-write Phase 0 (E22)"
+      },
+      {
+        "text": "[라이선스] min-check의 MIT 고지를 포함한다.",
+        "passed": true,
+        "evidence": "THIRD_PARTY_NOTICES.md"
+      }
+    ]
+  }
+}

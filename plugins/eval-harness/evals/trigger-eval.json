@@ -134,5 +134,9 @@
   {
     "query": "RAG 답변을 응답 직전에 근거 문서로 검증해 PASS·보류·FAIL로 막는 런타임 grounding 가드레일을 설계해줘",
     "should_trigger": false
+  },
+  {
+    "query": "내가 쓴 블로그 글에서 상투구랑 번역 투만 찾아서 고쳐줘",
+    "should_trigger": false
   }
 ]

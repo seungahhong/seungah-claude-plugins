@@ -1,6 +1,6 @@
 # seungah-claude-plugins — Dev Workflow Multi-Agent Skills
 
-분석 → 설계 → 개발 → 리뷰 → 검증까지, 소프트웨어 개발 전 과정을 지원하는 **Claude Code 플러그인 마켓플레이스**입니다. 31개 플러그인이 멀티 에이전트 스킬·커맨드·훅으로 개발 워크플로우, 기획·설계 상류 검수, 품질·검증, 에이전트/LLM 엔지니어링, 그리고 하네스 자체를 만들고 고치는 메타 도구를 제공합니다.
+분석 → 설계 → 개발 → 리뷰 → 검증까지, 소프트웨어 개발 전 과정을 지원하는 **Claude Code 플러그인 마켓플레이스**입니다. 32개 플러그인이 멀티 에이전트 스킬·커맨드·훅으로 개발 워크플로우, 기획·설계 상류 검수, 품질·검증, 에이전트/LLM 엔지니어링, 그리고 하네스 자체를 만들고 고치는 메타 도구를 제공합니다.
 
 ## 설치
 
@@ -17,7 +17,7 @@
 
 터미널에서는 `claude plugin marketplace add …` / `claude plugin install …`로 동일하게 설치합니다. 설치 후 각 플러그인의 스킬은 자동 트리거되거나 `/<plugin>:<skill>`(예: `/git-harness:commit-pr`)로 직접 호출할 수 있습니다. 이미 설치한 플러그인은 `claude plugin update <plugin>@seungah-claude-plugins`로 최신 버전으로 갱신합니다.
 
-## 플러그인 (31)
+## 플러그인 (32)
 
 구성 열은 스킬 · 에이전트 · 커맨드 수입니다. 각 플러그인의 사용법·경계·근거는 링크된 README에 있습니다.
 
@@ -70,6 +70,12 @@
 | [`loop-engineering`](plugins/loop-engineering/README.md) | 검증 가능한 목표를 향한 자율 반복 루프 + 지속학습 메모리 | 1 · 5 · – |
 | [`meta-prompting-harness`](plugins/meta-prompting-harness/README.md) | 메타 프롬프팅 4단계(인테이크 → 질문 유도 → 성공조건 → 환경 맞춤·적대 점검), 프롬프트 생성만 | 1 · 4 · – |
 
+### 글쓰기
+
+| Plugin | 역할 | 구성 |
+|--------|------|------|
+| [`blog-writing-harness`](plugins/blog-writing-harness/README.md) | 기술 블로그를 글쓴이의 재료·문체로 쓰고, 결정론 센서+분리된 검수자로 AI스러운 자리와 최소 품질 18개 항목을 찾아 고른 자리만 수정(AI 판정·점수 없음) | 2 · 5 · – |
+
 ### 메타 — 하네스 자체를 다루기
 
 | Plugin | 역할 | 구성 |
@@ -82,7 +88,7 @@
 ## 문서
 
 - [`CLAUDE.md`](CLAUDE.md) — 저장소 작업용 인덱스(플러그인 한 줄 역할 + 핵심 규칙)
-- [`_docs/plugin-overview.md`](_docs/plugin-overview.md) — 31개 플러그인 확장 설명
+- [`_docs/plugin-overview.md`](_docs/plugin-overview.md) — 32개 플러그인 확장 설명
 - [`_docs/skills.md`](_docs/skills.md) — 플러그인별 스킬·커맨드·에이전트 설명
 - [`_docs/commands-and-hooks.md`](_docs/commands-and-hooks.md) — 커맨드·훅 한눈에 보기
 - [`_docs/project-structure.md`](_docs/project-structure.md) — 전체 디렉토리 트리
@@ -91,7 +97,7 @@
 ## 저장소 구조 (요약)
 
 ```
-.claude-plugin/marketplace.json        # 마켓플레이스 리스팅 (plugins 배열 = 31개, 버전·태그·카테고리)
+.claude-plugin/marketplace.json        # 마켓플레이스 리스팅 (plugins 배열 = 32개, 버전·태그·카테고리)
 plugins/<plugin>/
   .claude-plugin/plugin.json           # 플러그인 메타데이터 (설명은 marketplace.json 항목과 동일)
   CLAUDE.md · CHANGELOG.md · README.md # 유지보수 문서 · 변경 이력 · 사용자용 개요
